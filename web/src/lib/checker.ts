@@ -499,6 +499,31 @@ export function extractProfileFromText(text: string, current: UserProfile): User
   return updated;
 }
 
+export function pickNextQuestion(
+  results: CheckerEvaluation[],
+  askedFields: string[],
+  language: Language
+): { field: string | null; text: string | null } {
+  const needInfo = results.filter((r) => r.status === "need_more_info");
+  const missingFreq: Record<string, number> = {};
+  for (const r of needInfo) {
+    for (const mf of r.missing) {
+      if (!askedFields.includes(mf)) {
+        missingFreq[mf] = (missingFreq[mf] ?? 0) + 1;
+      }
+    }
+  }
+
+  if (Object.keys(missingFreq).length === 0) {
+    return { field: null, text: null };
+  }
+
+  const field =
+    Object.entries(missingFreq).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  const text = field ? (QUESTION_TEMPLATES[language][field] ?? null) : null;
+  return { field, text };
+}
+
 export function runConversationalTurn(
   message: string,
   currentProfile: UserProfile,
@@ -511,26 +536,16 @@ export function runConversationalTurn(
   const profile = extractProfileFromText(message, currentProfile);
   const { counts, results } = evaluateAllSchemes(profile);
 
-  // Pick single most impactful missing field
-  const needInfo = results.filter((r) => r.status === "need_more_info");
-  const missingFreq: Record<string, number> = {};
-  for (const r of needInfo) {
-    for (const mf of r.missing) {
-      if (!askedFields.includes(mf)) {
-        missingFreq[mf] = (missingFreq[mf] ?? 0) + 1;
-      }
-    }
-  }
-
   let nextField: string | null = null;
   let nextText: string | null = null;
   const newAsked = [...askedFields];
 
-  if (Object.keys(missingFreq).length > 0 && turnCount < 8) {
-    nextField = Object.entries(missingFreq).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
-    if (nextField) {
-      nextText = QUESTION_TEMPLATES[language][nextField] ?? null;
-      if (!newAsked.includes(nextField)) newAsked.push(nextField);
+  if (turnCount < 8) {
+    const picked = pickNextQuestion(results, askedFields, language);
+    nextField = picked.field;
+    nextText = picked.text;
+    if (nextField && !newAsked.includes(nextField)) {
+      newAsked.push(nextField);
     }
   }
 

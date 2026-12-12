@@ -8,6 +8,7 @@ import {
   ChevronUp,
   RotateCcw,
   Tractor,
+  Trash2,
   User,
 } from "lucide-react";
 import { EMPTY_PROFILE, INDIAN_STATES } from "@/lib/checker";
@@ -18,6 +19,8 @@ export interface ProfileFormProps {
   language: Language;
   onChange: (updated: UserProfile) => void;
   onReset: () => void;
+  onClearMyData?: () => void;
+  nextQuestionText?: string | null;
 }
 
 const CATEGORIES: Category[] = ["SC", "ST", "OBC", "General", "EWS", "Minority"];
@@ -97,8 +100,22 @@ export function ProfileForm({
   language,
   onChange,
   onReset,
+  onClearMyData,
+  nextQuestionText,
 }: ProfileFormProps) {
   const [showEditor, setShowEditor] = useState(false);
+
+  const filledCount = [
+    profile.age !== null,
+    profile.gender !== null,
+    Boolean(profile.state),
+    profile.annual_income_inr !== null,
+    profile.categories.length > 0,
+    Boolean(profile.occupation),
+    profile.is_bpl !== null,
+    profile.is_disabled !== null,
+  ].filter(Boolean).length;
+  const meterPercent = Math.round((filledCount / 8) * 100);
 
   const toggleCategory = (cat: Category) => {
     const exists = profile.categories.includes(cat);
@@ -152,17 +169,29 @@ export function ProfileForm({
 
   const bplDisplay =
     profile.is_bpl === null
-      ? "BPL: Ask"
+      ? language === "hi"
+        ? "BPL: अनजान"
+        : "BPL: Ask"
       : profile.is_bpl
-        ? "BPL: Yes"
-        : "BPL: No";
+        ? language === "hi"
+          ? "BPL: हाँ"
+          : "BPL: Yes"
+        : language === "hi"
+          ? "BPL: नहीं"
+          : "BPL: No";
 
   const disabilityDisplay =
     profile.is_disabled === null
-      ? "Disability: Ask"
+      ? language === "hi"
+        ? "दिव्यांगता: अनजान"
+        : "Disability: Ask"
       : profile.is_disabled
-        ? "Disability: Yes"
-        : "Disability: No";
+        ? language === "hi"
+          ? "दिव्यांगता: हाँ"
+          : "Disability: Yes"
+        : language === "hi"
+          ? "दिव्यांगता: नहीं"
+          : "Disability: No";
 
   return (
     <section className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-md">
@@ -175,14 +204,28 @@ export function ProfileForm({
           </h2>
         </div>
 
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-[#132F5B] hover:bg-slate-100 transition"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          <span>{language === "hi" ? "रीसेट" : "Reset"}</span>
-        </button>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onReset}
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-[#132F5B] hover:bg-slate-100 transition"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{language === "hi" ? "रीसेट" : "Reset"}</span>
+          </button>
+          {onClearMyData && (
+            <button
+              type="button"
+              onClick={onClearMyData}
+              className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-rose-700 hover:bg-rose-50 transition"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>
+                {language === "hi" ? "मेरा डेटा मिटाएं" : "Clear my data"}
+              </span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 2. Avatar + 4 Metric Columns (Proportional Grid so Income ₹ 1,20,000 never truncates) */}
@@ -254,7 +297,9 @@ export function ProfileForm({
             >
               {profile.categories.length > 0
                 ? profile.categories.join(", ")
-                : "OBC"}
+                : language === "hi"
+                  ? "वर्ग"
+                  : "Category"}
             </button>
 
             <button
@@ -307,6 +352,66 @@ export function ProfileForm({
         </div>
       </div>
 
+      {/* 2b. Profile Completeness Meter (X of 8) & Answer This Next Hint */}
+      <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5">
+        <div className="flex items-center justify-between text-[11px] font-bold text-[#0F2749]">
+          <span>
+            {language === "hi"
+              ? `प्रोफ़ाइल: 8 में से ${filledCount}`
+              : `Profile ${filledCount} of 8`}
+          </span>
+          <span className="text-slate-500">{meterPercent}%</span>
+        </div>
+        <div
+          className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+          role="progressbar"
+          aria-valuenow={filledCount}
+          aria-valuemin={0}
+          aria-valuemax={8}
+          aria-label={
+            language === "hi"
+              ? `प्रोफ़ाइल पूर्णता: 8 में से ${filledCount}`
+              : `Profile completeness: ${filledCount} of 8`
+          }
+        >
+          <div
+            className="h-full rounded-full bg-[#132F5B] transition-all"
+            style={{ width: `${meterPercent}%` }}
+          />
+        </div>
+        {nextQuestionText && (
+          <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-xs text-[#0F2749]">
+            <span className="font-extrabold">
+              {language === "hi" ? "अगला उत्तर दें: " : "Answer this next: "}
+            </span>
+            <span className="font-medium text-slate-800">
+              {nextQuestionText}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* 3b. Sample Personas Visible Immediately */}
+      <div className="mt-3 border-t border-slate-100 pt-2.5">
+        <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
+          {language === "hi"
+            ? "त्वरित उदाहरण प्रोफ़ाइल चुनें:"
+            : "Quick Sample Personas:"}
+        </span>
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {SAMPLE_PERSONAS.map((p, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => onChange(p.profile)}
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-[#0F2749] shadow-sm hover:border-[#132F5B] hover:bg-blue-50 transition"
+            >
+              {language === "hi" ? p.labelHi : p.labelEn}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {/* 4. "More Details v" Toggle Button */}
       <div className="mt-3 border-t border-slate-100 pt-2 text-center">
         <button
@@ -334,30 +439,16 @@ export function ProfileForm({
       {/* 5. Expandable Inline Editor Drawer */}
       {showEditor && (
         <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs">
-          <div>
-            <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
-              {language === "hi"
-                ? "त्वरित डेमो प्रोफ़ाइल चुनें:"
-                : "Quick Test Personas:"}
-            </span>
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
-              {SAMPLE_PERSONAS.map((p, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => onChange(p.profile)}
-                  className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0F2749] shadow-sm hover:border-blue-400 hover:bg-blue-50 transition"
-                >
-                  {language === "hi" ? p.labelHi : p.labelEn}
-                </button>
-              ))}
-            </div>
-          </div>
-
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <div>
-              <label className="block font-semibold text-slate-700">Age</label>
+              <label
+                htmlFor="profile-age"
+                className="block font-semibold text-slate-700"
+              >
+                {language === "hi" ? "आयु" : "Age"}
+              </label>
               <input
+                id="profile-age"
                 type="number"
                 min={0}
                 max={110}
@@ -377,10 +468,14 @@ export function ProfileForm({
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700">
-                Gender
+              <label
+                htmlFor="profile-gender"
+                className="block font-semibold text-slate-700"
+              >
+                {language === "hi" ? "लिंग" : "Gender"}
               </label>
               <select
+                id="profile-gender"
                 value={profile.gender ?? ""}
                 onChange={(e) =>
                   onChange({
@@ -390,18 +485,30 @@ export function ProfileForm({
                 }
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
               >
-                <option value="">Unknown</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="transgender">Transgender</option>
+                <option value="">
+                  {language === "hi" ? "अनजान" : "Unknown"}
+                </option>
+                <option value="male">
+                  {language === "hi" ? "पुरुष" : "Male"}
+                </option>
+                <option value="female">
+                  {language === "hi" ? "महिला" : "Female"}
+                </option>
+                <option value="transgender">
+                  {language === "hi" ? "ट्रांसजेंडर" : "Transgender"}
+                </option>
               </select>
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700">
-                State
+              <label
+                htmlFor="profile-state"
+                className="block font-semibold text-slate-700"
+              >
+                {language === "hi" ? "राज्य" : "State"}
               </label>
               <select
+                id="profile-state"
                 value={profile.state ?? ""}
                 onChange={(e) =>
                   onChange({
@@ -411,7 +518,9 @@ export function ProfileForm({
                 }
                 className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
               >
-                <option value="">Unknown</option>
+                <option value="">
+                  {language === "hi" ? "अनजान" : "Unknown"}
+                </option>
                 {INDIAN_STATES.map((st) => (
                   <option key={st} value={st}>
                     {st}
@@ -421,10 +530,14 @@ export function ProfileForm({
             </div>
 
             <div>
-              <label className="block font-semibold text-slate-700">
-                Income (₹)
+              <label
+                htmlFor="profile-income"
+                className="block font-semibold text-slate-700"
+              >
+                {language === "hi" ? "वार्षिक आय (₹)" : "Income (₹)"}
               </label>
               <input
+                id="profile-income"
                 type="number"
                 min={0}
                 step={5000}
@@ -446,10 +559,14 @@ export function ProfileForm({
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div>
-              <label className="block font-semibold text-slate-700">
-                Occupation
+              <label
+                htmlFor="profile-occupation"
+                className="block font-semibold text-slate-700"
+              >
+                {language === "hi" ? "व्यवसाय" : "Occupation"}
               </label>
               <select
+                id="profile-occupation"
                 value={profile.occupation ?? ""}
                 onChange={(e) => {
                   const occ = e.target.value || null;

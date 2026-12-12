@@ -1,15 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageCircleMore, Paperclip, Send } from "lucide-react";
+import { MessageCircleMore, Send, Trash2 } from "lucide-react";
+import { useSession } from "@/components/SessionProvider";
 import { runConversationalTurn } from "@/lib/checker";
+import type { ChatMessage } from "@/lib/sessionStorage";
 import type { Language, UserProfile } from "@/types/scheme";
 
-export interface ChatMessage {
-  id: string;
-  role: "user" | "assistant";
-  content: string;
-}
+export type { ChatMessage };
 
 export interface ChatPanelProps {
   profile: UserProfile;
@@ -64,12 +62,12 @@ export function ChatPanel({
   onProfileUpdate,
   onLanguageDetected,
 }: ChatPanelProps) {
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const { chat, setChat, appendChatMessages, clearChat, clearMyData } =
+    useSession();
   const [input, setInput] = useState("");
-  const [askedFields, setAskedFields] = useState<string[]>([]);
-  const [turnCount, setTurnCount] = useState(0);
-  const [nextQuestion, setNextQuestion] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  const { messages, askedFields, turnCount, nextQuestion } = chat;
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -80,7 +78,7 @@ export function ChatPanel({
       role: "user",
       content: trimmed,
     };
-    setMessages((prev) => [...prev, userMsg]);
+    appendChatMessages(userMsg);
     setInput("");
     setLoading(true);
 
@@ -114,13 +112,15 @@ export function ChatPanel({
 
       onProfileUpdate(data.profile);
       onLanguageDetected(data.language);
-      setAskedFields(data.asked_fields);
-      setTurnCount(data.turn_count);
-      setNextQuestion(data.next_question_text);
-      setMessages((prev) => [
-        ...prev,
-        { id: `a-${Date.now()}`, role: "assistant", content: data.reply },
-      ]);
+      setChat((prev) => ({
+        messages: [
+          ...prev.messages,
+          { id: `a-${Date.now()}`, role: "assistant", content: data.reply },
+        ],
+        askedFields: data.asked_fields,
+        turnCount: data.turn_count,
+        nextQuestion: data.next_question_text,
+      }));
     } catch {
       const fallback = runConversationalTurn(
         trimmed,
@@ -131,13 +131,15 @@ export function ChatPanel({
       );
       onProfileUpdate(fallback.profile);
       onLanguageDetected(fallback.language);
-      setAskedFields(fallback.asked_fields);
-      setTurnCount(fallback.turn_count);
-      setNextQuestion(fallback.next_question_text);
-      setMessages((prev) => [
-        ...prev,
-        { id: `a-${Date.now()}`, role: "assistant", content: fallback.reply },
-      ]);
+      setChat((prev) => ({
+        messages: [
+          ...prev.messages,
+          { id: `a-${Date.now()}`, role: "assistant", content: fallback.reply },
+        ],
+        askedFields: fallback.asked_fields,
+        turnCount: fallback.turn_count,
+        nextQuestion: fallback.next_question_text,
+      }));
     } finally {
       setLoading(false);
     }
@@ -158,12 +160,7 @@ export function ChatPanel({
           {messages.length > 0 && (
             <button
               type="button"
-              onClick={() => {
-                setMessages([]);
-                setAskedFields([]);
-                setTurnCount(0);
-                setNextQuestion(null);
-              }}
+              onClick={clearChat}
               className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-white/25 transition"
             >
               {language === "hi" ? "साफ़ करें" : "Clear"}
@@ -251,7 +248,6 @@ export function ChatPanel({
           className="flex items-center gap-2"
         >
           <div className="relative flex flex-1 items-center rounded-full border border-slate-300 bg-white px-3.5 py-2 shadow-sm focus-within:border-[#132F5B]">
-            <Paperclip className="mr-2 h-4 w-4 shrink-0 text-slate-500" />
             <input
               type="text"
               value={input}
@@ -274,6 +270,20 @@ export function ChatPanel({
             <Send className="h-4 w-4" />
           </button>
         </form>
+
+        {/* Clear my data action under chat box */}
+        <div className="flex justify-end">
+          <button
+            type="button"
+            onClick={clearMyData}
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-50 transition"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>
+              {language === "hi" ? "मेरा डेटा मिटाएं" : "Clear my data"}
+            </span>
+          </button>
+        </div>
 
         {/* 5. Real Quick Help Banner Image (or Follow-up Question overlay) */}
         {nextQuestion ? (

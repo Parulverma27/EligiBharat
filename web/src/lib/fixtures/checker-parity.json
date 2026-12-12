@@ -1,0 +1,3848 @@
+[
+  {
+    "case_id": "C001",
+    "split": "dev",
+    "slug": "apy",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 32 is within the allowed range"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: income tax payer"
+      ]
+    }
+  },
+  {
+    "case_id": "C002",
+    "split": "dev",
+    "slug": "apy",
+    "scope_state": null,
+    "profile": {
+      "age": 35,
+      "annual_income_inr": 240000,
+      "gender": "male",
+      "state": "Maharashtra",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "self-employed shop owner",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 35 is within the allowed range"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: income tax payer"
+      ]
+    }
+  },
+  {
+    "case_id": "C003",
+    "split": "dev",
+    "slug": "apy",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "age 68 is above the maximum 40"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: income tax payer"
+      ]
+    }
+  },
+  {
+    "case_id": "C004",
+    "split": "dev",
+    "slug": "igndps",
+    "scope_state": null,
+    "profile": {
+      "age": 45,
+      "annual_income_inr": 40000,
+      "gender": "male",
+      "state": "Bihar",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": true,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 45 is within the allowed range",
+        "disability requirement met",
+        "BPL requirement met"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: physically or mentally disabled person",
+        "Also required: more than 80% disability",
+        "Also required: dwarf"
+      ]
+    }
+  },
+  {
+    "case_id": "C005",
+    "split": "dev",
+    "slug": "igndps",
+    "scope_state": null,
+    "profile": {
+      "age": 21,
+      "annual_income_inr": 160000,
+      "gender": "female",
+      "state": "Tamil Nadu",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "student",
+      "is_disabled": true,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 21 is within the allowed range",
+        "disability requirement met"
+      ],
+      "failed": [
+        "scheme requires BPL status"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: physically or mentally disabled person",
+        "Also required: more than 80% disability",
+        "Also required: dwarf"
+      ]
+    }
+  },
+  {
+    "case_id": "C006",
+    "split": "dev",
+    "slug": "igndps",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 32 is within the allowed range",
+        "BPL requirement met"
+      ],
+      "failed": [
+        "scheme requires a disability"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: physically or mentally disabled person",
+        "Also required: more than 80% disability",
+        "Also required: dwarf"
+      ]
+    }
+  },
+  {
+    "case_id": "C007",
+    "split": "dev",
+    "slug": "ignwps",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 68 is within the allowed range",
+        "gender matches",
+        "BPL requirement met"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: remarriage",
+        "Not eligible if: above poverty line"
+      ]
+    }
+  },
+  {
+    "case_id": "C008",
+    "split": "dev",
+    "slug": "ignwps",
+    "scope_state": null,
+    "profile": {
+      "age": 38,
+      "annual_income_inr": 72000,
+      "gender": "female",
+      "state": "Delhi",
+      "categories": [
+        "EWS"
+      ],
+      "occupation": "worker",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "gender matches",
+        "BPL requirement met"
+      ],
+      "failed": [
+        "age 38 is below the minimum 40"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: remarriage",
+        "Not eligible if: above poverty line"
+      ]
+    }
+  },
+  {
+    "case_id": "C009",
+    "split": "dev",
+    "slug": "ignwps",
+    "scope_state": null,
+    "profile": {
+      "age": 45,
+      "annual_income_inr": 40000,
+      "gender": "male",
+      "state": "Bihar",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": true,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 45 is within the allowed range",
+        "BPL requirement met"
+      ],
+      "failed": [
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: remarriage",
+        "Not eligible if: above poverty line"
+      ]
+    }
+  },
+  {
+    "case_id": "C010",
+    "split": "dev",
+    "slug": "cmenspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Rajasthan",
+        "age 68 is within the allowed range",
+        "income is within the limit",
+        "gender matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Central Government",
+        "Not eligible if: Other State Government",
+        "Not eligible if: State Government",
+        "Not eligible if: State Undertaking",
+        "Not eligible if: pensioner of Central Government",
+        "Not eligible if: pensioner of Other State Government",
+        "Not eligible if: pensioner of State Government",
+        "Not eligible if: pensioner of State Undertaking"
+      ]
+    }
+  },
+  {
+    "case_id": "C011",
+    "split": "dev",
+    "slug": "cmenspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 38,
+      "annual_income_inr": 72000,
+      "gender": "female",
+      "state": "Delhi",
+      "categories": [
+        "EWS"
+      ],
+      "occupation": "worker",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 38 is within the allowed range",
+        "gender matches"
+      ],
+      "failed": [
+        "scheme is only for Rajasthan, you are in Delhi",
+        "income 72000 is above the limit 48000"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Central Government",
+        "Not eligible if: Other State Government",
+        "Not eligible if: State Government",
+        "Not eligible if: State Undertaking",
+        "Not eligible if: pensioner of Central Government",
+        "Not eligible if: pensioner of Other State Government",
+        "Not eligible if: pensioner of State Government",
+        "Not eligible if: pensioner of State Undertaking"
+      ]
+    }
+  },
+  {
+    "case_id": "C012",
+    "split": "dev",
+    "slug": "cmenspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 28 is within the allowed range"
+      ],
+      "failed": [
+        "scheme is only for Rajasthan, you are in Karnataka",
+        "income 1200000 is above the limit 48000",
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Central Government",
+        "Not eligible if: Other State Government",
+        "Not eligible if: State Government",
+        "Not eligible if: State Undertaking",
+        "Not eligible if: pensioner of Central Government",
+        "Not eligible if: pensioner of Other State Government",
+        "Not eligible if: pensioner of State Government",
+        "Not eligible if: pensioner of State Undertaking"
+      ]
+    }
+  },
+  {
+    "case_id": "C013",
+    "split": "dev",
+    "slug": "mvspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Rajasthan",
+        "age 68 is within the allowed range",
+        "income is within the limit"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: people belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa castes have been exempted from the income-related condition"
+      ]
+    }
+  },
+  {
+    "case_id": "C014",
+    "split": "dev",
+    "slug": "mvspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 64,
+      "annual_income_inr": 35000,
+      "gender": "male",
+      "state": "Uttarakhand",
+      "categories": [
+        "General"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 64 is within the allowed range",
+        "income is within the limit"
+      ],
+      "failed": [
+        "scheme is only for Rajasthan, you are in Uttarakhand"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: people belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa castes have been exempted from the income-related condition"
+      ]
+    }
+  },
+  {
+    "case_id": "C015",
+    "split": "dev",
+    "slug": "mvspy",
+    "scope_state": "Rajasthan",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is only for Rajasthan, you are in Gujarat",
+        "age 32 is below the minimum 55",
+        "income 85000 is above the limit 48000"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: people belonging to BPL/Antyodaya/Aastha Card holding families/Sahariya/Kathauri, Khairwa castes have been exempted from the income-related condition"
+      ]
+    }
+  },
+  {
+    "case_id": "C016",
+    "split": "dev",
+    "slug": "dpswdwp",
+    "scope_state": "Delhi",
+    "profile": {
+      "age": 38,
+      "annual_income_inr": 72000,
+      "gender": "female",
+      "state": "Delhi",
+      "categories": [
+        "EWS"
+      ],
+      "occupation": "worker",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Delhi",
+        "age 38 is within the allowed range",
+        "income is within the limit",
+        "gender matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: residence of a minimum of 5 years in Delhi",
+        "Also required: annual income less than ₹ 1,00,000/-per annum",
+        "Also required: single-operated Aadhar-linked account with any bank in the NCT of Delhi",
+        "Also required: not receiving any pension/ financial assistance from Central Govt./ State Govt./MCD or NDMC and other Governmental/local bodies or any other source for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C017",
+    "split": "dev",
+    "slug": "dpswdwp",
+    "scope_state": "Delhi",
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 68 is within the allowed range",
+        "income is within the limit",
+        "gender matches"
+      ],
+      "failed": [
+        "scheme is only for Delhi, you are in Rajasthan"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: residence of a minimum of 5 years in Delhi",
+        "Also required: annual income less than ₹ 1,00,000/-per annum",
+        "Also required: single-operated Aadhar-linked account with any bank in the NCT of Delhi",
+        "Also required: not receiving any pension/ financial assistance from Central Govt./ State Govt./MCD or NDMC and other Governmental/local bodies or any other source for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C018",
+    "split": "dev",
+    "slug": "dpswdwp",
+    "scope_state": "Delhi",
+    "profile": {
+      "age": 35,
+      "annual_income_inr": 240000,
+      "gender": "male",
+      "state": "Maharashtra",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "self-employed shop owner",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 35 is within the allowed range"
+      ],
+      "failed": [
+        "scheme is only for Delhi, you are in Maharashtra",
+        "income 240000 is above the limit 100000",
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: residence of a minimum of 5 years in Delhi",
+        "Also required: annual income less than ₹ 1,00,000/-per annum",
+        "Also required: single-operated Aadhar-linked account with any bank in the NCT of Delhi",
+        "Also required: not receiving any pension/ financial assistance from Central Govt./ State Govt./MCD or NDMC and other Governmental/local bodies or any other source for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C019",
+    "split": "dev",
+    "slug": "oap",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 64,
+      "annual_income_inr": 35000,
+      "gender": "male",
+      "state": "Uttarakhand",
+      "categories": [
+        "General"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Uttarakhand",
+        "age 64 is within the allowed range",
+        "income is within the limit",
+        "BPL requirement met"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: son or son is more than 20 years of age",
+        "Also required: beneficiary over 60 years of age but not belong to a BPL family",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C020",
+    "split": "dev",
+    "slug": "oap",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 68 is within the allowed range",
+        "income is within the limit",
+        "BPL requirement met"
+      ],
+      "failed": [
+        "scheme is only for Uttarakhand, you are in Rajasthan"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: son or son is more than 20 years of age",
+        "Also required: beneficiary over 60 years of age but not belong to a BPL family",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C021",
+    "split": "dev",
+    "slug": "oap",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "BPL requirement met"
+      ],
+      "failed": [
+        "scheme is only for Uttarakhand, you are in Gujarat",
+        "age 32 is below the minimum 60",
+        "income 85000 is above the limit 48000"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: son or son is more than 20 years of age",
+        "Also required: beneficiary over 60 years of age but not belong to a BPL family",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C022",
+    "split": "dev",
+    "slug": "pmsfss",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: passed Matriculation, Higher Secondary, or a higher examination of a recognized university or Board of Secondary Education",
+        "Also required: parents' or guardians' income does not exceed ₹ 2,50,000/- per annum",
+        "Also required: studying in the same stage of education in a different subject after passing one stage of education is not eligible",
+        "Also required: studying through correspondence or online courses is eligible",
+        "Also required: all children of any parent or guardian are entitled to receive benefits of the scheme",
+        "Also required: a scholarship holder under this scheme will not hold any other scholarship or stipend",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C023",
+    "split": "dev",
+    "slug": "pmsfss",
+    "scope_state": null,
+    "profile": {
+      "age": 20,
+      "annual_income_inr": 90000,
+      "gender": "male",
+      "state": "Kerala",
+      "categories": [
+        "OBC",
+        "Minority"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for SC"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: passed Matriculation, Higher Secondary, or a higher examination of a recognized university or Board of Secondary Education",
+        "Also required: parents' or guardians' income does not exceed ₹ 2,50,000/- per annum",
+        "Also required: studying in the same stage of education in a different subject after passing one stage of education is not eligible",
+        "Also required: studying through correspondence or online courses is eligible",
+        "Also required: all children of any parent or guardian are entitled to receive benefits of the scheme",
+        "Also required: a scholarship holder under this scheme will not hold any other scholarship or stipend",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C024",
+    "split": "dev",
+    "slug": "pmsfss",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "social category matches"
+      ],
+      "failed": [
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: passed Matriculation, Higher Secondary, or a higher examination of a recognized university or Board of Secondary Education",
+        "Also required: parents' or guardians' income does not exceed ₹ 2,50,000/- per annum",
+        "Also required: studying in the same stage of education in a different subject after passing one stage of education is not eligible",
+        "Also required: studying through correspondence or online courses is eligible",
+        "Also required: all children of any parent or guardian are entitled to receive benefits of the scheme",
+        "Also required: a scholarship holder under this scheme will not hold any other scholarship or stipend",
+        "Not eligible if: government employees"
+      ]
+    }
+  },
+  {
+    "case_id": "C025",
+    "split": "dev",
+    "slug": "pre-sc",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 16 is within the allowed range",
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: repeating a class",
+        "Not eligible if: false statements"
+      ]
+    }
+  },
+  {
+    "case_id": "C026",
+    "split": "dev",
+    "slug": "pre-sc",
+    "scope_state": null,
+    "profile": {
+      "age": 15,
+      "annual_income_inr": 150000,
+      "gender": "male",
+      "state": "Jharkhand",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 15 is within the allowed range",
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for SC"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: repeating a class",
+        "Not eligible if: false statements"
+      ]
+    }
+  },
+  {
+    "case_id": "C027",
+    "split": "dev",
+    "slug": "pre-sc",
+    "scope_state": null,
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "age 28 is above the maximum 25",
+        "income 1200000 is above the limit 250000",
+        "scheme is for SC",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: repeating a class",
+        "Not eligible if: false statements"
+      ]
+    }
+  },
+  {
+    "case_id": "C028",
+    "split": "dev",
+    "slug": "pre-st",
+    "scope_state": null,
+    "profile": {
+      "age": 15,
+      "annual_income_inr": 150000,
+      "gender": "male",
+      "state": "Jharkhand",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 15 is within the allowed range",
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: not availing of any other scholarship by the govt."
+      ]
+    }
+  },
+  {
+    "case_id": "C029",
+    "split": "dev",
+    "slug": "pre-st",
+    "scope_state": null,
+    "profile": {
+      "age": 42,
+      "annual_income_inr": 110000,
+      "gender": "male",
+      "state": "Arunachal Pradesh",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "social category matches"
+      ],
+      "failed": [
+        "age 42 is above the maximum 25",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: not availing of any other scholarship by the govt."
+      ]
+    }
+  },
+  {
+    "case_id": "C030",
+    "split": "dev",
+    "slug": "pre-st",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 16 is within the allowed range",
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for ST"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: not availing of any other scholarship by the govt."
+      ]
+    }
+  },
+  {
+    "case_id": "C031",
+    "split": "dev",
+    "slug": "mcm-min",
+    "scope_state": null,
+    "profile": {
+      "age": 20,
+      "annual_income_inr": 90000,
+      "gender": "male",
+      "state": "Kerala",
+      "categories": [
+        "OBC",
+        "Minority"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks (or equivalent grade) in the previous final examination",
+        "Not eligible if: violates school discipline",
+        "Not eligible if: any other terms and conditions of the scholarship",
+        "Not eligible if: any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtained scholarship by false statement",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: any other scheme for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C032",
+    "split": "dev",
+    "slug": "mcm-min",
+    "scope_state": null,
+    "profile": {
+      "age": 19,
+      "annual_income_inr": 450000,
+      "gender": "female",
+      "state": "Assam",
+      "categories": [
+        "General"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "income 450000 is above the limit 250000",
+        "scheme is for Minority"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks (or equivalent grade) in the previous final examination",
+        "Not eligible if: violates school discipline",
+        "Not eligible if: any other terms and conditions of the scholarship",
+        "Not eligible if: any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtained scholarship by false statement",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: any other scheme for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C033",
+    "split": "dev",
+    "slug": "mcm-min",
+    "scope_state": null,
+    "profile": {
+      "age": 35,
+      "annual_income_inr": 240000,
+      "gender": "male",
+      "state": "Maharashtra",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "self-employed shop owner",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit"
+      ],
+      "failed": [
+        "scheme is for Minority",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks (or equivalent grade) in the previous final examination",
+        "Not eligible if: violates school discipline",
+        "Not eligible if: any other terms and conditions of the scholarship",
+        "Not eligible if: any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtained scholarship by false statement",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: any other scheme for this purpose"
+      ]
+    }
+  },
+  {
+    "case_id": "C034",
+    "split": "dev",
+    "slug": "msssgc",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 16 is within the allowed range",
+        "gender matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: secured 60% or more marks in the CBSE Class 10th Examination",
+        "Also required: studying Class 11th & 12th in School (affiliated with CBSE)",
+        "Also required: tuition fee should not be more than ₹1,500/- per month during the academic year",
+        "Also required: total enhancement in tuition fees in such a school shall not be more than 10% of the tuition fee charged",
+        "Also required: Indian National",
+        "Also required: continue her school studies in Classes 11th and 12th",
+        "Also required: passed the CBSE Class 10th Examination in 2019"
+      ]
+    }
+  },
+  {
+    "case_id": "C035",
+    "split": "dev",
+    "slug": "msssgc",
+    "scope_state": null,
+    "profile": {
+      "age": 15,
+      "annual_income_inr": 150000,
+      "gender": "male",
+      "state": "Jharkhand",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 15 is within the allowed range",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured 60% or more marks in the CBSE Class 10th Examination",
+        "Also required: studying Class 11th & 12th in School (affiliated with CBSE)",
+        "Also required: tuition fee should not be more than ₹1,500/- per month during the academic year",
+        "Also required: total enhancement in tuition fees in such a school shall not be more than 10% of the tuition fee charged",
+        "Also required: Indian National",
+        "Also required: continue her school studies in Classes 11th and 12th",
+        "Also required: passed the CBSE Class 10th Examination in 2019"
+      ]
+    }
+  },
+  {
+    "case_id": "C036",
+    "split": "dev",
+    "slug": "msssgc",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "gender matches"
+      ],
+      "failed": [
+        "age 68 is above the maximum 25",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured 60% or more marks in the CBSE Class 10th Examination",
+        "Also required: studying Class 11th & 12th in School (affiliated with CBSE)",
+        "Also required: tuition fee should not be more than ₹1,500/- per month during the academic year",
+        "Also required: total enhancement in tuition fees in such a school shall not be more than 10% of the tuition fee charged",
+        "Also required: Indian National",
+        "Also required: continue her school studies in Classes 11th and 12th",
+        "Also required: passed the CBSE Class 10th Examination in 2019"
+      ]
+    }
+  },
+  {
+    "case_id": "C037",
+    "split": "dev",
+    "slug": "psgs-deg",
+    "scope_state": null,
+    "profile": {
+      "age": 19,
+      "annual_income_inr": 450000,
+      "gender": "female",
+      "state": "Assam",
+      "categories": [
+        "General"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "income is within the limit",
+        "gender matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: pursuing either the First year of the degree course OR the Second year of the Degree course through lateral entry",
+        "Also required: family income not more than ₹ 8,00,000/- per annum",
+        "Also required: eligible girls from 13 Union Territories and North Eastern States",
+        "Also required: maximum of two girl children in a family",
+        "Not eligible if: failed/drops out in a subsequent year",
+        "Not eligible if: in receipt of financial assistance from any other source",
+        "Not eligible if: gap period between qualifying examination and admission session more than two years"
+      ]
+    }
+  },
+  {
+    "case_id": "C038",
+    "split": "dev",
+    "slug": "psgs-deg",
+    "scope_state": null,
+    "profile": {
+      "age": 20,
+      "annual_income_inr": 90000,
+      "gender": "male",
+      "state": "Kerala",
+      "categories": [
+        "OBC",
+        "Minority"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: pursuing either the First year of the degree course OR the Second year of the Degree course through lateral entry",
+        "Also required: family income not more than ₹ 8,00,000/- per annum",
+        "Also required: eligible girls from 13 Union Territories and North Eastern States",
+        "Also required: maximum of two girl children in a family",
+        "Not eligible if: failed/drops out in a subsequent year",
+        "Not eligible if: in receipt of financial assistance from any other source",
+        "Not eligible if: gap period between qualifying examination and admission session more than two years"
+      ]
+    }
+  },
+  {
+    "case_id": "C039",
+    "split": "dev",
+    "slug": "psgs-deg",
+    "scope_state": null,
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "income 1200000 is above the limit 800000",
+        "scheme is for female",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: pursuing either the First year of the degree course OR the Second year of the Degree course through lateral entry",
+        "Also required: family income not more than ₹ 8,00,000/- per annum",
+        "Also required: eligible girls from 13 Union Territories and North Eastern States",
+        "Also required: maximum of two girl children in a family",
+        "Not eligible if: failed/drops out in a subsequent year",
+        "Not eligible if: in receipt of financial assistance from any other source",
+        "Not eligible if: gap period between qualifying examination and admission session more than two years"
+      ]
+    }
+  },
+  {
+    "case_id": "C040",
+    "split": "dev",
+    "slug": "gpmsup",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 14,
+      "annual_income_inr": 140000,
+      "gender": "male",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "state is Uttar Pradesh",
+        "age 14 is within the allowed range",
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for General"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: beneficiary's parents' annual income is more than ₹250000/-",
+        "Not eligible if: beneficiary is a dependent of people in traditionally untouchable occupations",
+        "Not eligible if: beneficiary's age limit is 12 to 20 years old (as of July 1st)",
+        "Not eligible if: beneficiary is not a resident of Uttar Pradesh"
+      ]
+    }
+  },
+  {
+    "case_id": "C041",
+    "split": "dev",
+    "slug": "gpmsup",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "state is Uttar Pradesh",
+        "age 16 is within the allowed range",
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for General"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: beneficiary's parents' annual income is more than ₹250000/-",
+        "Not eligible if: beneficiary is a dependent of people in traditionally untouchable occupations",
+        "Not eligible if: beneficiary's age limit is 12 to 20 years old (as of July 1st)",
+        "Not eligible if: beneficiary is not a resident of Uttar Pradesh"
+      ]
+    }
+  },
+  {
+    "case_id": "C042",
+    "split": "dev",
+    "slug": "gpmsup",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 19,
+      "annual_income_inr": 450000,
+      "gender": "female",
+      "state": "Assam",
+      "categories": [
+        "General"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 19 is within the allowed range",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Uttar Pradesh, you are in Assam",
+        "income 450000 is above the limit 250000"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: beneficiary's parents' annual income is more than ₹250000/-",
+        "Not eligible if: beneficiary is a dependent of people in traditionally untouchable occupations",
+        "Not eligible if: beneficiary's age limit is 12 to 20 years old (as of July 1st)",
+        "Not eligible if: beneficiary is not a resident of Uttar Pradesh"
+      ]
+    }
+  },
+  {
+    "case_id": "C043",
+    "split": "dev",
+    "slug": "pm-kisan",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: All Institutional Land holders",
+        "Not eligible if: Former and present holders of constitutional posts",
+        "Not eligible if: Former and present Ministers/ State Ministers and former/present Members of LokSabha/ RajyaSabha/ State Legislative Assemblies/ State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats",
+        "Not eligible if: All serving or retired officers and employees of Central/ State Government Ministries /Offices/Departments and its field units Central or State PSEs and Attached offices /Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff /Class IV/Group D employees)",
+        "Not eligible if: All superannuated/retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV/Group D employees)",
+        "Not eligible if: All Persons who paid Income Tax in last assessment year",
+        "Not eligible if: Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+      ]
+    }
+  },
+  {
+    "case_id": "C044",
+    "split": "dev",
+    "slug": "pm-kisan",
+    "scope_state": null,
+    "profile": {
+      "age": 50,
+      "annual_income_inr": 95000,
+      "gender": "female",
+      "state": "Chhattisgarh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: All Institutional Land holders",
+        "Not eligible if: Former and present holders of constitutional posts",
+        "Not eligible if: Former and present Ministers/ State Ministers and former/present Members of LokSabha/ RajyaSabha/ State Legislative Assemblies/ State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats",
+        "Not eligible if: All serving or retired officers and employees of Central/ State Government Ministries /Offices/Departments and its field units Central or State PSEs and Attached offices /Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff /Class IV/Group D employees)",
+        "Not eligible if: All superannuated/retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV/Group D employees)",
+        "Not eligible if: All Persons who paid Income Tax in last assessment year",
+        "Not eligible if: Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+      ]
+    }
+  },
+  {
+    "case_id": "C045",
+    "split": "dev",
+    "slug": "pm-kisan",
+    "scope_state": null,
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is for: farmer"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: All Institutional Land holders",
+        "Not eligible if: Former and present holders of constitutional posts",
+        "Not eligible if: Former and present Ministers/ State Ministers and former/present Members of LokSabha/ RajyaSabha/ State Legislative Assemblies/ State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats",
+        "Not eligible if: All serving or retired officers and employees of Central/ State Government Ministries /Offices/Departments and its field units Central or State PSEs and Attached offices /Autonomous Institutions under Government as well as regular employees of the Local Bodies (Excluding Multi Tasking Staff /Class IV/Group D employees)",
+        "Not eligible if: All superannuated/retired pensioners whose monthly pension is Rs.10,000/- or more (Excluding Multi Tasking Staff / Class IV/Group D employees)",
+        "Not eligible if: All Persons who paid Income Tax in last assessment year",
+        "Not eligible if: Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
+      ]
+    }
+  },
+  {
+    "case_id": "C046",
+    "split": "dev",
+    "slug": "kcc",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C047",
+    "split": "dev",
+    "slug": "kcc",
+    "scope_state": null,
+    "profile": {
+      "age": 67,
+      "annual_income_inr": 50000,
+      "gender": "male",
+      "state": "Punjab",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C048",
+    "split": "dev",
+    "slug": "kcc",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is for: farmer, tenant farmer, share cropper, self help group, joint liability group"
+      ],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C049",
+    "split": "dev",
+    "slug": "cmkry",
+    "scope_state": "Arunachal Pradesh",
+    "profile": {
+      "age": 42,
+      "annual_income_inr": 110000,
+      "gender": "male",
+      "state": "Arunachal Pradesh",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Arunachal Pradesh",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: good repayment track record",
+        "Also required: promptly repay their short-term production credit (crop loan) within one year",
+        "Also required: crop loans or Kisan Credit Card limits up to Rs. 3.00 lakhs",
+        "Also required: fulfill the eligibility criteria and documentation requirements set by the banks",
+        "Not eligible if: production of perennial food crops",
+        "Not eligible if: production of plantation crops",
+        "Not eligible if: engaged in the production of excluded crops",
+        "Not eligible if: non-farmers or individuals not actively engaged in agricultural activities"
+      ]
+    }
+  },
+  {
+    "case_id": "C050",
+    "split": "dev",
+    "slug": "cmkry",
+    "scope_state": "Arunachal Pradesh",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Arunachal Pradesh, you are in Gujarat"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: good repayment track record",
+        "Also required: promptly repay their short-term production credit (crop loan) within one year",
+        "Also required: crop loans or Kisan Credit Card limits up to Rs. 3.00 lakhs",
+        "Also required: fulfill the eligibility criteria and documentation requirements set by the banks",
+        "Not eligible if: production of perennial food crops",
+        "Not eligible if: production of plantation crops",
+        "Not eligible if: engaged in the production of excluded crops",
+        "Not eligible if: non-farmers or individuals not actively engaged in agricultural activities"
+      ]
+    }
+  },
+  {
+    "case_id": "C051",
+    "split": "dev",
+    "slug": "cmkry",
+    "scope_state": "Arunachal Pradesh",
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is only for Arunachal Pradesh, you are in Karnataka",
+        "scheme is for: farmer"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: good repayment track record",
+        "Also required: promptly repay their short-term production credit (crop loan) within one year",
+        "Also required: crop loans or Kisan Credit Card limits up to Rs. 3.00 lakhs",
+        "Also required: fulfill the eligibility criteria and documentation requirements set by the banks",
+        "Not eligible if: production of perennial food crops",
+        "Not eligible if: production of plantation crops",
+        "Not eligible if: engaged in the production of excluded crops",
+        "Not eligible if: non-farmers or individuals not actively engaged in agricultural activities"
+      ]
+    }
+  },
+  {
+    "case_id": "C052",
+    "split": "dev",
+    "slug": "agr3fmsstf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Gujarat",
+        "social category matches",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: benefited/adder under the Agriculture Support Program in Tribal Area Sub Plan & Dispersed Tribes (TASP)",
+        "Also required: purchases the agricultural equipment from the authorized manufacturer"
+      ]
+    }
+  },
+  {
+    "case_id": "C053",
+    "split": "dev",
+    "slug": "agr3fmsstf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 42,
+      "annual_income_inr": 110000,
+      "gender": "male",
+      "state": "Arunachal Pradesh",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "social category matches",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Gujarat, you are in Arunachal Pradesh"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: benefited/adder under the Agriculture Support Program in Tribal Area Sub Plan & Dispersed Tribes (TASP)",
+        "Also required: purchases the agricultural equipment from the authorized manufacturer"
+      ]
+    }
+  },
+  {
+    "case_id": "C054",
+    "split": "dev",
+    "slug": "agr3fmsstf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 67,
+      "annual_income_inr": 50000,
+      "gender": "male",
+      "state": "Punjab",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Gujarat, you are in Punjab",
+        "scheme is for ST"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: benefited/adder under the Agriculture Support Program in Tribal Area Sub Plan & Dispersed Tribes (TASP)",
+        "Also required: purchases the agricultural equipment from the authorized manufacturer"
+      ]
+    }
+  },
+  {
+    "case_id": "C055",
+    "split": "dev",
+    "slug": "ssy",
+    "scope_state": null,
+    "profile": {
+      "age": 6,
+      "annual_income_inr": 180000,
+      "gender": "female",
+      "state": "Madhya Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "child",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 6 is within the allowed range",
+        "gender matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: account holder shall have a single account under this Scheme",
+        "Also required: An account under this Scheme may be opened for a maximum of two girl children in one family",
+        "Also required: more than two accounts may be opened in a family if such children are born in the first or in the second order of birth or in both",
+        "Also required: the above proviso shall not apply to the girl child of the second order of birth if the first order of birth in the family results in two or more surviving girl children"
+      ]
+    }
+  },
+  {
+    "case_id": "C056",
+    "split": "dev",
+    "slug": "ssy",
+    "scope_state": null,
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "gender matches"
+      ],
+      "failed": [
+        "age 16 is above the maximum 10"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: account holder shall have a single account under this Scheme",
+        "Also required: An account under this Scheme may be opened for a maximum of two girl children in one family",
+        "Also required: more than two accounts may be opened in a family if such children are born in the first or in the second order of birth or in both",
+        "Also required: the above proviso shall not apply to the girl child of the second order of birth if the first order of birth in the family results in two or more surviving girl children"
+      ]
+    }
+  },
+  {
+    "case_id": "C057",
+    "split": "dev",
+    "slug": "ssy",
+    "scope_state": null,
+    "profile": {
+      "age": 15,
+      "annual_income_inr": 150000,
+      "gender": "male",
+      "state": "Jharkhand",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "age 15 is above the maximum 10",
+        "scheme is for female"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: account holder shall have a single account under this Scheme",
+        "Also required: An account under this Scheme may be opened for a maximum of two girl children in one family",
+        "Also required: more than two accounts may be opened in a family if such children are born in the first or in the second order of birth or in both",
+        "Also required: the above proviso shall not apply to the girl child of the second order of birth if the first order of birth in the family results in two or more surviving girl children"
+      ]
+    }
+  },
+  {
+    "case_id": "C058",
+    "split": "dev",
+    "slug": "pmuy",
+    "scope_state": null,
+    "profile": {
+      "age": 24,
+      "annual_income_inr": 60000,
+      "gender": "female",
+      "state": "Odisha",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "worker",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 24 is within the allowed range",
+        "gender matches",
+        "gender not excluded"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: not falling in the above 2 categories",
+        "Also required: submit 14-point declaration",
+        "Not eligible if: male member"
+      ]
+    }
+  },
+  {
+    "case_id": "C059",
+    "split": "dev",
+    "slug": "pmuy",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 68 is within the allowed range",
+        "gender matches",
+        "gender not excluded"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: not falling in the above 2 categories",
+        "Also required: submit 14-point declaration",
+        "Not eligible if: male member"
+      ]
+    }
+  },
+  {
+    "case_id": "C060",
+    "split": "dev",
+    "slug": "pmuy",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 32 is within the allowed range"
+      ],
+      "failed": [
+        "scheme is for female",
+        "scheme excludes male applicants"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: not falling in the above 2 categories",
+        "Also required: submit 14-point declaration",
+        "Not eligible if: male member"
+      ]
+    }
+  },
+  {
+    "case_id": "C061",
+    "split": "test",
+    "slug": "nps-tsep",
+    "scope_state": null,
+    "profile": {
+      "age": 35,
+      "annual_income_inr": 240000,
+      "gender": "male",
+      "state": "Maharashtra",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "self-employed shop owner",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 35 is within the allowed range",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Covered under any National Pension Scheme contributed by the Central Government",
+        "Not eligible if: member of EPFO/NPS/ESIC",
+        "Not eligible if: income taxpayer",
+        "Not eligible if: Enrolled under Pradhan Mantri Shram Yogi Maandhan Yojana",
+        "Not eligible if: Enrolled under Pradhan Mantri Kisan Maandhan Yojana"
+      ]
+    }
+  },
+  {
+    "case_id": "C062",
+    "split": "test",
+    "slug": "nps-tsep",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 32 is within the allowed range"
+      ],
+      "failed": [
+        "scheme is for: self-employed shop owner, retail owner, vyapari"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Covered under any National Pension Scheme contributed by the Central Government",
+        "Not eligible if: member of EPFO/NPS/ESIC",
+        "Not eligible if: income taxpayer",
+        "Not eligible if: Enrolled under Pradhan Mantri Shram Yogi Maandhan Yojana",
+        "Not eligible if: Enrolled under Pradhan Mantri Kisan Maandhan Yojana"
+      ]
+    }
+  },
+  {
+    "case_id": "C063",
+    "split": "test",
+    "slug": "nps-tsep",
+    "scope_state": null,
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [
+        "age 68 is above the maximum 40"
+      ],
+      "missing": [],
+      "caveats": [
+        "Not eligible if: Covered under any National Pension Scheme contributed by the Central Government",
+        "Not eligible if: member of EPFO/NPS/ESIC",
+        "Not eligible if: income taxpayer",
+        "Not eligible if: Enrolled under Pradhan Mantri Shram Yogi Maandhan Yojana",
+        "Not eligible if: Enrolled under Pradhan Mantri Kisan Maandhan Yojana"
+      ]
+    }
+  },
+  {
+    "case_id": "C064",
+    "split": "test",
+    "slug": "oapsp",
+    "scope_state": "Punjab",
+    "profile": {
+      "age": 67,
+      "annual_income_inr": 50000,
+      "gender": "male",
+      "state": "Punjab",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Punjab",
+        "age 67 is within the allowed range",
+        "income is within the limit"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: Annual Income of Beneficiary should not be more than Rs. 60,000/- per year",
+        "Also required: Beneficiary should own any of the below mentioned amount of land :-Maximum 2.5 Acre Nehri or Chahi Land, ORMaximum 5 Acre Barani Land, ORWaterlogged 5 Acre Land"
+      ]
+    }
+  },
+  {
+    "case_id": "C065",
+    "split": "test",
+    "slug": "oapsp",
+    "scope_state": "Punjab",
+    "profile": {
+      "age": 64,
+      "annual_income_inr": 35000,
+      "gender": "male",
+      "state": "Uttarakhand",
+      "categories": [
+        "General"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 64 is within the allowed range",
+        "income is within the limit"
+      ],
+      "failed": [
+        "scheme is only for Punjab, you are in Uttarakhand"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: Annual Income of Beneficiary should not be more than Rs. 60,000/- per year",
+        "Also required: Beneficiary should own any of the below mentioned amount of land :-Maximum 2.5 Acre Nehri or Chahi Land, ORMaximum 5 Acre Barani Land, ORWaterlogged 5 Acre Land"
+      ]
+    }
+  },
+  {
+    "case_id": "C066",
+    "split": "test",
+    "slug": "oapsp",
+    "scope_state": "Punjab",
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is only for Punjab, you are in Karnataka",
+        "age 28 is below the minimum 58",
+        "income 1200000 is above the limit 60000"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: Annual Income of Beneficiary should not be more than Rs. 60,000/- per year",
+        "Also required: Beneficiary should own any of the below mentioned amount of land :-Maximum 2.5 Acre Nehri or Chahi Land, ORMaximum 5 Acre Barani Land, ORWaterlogged 5 Acre Land"
+      ]
+    }
+  },
+  {
+    "case_id": "C067",
+    "split": "test",
+    "slug": "kpy",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 64,
+      "annual_income_inr": 35000,
+      "gender": "male",
+      "state": "Uttarakhand",
+      "categories": [
+        "General"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Uttarakhand",
+        "age 64 is within the allowed range",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: do farming on the same",
+        "Also required: should not get pension benefits from any other sources",
+        "Not eligible if: permanent resident of Uttarakhand"
+      ]
+    }
+  },
+  {
+    "case_id": "C068",
+    "split": "test",
+    "slug": "kpy",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 67,
+      "annual_income_inr": 50000,
+      "gender": "male",
+      "state": "Punjab",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 67 is within the allowed range",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Uttarakhand, you are in Punjab"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: do farming on the same",
+        "Also required: should not get pension benefits from any other sources",
+        "Not eligible if: permanent resident of Uttarakhand"
+      ]
+    }
+  },
+  {
+    "case_id": "C069",
+    "split": "test",
+    "slug": "kpy",
+    "scope_state": "Uttarakhand",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Uttarakhand, you are in Gujarat",
+        "age 32 is below the minimum 60"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: do farming on the same",
+        "Also required: should not get pension benefits from any other sources",
+        "Not eligible if: permanent resident of Uttarakhand"
+      ]
+    }
+  },
+  {
+    "case_id": "C070",
+    "split": "test",
+    "slug": "presm",
+    "scope_state": null,
+    "profile": {
+      "age": 20,
+      "annual_income_inr": 90000,
+      "gender": "male",
+      "state": "Kerala",
+      "categories": [
+        "OBC",
+        "Minority"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 20 is within the allowed range",
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks in the previous final examination",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling in his/her family who has been given this scholarship",
+        "Not eligible if: violating school discipline",
+        "Not eligible if: availing any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtaining benefits under this scheme",
+        "Not eligible if: obtaining benefits under any other scheme for this purpose",
+        "Not eligible if: obtaining a scholarship by false statement"
+      ]
+    }
+  },
+  {
+    "case_id": "C071",
+    "split": "test",
+    "slug": "presm",
+    "scope_state": null,
+    "profile": {
+      "age": 14,
+      "annual_income_inr": 140000,
+      "gender": "male",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 14 is within the allowed range",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "income 140000 is above the limit 100000",
+        "scheme is for Minority"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks in the previous final examination",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling in his/her family who has been given this scholarship",
+        "Not eligible if: violating school discipline",
+        "Not eligible if: availing any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtaining benefits under this scheme",
+        "Not eligible if: obtaining benefits under any other scheme for this purpose",
+        "Not eligible if: obtaining a scholarship by false statement"
+      ]
+    }
+  },
+  {
+    "case_id": "C072",
+    "split": "test",
+    "slug": "presm",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit"
+      ],
+      "failed": [
+        "age 32 is above the maximum 25",
+        "scheme is for Minority",
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: secured not less than 50% marks in the previous final examination",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling in his/her family who has been given this scholarship",
+        "Not eligible if: violating school discipline",
+        "Not eligible if: availing any other scholarship out of all the available Scholarships of Central Government meant for SC/ST/OBC/minority",
+        "Not eligible if: obtaining benefits under this scheme",
+        "Not eligible if: obtaining benefits under any other scheme for this purpose",
+        "Not eligible if: obtaining a scholarship by false statement"
+      ]
+    }
+  },
+  {
+    "case_id": "C073",
+    "split": "test",
+    "slug": "obcpms",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 14,
+      "annual_income_inr": 140000,
+      "gender": "male",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "state is Uttar Pradesh",
+        "age 14 is within the allowed range",
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: Beneficiary's parents' annual income should not be more than ₹2,00,000/-",
+        "Also required: All the children of the applicant's parents will be eligible",
+        "Also required: Students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: untouchable occupations"
+      ]
+    }
+  },
+  {
+    "case_id": "C074",
+    "split": "test",
+    "slug": "obcpms",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 16,
+      "annual_income_inr": 120000,
+      "gender": "female",
+      "state": "Uttar Pradesh",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "state is Uttar Pradesh",
+        "age 16 is within the allowed range",
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for OBC"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: Beneficiary's parents' annual income should not be more than ₹2,00,000/-",
+        "Also required: All the children of the applicant's parents will be eligible",
+        "Also required: Students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: untouchable occupations"
+      ]
+    }
+  },
+  {
+    "case_id": "C075",
+    "split": "test",
+    "slug": "obcpms",
+    "scope_state": "Uttar Pradesh",
+    "profile": {
+      "age": 20,
+      "annual_income_inr": 90000,
+      "gender": "male",
+      "state": "Kerala",
+      "categories": [
+        "OBC",
+        "Minority"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 20 is within the allowed range",
+        "income is within the limit",
+        "social category matches",
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Uttar Pradesh, you are in Kerala"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: Beneficiary's parents' annual income should not be more than ₹2,00,000/-",
+        "Also required: All the children of the applicant's parents will be eligible",
+        "Also required: Students cannot receive other scholarships alongside this one (with some exceptions)",
+        "Not eligible if: untouchable occupations"
+      ]
+    }
+  },
+  {
+    "case_id": "C076",
+    "split": "test",
+    "slug": "post-dis",
+    "scope_state": null,
+    "profile": {
+      "age": 21,
+      "annual_income_inr": 160000,
+      "gender": "female",
+      "state": "Tamil Nadu",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "student",
+      "is_disabled": true,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "income is within the limit",
+        "student requirement met",
+        "occupation matches",
+        "disability requirement met"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: disabled percentage of 40% or above",
+        "Also required: total annual income of parents/guardians not exceeding ₹ 2.50 Lakh per Annum",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling of the family who has been given this scholarship",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: second child is a twin",
+        "Not eligible if: cannot hold any other scholarship or stipend",
+        "Not eligible if: furnishes false information / document",
+        "Not eligible if: has to repeat a class"
+      ]
+    }
+  },
+  {
+    "case_id": "C077",
+    "split": "test",
+    "slug": "post-dis",
+    "scope_state": null,
+    "profile": {
+      "age": 45,
+      "annual_income_inr": 40000,
+      "gender": "male",
+      "state": "Bihar",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": true,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "disability requirement met"
+      ],
+      "failed": [
+        "scheme requires applicant to be a student",
+        "scheme is for: student"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: disabled percentage of 40% or above",
+        "Also required: total annual income of parents/guardians not exceeding ₹ 2.50 Lakh per Annum",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling of the family who has been given this scholarship",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: second child is a twin",
+        "Not eligible if: cannot hold any other scholarship or stipend",
+        "Not eligible if: furnishes false information / document",
+        "Not eligible if: has to repeat a class"
+      ]
+    }
+  },
+  {
+    "case_id": "C078",
+    "split": "test",
+    "slug": "post-dis",
+    "scope_state": null,
+    "profile": {
+      "age": 19,
+      "annual_income_inr": 450000,
+      "gender": "female",
+      "state": "Assam",
+      "categories": [
+        "General"
+      ],
+      "occupation": "student",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "student requirement met",
+        "occupation matches"
+      ],
+      "failed": [
+        "income 450000 is above the limit 250000",
+        "scheme requires a disability"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: disabled percentage of 40% or above",
+        "Also required: total annual income of parents/guardians not exceeding ₹ 2.50 Lakh per Annum",
+        "Also required: not availing any other scholarship by the govt",
+        "Also required: not the third sibling of the family who has been given this scholarship",
+        "Not eligible if: more than two students from a family",
+        "Not eligible if: second child is a twin",
+        "Not eligible if: cannot hold any other scholarship or stipend",
+        "Not eligible if: furnishes false information / document",
+        "Not eligible if: has to repeat a class"
+      ]
+    }
+  },
+  {
+    "case_id": "C079",
+    "split": "test",
+    "slug": "pmfby",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: have a valid and authenticated land ownership certificate or a valid land tenancy agreement",
+        "Also required: have applied for insurance coverage within the prescribed time frame",
+        "Also required: have not received any compensation for the same crop loss from any other source",
+        "Also required: have a valid bank account and provide details of their bank account, along with a valid identity proof, at the time of enrollment",
+        "Also required: are growing notified crops in a notified area during the season",
+        "Also required: have an insurable interest in the crop",
+        "Not eligible if: War & kindred perils",
+        "Not eligible if: nuclear risks",
+        "Not eligible if: riots",
+        "Not eligible if: malicious damage",
+        "Not eligible if: theft",
+        "Not eligible if: act of enmity",
+        "Not eligible if: grazed and/or destroyed by domestic and/or wild animals",
+        "Not eligible if: Post-Harvest losses",
+        "Not eligible if: harvested crop bundled and heaped at a place before threshing",
+        "Not eligible if: other preventable risks"
+      ]
+    }
+  },
+  {
+    "case_id": "C080",
+    "split": "test",
+    "slug": "pmfby",
+    "scope_state": null,
+    "profile": {
+      "age": 50,
+      "annual_income_inr": 95000,
+      "gender": "female",
+      "state": "Chhattisgarh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: have a valid and authenticated land ownership certificate or a valid land tenancy agreement",
+        "Also required: have applied for insurance coverage within the prescribed time frame",
+        "Also required: have not received any compensation for the same crop loss from any other source",
+        "Also required: have a valid bank account and provide details of their bank account, along with a valid identity proof, at the time of enrollment",
+        "Also required: are growing notified crops in a notified area during the season",
+        "Also required: have an insurable interest in the crop",
+        "Not eligible if: War & kindred perils",
+        "Not eligible if: nuclear risks",
+        "Not eligible if: riots",
+        "Not eligible if: malicious damage",
+        "Not eligible if: theft",
+        "Not eligible if: act of enmity",
+        "Not eligible if: grazed and/or destroyed by domestic and/or wild animals",
+        "Not eligible if: Post-Harvest losses",
+        "Not eligible if: harvested crop bundled and heaped at a place before threshing",
+        "Not eligible if: other preventable risks"
+      ]
+    }
+  },
+  {
+    "case_id": "C081",
+    "split": "test",
+    "slug": "pmfby",
+    "scope_state": null,
+    "profile": {
+      "age": 28,
+      "annual_income_inr": 1200000,
+      "gender": "male",
+      "state": "Karnataka",
+      "categories": [
+        "General"
+      ],
+      "occupation": "engineer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is for: farmer"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: have a valid and authenticated land ownership certificate or a valid land tenancy agreement",
+        "Also required: have applied for insurance coverage within the prescribed time frame",
+        "Also required: have not received any compensation for the same crop loss from any other source",
+        "Also required: have a valid bank account and provide details of their bank account, along with a valid identity proof, at the time of enrollment",
+        "Also required: are growing notified crops in a notified area during the season",
+        "Also required: have an insurable interest in the crop",
+        "Not eligible if: War & kindred perils",
+        "Not eligible if: nuclear risks",
+        "Not eligible if: riots",
+        "Not eligible if: malicious damage",
+        "Not eligible if: theft",
+        "Not eligible if: act of enmity",
+        "Not eligible if: grazed and/or destroyed by domestic and/or wild animals",
+        "Not eligible if: Post-Harvest losses",
+        "Not eligible if: harvested crop bundled and heaped at a place before threshing",
+        "Not eligible if: other preventable risks"
+      ]
+    }
+  },
+  {
+    "case_id": "C082",
+    "split": "test",
+    "slug": "rgkny",
+    "scope_state": "Chhattisgarh",
+    "profile": {
+      "age": 50,
+      "annual_income_inr": 95000,
+      "gender": "female",
+      "state": "Chhattisgarh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "eligible",
+      "passed": [
+        "state is Chhattisgarh",
+        "age 50 is within the allowed range",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C083",
+    "split": "test",
+    "slug": "rgkny",
+    "scope_state": "Chhattisgarh",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 32 is within the allowed range",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Chhattisgarh, you are in Gujarat"
+      ],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C084",
+    "split": "test",
+    "slug": "rgkny",
+    "scope_state": "Chhattisgarh",
+    "profile": {
+      "age": 6,
+      "annual_income_inr": 180000,
+      "gender": "female",
+      "state": "Madhya Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "child",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [],
+      "failed": [
+        "scheme is only for Chhattisgarh, you are in Madhya Pradesh",
+        "age 6 is below the minimum 18",
+        "scheme is for: marginal_farmer, small_farmer, large_farmer"
+      ],
+      "missing": [],
+      "caveats": []
+    }
+  },
+  {
+    "case_id": "C085",
+    "split": "test",
+    "slug": "agr4fmsscf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 67,
+      "annual_income_inr": 50000,
+      "gender": "male",
+      "state": "Punjab",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "social category matches",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is only for Gujarat, you are in Punjab"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: purchases from the authorized dealer of the manufacturer included in the panel",
+        "Not eligible if: permanent residents of other states"
+      ]
+    }
+  },
+  {
+    "case_id": "C086",
+    "split": "test",
+    "slug": "agr4fmsscf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "state is Gujarat",
+        "occupation matches"
+      ],
+      "failed": [
+        "scheme is for SC"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: purchases from the authorized dealer of the manufacturer included in the panel",
+        "Not eligible if: permanent residents of other states"
+      ]
+    }
+  },
+  {
+    "case_id": "C087",
+    "split": "test",
+    "slug": "agr4fmsscf",
+    "scope_state": "Gujarat",
+    "profile": {
+      "age": 68,
+      "annual_income_inr": 36000,
+      "gender": "female",
+      "state": "Rajasthan",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "unemployed",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "social category matches"
+      ],
+      "failed": [
+        "scheme is only for Gujarat, you are in Rajasthan",
+        "scheme is for: farmer"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: in 208 talukas where the SMAM scheme is not implemented",
+        "Also required: purchases from the authorized dealer of the manufacturer included in the panel",
+        "Not eligible if: permanent residents of other states"
+      ]
+    }
+  },
+  {
+    "case_id": "C088",
+    "split": "test",
+    "slug": "pmmvy",
+    "scope_state": null,
+    "profile": {
+      "age": 24,
+      "annual_income_inr": 60000,
+      "gender": "female",
+      "state": "Odisha",
+      "categories": [
+        "SC"
+      ],
+      "occupation": "worker",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "possibly_eligible",
+      "passed": [
+        "age 24 is within the allowed range",
+        "income is within the limit",
+        "gender matches",
+        "occupation matches"
+      ],
+      "failed": [],
+      "missing": [],
+      "caveats": [
+        "Also required: first live birth",
+        "Also required: second girl child",
+        "Also required: second pregnancy",
+        "Also required: partial disability",
+        "Also required: full disability",
+        "Also required: beneficiary under PMJAY",
+        "Also required: beneficiary under Kisan Samman Nidhi",
+        "Also required: beneficiary under MGNREGA",
+        "Also required: beneficiary under NFSA",
+        "Also required: beneficiary under Ayushman Bharat",
+        "Also required: beneficiary under Pradhan Mantri Jan Aarogya Yojana",
+        "Also required: beneficiary under PMMVY 2.0",
+        "Not eligible if: beneficiary's husband's Aadhaar is not mandatory",
+        "Not eligible if: beneficiary in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force"
+      ]
+    }
+  },
+  {
+    "case_id": "C089",
+    "split": "test",
+    "slug": "pmmvy",
+    "scope_state": null,
+    "profile": {
+      "age": 6,
+      "annual_income_inr": 180000,
+      "gender": "female",
+      "state": "Madhya Pradesh",
+      "categories": [
+        "OBC"
+      ],
+      "occupation": "child",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": false,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "income is within the limit",
+        "gender matches"
+      ],
+      "failed": [
+        "age 6 is below the minimum 19",
+        "scheme is for: employed"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: first live birth",
+        "Also required: second girl child",
+        "Also required: second pregnancy",
+        "Also required: partial disability",
+        "Also required: full disability",
+        "Also required: beneficiary under PMJAY",
+        "Also required: beneficiary under Kisan Samman Nidhi",
+        "Also required: beneficiary under MGNREGA",
+        "Also required: beneficiary under NFSA",
+        "Also required: beneficiary under Ayushman Bharat",
+        "Also required: beneficiary under Pradhan Mantri Jan Aarogya Yojana",
+        "Also required: beneficiary under PMMVY 2.0",
+        "Not eligible if: beneficiary's husband's Aadhaar is not mandatory",
+        "Not eligible if: beneficiary in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force"
+      ]
+    }
+  },
+  {
+    "case_id": "C090",
+    "split": "test",
+    "slug": "pmmvy",
+    "scope_state": null,
+    "profile": {
+      "age": 32,
+      "annual_income_inr": 85000,
+      "gender": "male",
+      "state": "Gujarat",
+      "categories": [
+        "ST"
+      ],
+      "occupation": "farmer",
+      "is_disabled": false,
+      "disability_percent": null,
+      "is_bpl": true,
+      "is_student": null,
+      "education_stage": null,
+      "marital_status": null,
+      "land_hectares": null,
+      "is_govt_employee": null,
+      "is_income_tax_payer": null
+    },
+    "expected": {
+      "status": "not_eligible",
+      "passed": [
+        "age 32 is within the allowed range",
+        "income is within the limit"
+      ],
+      "failed": [
+        "scheme is for female",
+        "scheme is for: employed"
+      ],
+      "missing": [],
+      "caveats": [
+        "Also required: first live birth",
+        "Also required: second girl child",
+        "Also required: second pregnancy",
+        "Also required: partial disability",
+        "Also required: full disability",
+        "Also required: beneficiary under PMJAY",
+        "Also required: beneficiary under Kisan Samman Nidhi",
+        "Also required: beneficiary under MGNREGA",
+        "Also required: beneficiary under NFSA",
+        "Also required: beneficiary under Ayushman Bharat",
+        "Also required: beneficiary under Pradhan Mantri Jan Aarogya Yojana",
+        "Also required: beneficiary under PMMVY 2.0",
+        "Not eligible if: beneficiary's husband's Aadhaar is not mandatory",
+        "Not eligible if: beneficiary in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force"
+      ]
+    }
+  }
+]

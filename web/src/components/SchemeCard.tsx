@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   ArrowRight,
@@ -156,7 +157,10 @@ export function SchemeCard({ evaluation, language }: SchemeCardProps) {
   }
 
   return (
-    <article className="rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:shadow-md">
+    <article
+      data-status={evaluation.status}
+      className="scheme-card rounded-2xl border border-slate-200/90 bg-white p-3.5 shadow-sm transition hover:shadow-md"
+    >
       {/* 1. Top Pill Row: Category Pill + Scope Pill on Left, Status Pill on Right */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -240,25 +244,37 @@ export function SchemeCard({ evaluation, language }: SchemeCardProps) {
         </div>
       </div>
 
-      {/* 3. Footer Row: "View Details ->" on Left, "Verify on myscheme.gov.in ↗" Navy CTA on Right */}
+      {/* 3. Footer Row: "View Details ->" & "Open scheme page" on Left, "Verify on myscheme.gov.in ↗" Navy CTA on Right */}
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
-        <button
-          type="button"
-          onClick={() => setShowDetails(!showDetails)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#132F5B] hover:underline"
-        >
-          <ExternalLink className="h-3.5 w-3.5" />
-          <span>
-            {showDetails
-              ? language === "hi"
-                ? "विवरण छुपाएं"
-                : "Hide Details"
-              : language === "hi"
-                ? "विवरण देखें"
-                : "View Details"}
-          </span>
-          <ArrowRight className="h-3.5 w-3.5" />
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setShowDetails(!showDetails)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#132F5B] hover:underline"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>
+              {showDetails
+                ? language === "hi"
+                  ? "विवरण छुपाएं"
+                  : "Hide Details"
+                : language === "hi"
+                  ? "विवरण देखें"
+                  : "View Details"}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+
+          <Link
+            href={`/schemes/${evaluation.slug}`}
+            className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-[#132F5B] hover:underline"
+          >
+            <span>
+              {language === "hi" ? "योजना पेज खोलें" : "Open scheme page"}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
 
         <a
           href={evaluation.url}

@@ -63,6 +63,13 @@ export function Navbar({
 
   return (
     <header className="w-full shadow-sm">
+      <a
+        href="#workspace"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#0F2749] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white focus:shadow-lg"
+      >
+        {language === "hi" ? "चेकर पर जाएँ" : "Skip to checker"}
+      </a>
+
       {/* 1. Taller Top Deep Navy Disclaimer & Trust Strip */}
       <div className="bg-[#0F2749] text-white px-6 py-3 text-xs sm:text-[13.5px]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
@@ -70,7 +77,7 @@ export function Navbar({
             <Info className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 fill-white text-[#0F2749]" />
             {language === "hi" ? (
               <span>
-                <strong>EligiBharat</strong> एक ओपन-सोर्स छात्र परियोजना है, कोई आधिकारिक सरकारी पोर्टल नहीं। सभी विवरण{" "}
+                <strong>EligiBharat</strong> एक ओपन-सोर्स छात्र परियोजना है, कोई आधिकारिक सरकारी पोर्टल नहीं। विवरण{" "}
                 <a
                   href="https://www.myscheme.gov.in"
                   target="_blank"
@@ -79,11 +86,11 @@ export function Navbar({
                 >
                   myscheme.gov.in
                 </a>{" "}
-                पर सत्यापित करें।
+                पर सत्यापित करें। प्रोफ़ाइल इसी ब्राउज़र में रहती है जब तक आप &ldquo;मेरा डेटा मिटाएं&rdquo; न चुनें (टैब बंद करने से नहीं मिटती; चैट डेटाबेस में सहेजी नहीं जाती)।
               </span>
             ) : (
               <span>
-                <strong>EligiBharat</strong> is an open-source student project, NOT an official government portal. Verify all details on{" "}
+                <strong>EligiBharat</strong> is an open-source student project, NOT an official government portal. Verify on{" "}
                 <a
                   href="https://www.myscheme.gov.in"
                   target="_blank"
@@ -92,18 +99,26 @@ export function Navbar({
                 >
                   myscheme.gov.in
                 </a>
-                .
+                . Your profile stays in this browser until Clear my data (closing the tab does not erase it; chat requests are not written to a database).
               </span>
             )}
           </div>
 
           <div className="hidden md:flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-slate-200">
             <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-            <span>100% Local</span>
+            <span>{language === "hi" ? "100% लोकल" : "100% Local"}</span>
             <span className="text-slate-500">|</span>
-            <span>Deterministic Rule Engine</span>
+            <span>
+              {language === "hi"
+                ? "नियम-आधारित इंजन"
+                : "Deterministic Rule Engine"}
+            </span>
             <span className="text-slate-500">|</span>
-            <span>{totalSchemes} Verified Schemes</span>
+            <span>
+              {language === "hi"
+                ? `${totalSchemes} सत्यापित योजनाएं`
+                : `${totalSchemes} Verified Schemes`}
+            </span>
           </div>
         </div>
       </div>
@@ -124,9 +139,19 @@ export function Navbar({
                 <span className="text-[#EA580C]">Bharat</span>
               </div>
               <p className="mt-1 text-xs leading-snug font-medium text-slate-700 max-w-[300px]">
-                Transparent, Open-Source Indian Government
-                <br />
-                Scheme Eligibility Assistant (English &amp; हिन्दी)
+                {language === "hi" ? (
+                  <>
+                    पारदर्शी, ओपन-सोर्स भारतीय सरकारी
+                    <br />
+                    योजना पात्रता सहायक (English &amp; हिन्दी)
+                  </>
+                ) : (
+                  <>
+                    Transparent, Open-Source Indian Government
+                    <br />
+                    Scheme Eligibility Assistant (English &amp; हिन्दी)
+                  </>
+                )}
               </p>
             </div>
           </Link>
