@@ -55,10 +55,10 @@ export default function HomePage() {
         <HeroBanner language={language} />
       </div>
 
-      {/* 3. Three-Column Interactive Workspace Anchored Smoothly into Hero */}
+      {/* 3. Three-Column Interactive Workspace with Clean Top Gap Below Hero */}
       <main
         id="workspace"
-        className="relative z-20 mx-auto -mt-5 w-full max-w-[1440px] flex-1 px-4 pb-6 sm:px-6 print:mt-0 print:px-0"
+        className="relative z-20 mx-auto w-full max-w-[1440px] flex-1 px-4 pt-7 pb-8 sm:px-6 print:mt-0 print:px-0 print:pt-0"
       >
         <div className="print-hide">
           <WorkspaceTabs
