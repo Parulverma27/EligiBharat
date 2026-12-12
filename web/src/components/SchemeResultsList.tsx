@@ -35,8 +35,8 @@ export function SchemeResultsList({
 
   const isCoreProfileEmpty = profile
     ? profile.age === null &&
-      !profile.state &&
-      profile.annual_income_inr === null
+    !profile.state &&
+    profile.annual_income_inr === null
     : false;
 
   const filtered = results.filter((r) => {
@@ -150,11 +150,10 @@ export function SchemeResultsList({
                       onStatusFilterChange(opt.id);
                       setShowFilterMenu(false);
                     }}
-                    className={`block w-full rounded-lg px-3 py-1.5 text-left font-semibold ${
-                      statusFilter === opt.id
-                        ? "bg-[#132F5B] text-white"
-                        : "text-slate-700 hover:bg-slate-100"
-                    }`}
+                    className={`block w-full rounded-lg px-3 py-1.5 text-left font-semibold ${statusFilter === opt.id
+                      ? "bg-[#132F5B] text-white"
+                      : "text-slate-700 hover:bg-slate-100"
+                      }`}
                   >
                     {opt.label}
                   </button>
@@ -185,19 +184,45 @@ export function SchemeResultsList({
       {/* 3. Scrollable List of Illustrated Scheme Result Cards */}
       <div className="results-scroll-list no-scrollbar max-h-[540px] space-y-3 overflow-y-auto p-3.5 pt-2">
         {isCoreProfileEmpty ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EDF4FC] text-[#132F5B]">
-              <Scale className="h-6 w-6" />
+          <div className="flex min-h-[370px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center shadow-sm">
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF4FC] text-[#132F5B] shadow-inner">
+              <Scale className="h-7 w-7" />
             </div>
-            <h3 className="mt-3 font-serif text-lg font-extrabold text-[#0F2749]">
+            <h3 className="mt-4 font-serif text-xl font-extrabold text-[#0F2749]">
               {language === "hi"
                 ? "आयु, राज्य और आय जोड़ें"
                 : "Add age, state, and income"}
             </h3>
-            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-600">
+            <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-slate-600 sm:text-[13px]">
               {language === "hi"
-                ? "अपनी पात्रता देखने के लिए बाईं ओर चैट में बताएं, प्रोफ़ाइल भरें, या कोई त्वरित उदाहरण प्रोफ़ाइल चुनें।"
+                ? "अपनी पात्रता देखने के लिए प्रोफ़ाइल में विवरण भरें, कोई त्वरित उदाहरण चुनें, या चैट सहायक में अपनी स्थिति लिखें।"
                 : "Enter your details in Your Profile, pick a quick sample persona, or describe your situation in Chat Assistant to see matching schemes."}
+            </p>
+
+            <div className="mt-5 grid w-full max-w-sm grid-cols-3 gap-2">
+              {[
+                { num: "1", en: "Age", hi: "आयु" },
+                { num: "2", en: "State", hi: "राज्य" },
+                { num: "3", en: "Income", hi: "आय" },
+              ].map((step) => (
+                <div
+                  key={step.num}
+                  className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/90 px-2 py-2.5"
+                >
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#132F5B] text-[10px] font-bold text-white">
+                    {step.num}
+                  </span>
+                  <span className="mt-1 text-[11.5px] font-bold text-[#0F2749]">
+                    {language === "hi" ? step.hi : step.en}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-5 text-[11px] font-semibold text-slate-500">
+              {language === "hi"
+                ? `${results.length} सत्यापित योजनाएं • पेंशन • छात्रवृत्ति • किसान • महिला एवं परिवार`
+                : `${results.length} verified schemes • Pensions • Scholarships • Farmers • Women & Family`}
             </p>
           </div>
         ) : filtered.length === 0 ? (

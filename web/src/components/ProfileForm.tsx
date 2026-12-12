@@ -26,13 +26,17 @@ export interface ProfileFormProps {
 const CATEGORIES: Category[] = ["SC", "ST", "OBC", "General", "EWS", "Minority"];
 
 const SAMPLE_PERSONAS: Array<{
-  labelEn: string;
-  labelHi: string;
+  titleEn: string;
+  subEn: string;
+  titleHi: string;
+  subHi: string;
   profile: UserProfile;
 }> = [
   {
-    labelEn: "32yo Farmer (Gujarat, OBC, ₹1.2L)",
-    labelHi: "32 वर्षीय किसान (गुजरात, OBC, ₹1.2L)",
+    titleEn: "32yo Farmer",
+    subEn: "Gujarat • OBC • ₹1.2L",
+    titleHi: "32 वर्षीय किसान",
+    subHi: "गुजरात • OBC • ₹1.2L",
     profile: {
       ...EMPTY_PROFILE,
       age: 32,
@@ -46,8 +50,10 @@ const SAMPLE_PERSONAS: Array<{
     },
   },
   {
-    labelEn: "68yo SC Widow (Rajasthan, ₹36k, BPL)",
-    labelHi: "68 वर्षीय विधवा (राजस्थान, SC, ₹36k, BPL)",
+    titleEn: "68yo SC Widow",
+    subEn: "Rajasthan • ₹36k • BPL",
+    titleHi: "68 वर्षीय विधवा",
+    subHi: "राजस्थान • SC • BPL",
     profile: {
       ...EMPTY_PROFILE,
       age: 68,
@@ -62,8 +68,10 @@ const SAMPLE_PERSONAS: Array<{
     },
   },
   {
-    labelEn: "16yo SC Girl Student (UP, ₹1.2L)",
-    labelHi: "16 वर्षीय छात्रा (उत्तर प्रदेश, SC, ₹1.2L)",
+    titleEn: "16yo Girl Student",
+    subEn: "UP • SC • ₹1.2L",
+    titleHi: "16 वर्षीय छात्रा",
+    subHi: "उत्तर प्रदेश • SC • ₹1.2L",
     profile: {
       ...EMPTY_PROFILE,
       age: 16,
@@ -78,8 +86,10 @@ const SAMPLE_PERSONAS: Array<{
     },
   },
   {
-    labelEn: "19yo B.Tech Girl Student (Assam, ₹4.5L)",
-    labelHi: "19 वर्षीय इंजीनियरिंग छात्रा (असम, ₹4.5L)",
+    titleEn: "19yo B.Tech Girl",
+    subEn: "Assam • Gen • ₹4.5L",
+    titleHi: "19 वर्षीय छात्रा",
+    subHi: "असम • B.Tech • ₹4.5L",
     profile: {
       ...EMPTY_PROFILE,
       age: 19,
@@ -288,12 +298,12 @@ export function ProfileForm({
             </div>
           </div>
 
-          {/* 3. Four Attribute Pill Badges on One Row */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* 3. Four Attribute Pill Badges in a Balanced 2x2 Grid */}
+          <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => setShowEditor(true)}
-              className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11.5px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100"
+              className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
             >
               {profile.categories.length > 0
                 ? profile.categories.join(", ")
@@ -305,10 +315,10 @@ export function ProfileForm({
             <button
               type="button"
               onClick={() => setShowEditor(true)}
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11.5px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
             >
-              <Tractor className="h-3.5 w-3.5 text-emerald-600" />
-              <span>{occDisplay}</span>
+              <Tractor className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+              <span className="truncate">{occDisplay}</span>
             </button>
 
             <button
@@ -324,10 +334,10 @@ export function ProfileForm({
                         : null,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11.5px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
             >
-              <Check className="h-3.5 w-3.5 stroke-[3] text-amber-500" />
-              <span>{bplDisplay}</span>
+              <Check className="h-3.5 w-3.5 shrink-0 stroke-[3] text-amber-500" />
+              <span className="truncate">{bplDisplay}</span>
             </button>
 
             <button
@@ -343,17 +353,17 @@ export function ProfileForm({
                         : null,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11.5px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
             >
-              <Accessibility className="h-3.5 w-3.5 text-blue-600" />
-              <span>{disabilityDisplay}</span>
+              <Accessibility className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+              <span className="truncate">{disabilityDisplay}</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* 2b. Profile Completeness Meter (X of 8) & Answer This Next Hint */}
-      <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5">
+      <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5">
         <div className="flex items-center justify-between text-[11px] font-bold text-[#0F2749]">
           <span>
             {language === "hi"
@@ -363,7 +373,7 @@ export function ProfileForm({
           <span className="text-slate-500">{meterPercent}%</span>
         </div>
         <div
-          className="h-2 w-full overflow-hidden rounded-full bg-slate-200"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200"
           role="progressbar"
           aria-valuenow={filledCount}
           aria-valuemin={0}
@@ -380,7 +390,7 @@ export function ProfileForm({
           />
         </div>
         {nextQuestionText && (
-          <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-xs text-[#0F2749]">
+          <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-[11.5px] leading-snug text-[#0F2749]">
             <span className="font-extrabold">
               {language === "hi" ? "अगला उत्तर दें: " : "Answer this next: "}
             </span>
@@ -391,22 +401,27 @@ export function ProfileForm({
         )}
       </div>
 
-      {/* 3b. Sample Personas Visible Immediately */}
-      <div className="mt-3 border-t border-slate-100 pt-2.5">
+      {/* 3b. Sample Personas in a Clean 2x2 Grid */}
+      <div className="mt-2.5 border-t border-slate-100 pt-2.5">
         <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
           {language === "hi"
-            ? "त्वरित उदाहरण प्रोफ़ाइल चुनें:"
+            ? "त्वरित उदाहरण प्रोफ़ाइल:"
             : "Quick Sample Personas:"}
         </span>
-        <div className="mt-1.5 flex flex-wrap gap-1.5">
+        <div className="mt-1.5 grid grid-cols-2 gap-1.5">
           {SAMPLE_PERSONAS.map((p, idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => onChange(p.profile)}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-[#0F2749] shadow-sm hover:border-[#132F5B] hover:bg-blue-50 transition"
+              className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50/90 px-2.5 py-1.5 text-left shadow-sm hover:border-[#132F5B] hover:bg-blue-50/60 transition"
             >
-              {language === "hi" ? p.labelHi : p.labelEn}
+              <span className="text-[11.5px] font-bold leading-tight text-[#0F2749]">
+                {language === "hi" ? p.titleHi : p.titleEn}
+              </span>
+              <span className="mt-0.5 text-[10px] font-medium leading-tight text-slate-500">
+                {language === "hi" ? p.subHi : p.subEn}
+              </span>
             </button>
           ))}
         </div>
@@ -601,11 +616,10 @@ export function ProfileForm({
                       key={cat}
                       type="button"
                       onClick={() => toggleCategory(cat)}
-                      className={`rounded-md border px-2 py-1 text-[11px] font-bold transition ${
-                        active
-                          ? "border-[#132F5B] bg-[#132F5B] text-white"
-                          : "border-slate-300 bg-white text-slate-700"
-                      }`}
+                      className={`rounded-md border px-2 py-1 text-[11px] font-bold transition ${active
+                        ? "border-[#132F5B] bg-[#132F5B] text-white"
+                        : "border-slate-300 bg-white text-slate-700"
+                        }`}
                     >
                       {cat}
                     </button>

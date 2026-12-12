@@ -271,20 +271,6 @@ export function ChatPanel({
           </button>
         </form>
 
-        {/* Clear my data action under chat box */}
-        <div className="flex justify-end">
-          <button
-            type="button"
-            onClick={clearMyData}
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold text-rose-700 hover:bg-rose-50 transition"
-          >
-            <Trash2 className="h-3.5 w-3.5" />
-            <span>
-              {language === "hi" ? "मेरा डेटा मिटाएं" : "Clear my data"}
-            </span>
-          </button>
-        </div>
-
         {/* 5. Real Quick Help Banner Image (or Follow-up Question overlay) */}
         {nextQuestion ? (
           <div className="rounded-xl border border-amber-300 bg-[#FFF6E0] p-3 text-xs text-[#0F2749] shadow-sm">
@@ -302,6 +288,25 @@ export function ChatPanel({
             />
           </div>
         )}
+
+        {/* 6. Clean Footer Row with Privacy Hint & Clear my data */}
+        <div className="flex items-center justify-between border-t border-slate-200/80 pt-2.5 text-[11px]">
+          <span className="font-medium text-slate-500">
+            {language === "hi"
+              ? "केवल इस ब्राउज़र में सहेजा गया"
+              : "Saved only in this browser"}
+          </span>
+          <button
+            type="button"
+            onClick={clearMyData}
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-bold text-rose-700 hover:bg-rose-50 transition"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>
+              {language === "hi" ? "मेरा डेटा मिटाएं" : "Clear my data"}
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );
