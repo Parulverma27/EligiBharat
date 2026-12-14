@@ -5,15 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   ChevronDown,
   ChevronUp,
+  Cpu,
   HelpCircle,
   MessageCircleMore,
   Search,
-  Shield,
-  Cpu,
-  Scale,
-  BookOpen,
+  UserCheck,
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -21,7 +20,7 @@ import { useSession } from "@/components/SessionProvider";
 import { SCHEMES_DATA } from "@/lib/schemesData";
 
 interface FaqItem {
-  category: "general" | "eligibility" | "privacy" | "technical";
+  category: "citizen" | "research";
   qEn: string;
   qHi: string;
   aEn: string;
@@ -29,71 +28,122 @@ interface FaqItem {
 }
 
 const FAQ_ITEMS: FaqItem[] = [
+  // Citizen-first Q&A ("For you / आपके लिए")
   {
-    category: "general",
-    qEn: "Is EligiBharat an official Government of India website?",
-    qHi: "क्या EligiBharat भारत सरकार की आधिकारिक वेबसाइट है?",
-    aEn: "No. EligiBharat is an open-source academic and student research project. It is NOT affiliated with any government ministry or portal. While every scheme links directly to its official myscheme.gov.in page, you must always verify final guidelines on the official government portal before applying.",
-    aHi: "नहीं। EligiBharat एक ओपन-सोर्स छात्र अनुसंधान परियोजना है। यह किसी भी सरकारी मंत्रालय से संबद्ध नहीं है। आवेदन करने से पहले हमेशा आधिकारिक पोर्टल myscheme.gov.in पर विवरण सत्यापित करें।",
+    category: "citizen",
+    qEn: "Is this the government?",
+    qHi: "क्या यह सरकारी वेबसाइट है?",
+    aEn: "No. EligiBharat is a free student project, not a government office. Always open myscheme.gov.in and check the official rules before you apply.",
+    aHi: "नहीं। EligiBharat एक मुफ्त छात्र परियोजना है, कोई सरकारी दफ्तर नहीं। आवेदन करने से पहले हमेशा myscheme.gov.in पर आधिकारिक नियम जाँचें।",
   },
   {
-    category: "eligibility",
-    qEn: "Does the AI (LLM) decide whether I am eligible or not?",
-    qHi: "क्या AI (LLM) तय करता है कि मैं पात्र हूँ या नहीं?",
-    aEn: "No — and that is our core safety rule. The small LLM (qwen2.5:3b) is only used once offline to extract structured JSON rules from scheme text, and online to parse your conversational message. The actual yes/no eligibility check is executed by a 100% deterministic Python/TypeScript rule engine (checker.py).",
-    aHi: "नहीं — यह हमारा मुख्य सुरक्षा नियम है। LLM का उपयोग केवल भाषा समझने के लिए किया जाता है। पात्रता की वास्तविक जांच 100% पारदर्शी नियम इंजन (checker.py) द्वारा की जाती है।",
+    category: "citizen",
+    qEn: "Do you take Aadhaar, bank details, or OTP?",
+    qHi: "क्या आप आधार, बैंक खाता या OTP लेते हैं?",
+    aEn: "No. Never enter your Aadhaar number, bank account number, or OTP here. We only ask simple details like age, state, and yearly income.",
+    aHi: "नहीं। यहाँ कभी भी अपना आधार नंबर, बैंक खाता नंबर या OTP न डालें। हम सिर्फ उम्र, राज्य और सालाना आय जैसी सामान्य बातें पूछते हैं।",
   },
   {
-    category: "eligibility",
-    qEn: "What is the difference between 'Eligible' and 'Possibly Eligible'?",
-    qHi: "'पात्र (Eligible)' और 'संभावित पात्र (Possibly Eligible)' में क्या अंतर है?",
-    aEn: "'Eligible' means every stated demographic rule (age, income, gender, state, category, occupation, disability, BPL) passed AND there are zero remaining free-text conditions. 'Possibly Eligible' means all your demographic rules passed, but the scheme has extra conditions or exclusions (such as owning a specific bank account, land ceiling, or not receiving another scholarship) that you should verify in the 'View Details' caveats list.",
-    aHi: "'पात्र (Eligible)' का अर्थ है कि आपकी सभी मुख्य शर्तें पूरी होती हैं और कोई अतिरिक्त शर्त शेष नहीं है। 'संभावित पात्र' का अर्थ है कि मुख्य नियम पूरे हैं, लेकिन कुछ अतिरिक्त शर्तें (caveats) पोर्टल पर जांचनी आवश्यक हैं।",
+    category: "citizen",
+    qEn: "Do you apply for me?",
+    qHi: "क्या आप मेरे लिए फ़ॉर्म भरते हैं?",
+    aEn: "No. We only show which schemes may match you and give you the official link. You apply yourself on the official government website or at a nearby CSC / Jan Seva Kendra.",
+    aHi: "नहीं। हम सिर्फ यह दिखाते हैं कि कौन-सी योजनाएं आपसे मिल सकती हैं और आधिकारिक लिंक देते हैं। आवेदन आपको सरकारी वेबसाइट या नजदीकी जन सेवा केंद्र (CSC) पर खुद करना होता है।",
   },
   {
-    category: "eligibility",
-    qEn: "Why does a scheme say 'Need More Info' instead of 'Eligible'?",
-    qHi: "किसी योजना में 'जानकारी अधूरी (Need More Info)' क्यों लिखा आता है?",
-    aEn: "In EligiBharat, 'Unknown' never means 'no restriction'. If a scheme requires an annual income check or state residency check and you haven't entered your income or state yet, the checker marks it as 'Need More Info' and our Chat Assistant asks you a single follow-up question for the missing fact.",
-    aHi: "EligiBharat में अज्ञात जानकारी का अर्थ 'कोई प्रतिबंध नहीं' कभी नहीं होता। यदि किसी योजना के लिए आय या राज्य की जानकारी आवश्यक है जो आपने अभी नहीं दी है, तो सिस्टम आपसे वह प्रश्न पूछता है।",
+    category: "citizen",
+    qEn: "What does “Looks eligible” mean?",
+    qHi: "“पात्र दिखते हैं” का क्या मतलब है?",
+    aEn: "It means you match all the rules we can check here (such as age, state, income, and category). Still, the government office makes the final decision after checking your documents.",
+    aHi: "इसका मतलब है कि जो नियम हम यहाँ जाँच सकते हैं (जैसे उम्र, राज्य, आय और वर्ग), वे पूरे हैं। फिर भी अंतिम फैसला आपके कागज़ देखने के बाद सरकारी दफ्तर ही करता है।",
   },
   {
-    category: "privacy",
-    qEn: "Is my personal or income data stored on any server?",
-    qHi: "क्या मेरी व्यक्तिगत या आय संबंधी जानकारी किसी सर्वर पर संग्रहीत की जाती है?",
-    aEn: "No. EligiBharat has no user accounts and chat requests are not written to a database. Your profile stays in this browser until you click Clear my data — closing the tab does not erase it, so use Clear my data on a shared device.",
-    aHi: "नहीं। EligiBharat में कोई उपयोगकर्ता खाता नहीं है और चैट अनुरोध किसी डेटाबेस में नहीं लिखे जाते। आपकी प्रोफ़ाइल इसी ब्राउज़र में रहती है जब तक आप 'मेरा डेटा मिटाएं' नहीं दबाते — टैब बंद करने से यह नहीं मिटता, इसलिए साझा डिवाइस पर 'मेरा डेटा मिटाएं' का उपयोग करें।",
+    category: "citizen",
+    qEn: "What does “Check extra conditions” mean?",
+    qHi: "“और शर्तें जाँचें” का क्या मतलब है?",
+    aEn: "Your main rules match, but the scheme has extra conditions we cannot verify here — such as land papers, bank account type, or not taking another scholarship. Read those conditions on the official page.",
+    aHi: "आपके मुख्य नियम पूरे हैं, लेकिन इस योजना में कुछ और शर्तें हैं जिन्हें हम यहाँ नहीं जाँच सकते — जैसे ज़मीन के कागज़, बैंक खाता या कोई और छात्रवृत्ति न लेना। उन्हें आधिकारिक पेज पर पढ़ें।",
   },
   {
-    category: "technical",
-    qEn: "Which schemes are currently covered in the verified benchmark?",
-    qHi: "वर्तमान में सत्यापित बेंचमार्क में कौन-कौन सी योजनाएं शामिल हैं?",
-    aEn: "The verified v2 benchmark covers 30 major central and state schemes across 4 categories: 10 Pension schemes (APY, IGNDPS, IGNWPS, NPS-TSEP, CMENSPY, MVSPY, DPSWDWP, OAP, OAPSP, KPY), 10 Scholarships (PMSFSS, Pre-Matric SC/ST/Minority, MCM-Min, CBSE Single Girl Child, Pragati, UP General/OBC, Post-Matric Disability), 7 Farmer schemes (PM-KISAN, PMFBY, KCC, RGKNY, CMKRY, Gujarat AGR-3/AGR-4), and 3 Women & Family schemes (Sukanya Samriddhi, PMMVY, Ujjwala). ChromaDB also indexes 128 schemes (1,316 chunks) from the 2,066-scheme dataset.",
-    aHi: "सत्यापित v2 बेंचमार्क में 4 श्रेणियों की 30 प्रमुख केंद्र और राज्य योजनाएं शामिल हैं: 10 पेंशन योजनाएं, 10 छात्रवृत्ति योजनाएं, 7 किसान योजनाएं, और 3 महिला एवं परिवार योजनाएं (उज्ज्वला, सुकन्या समृद्धि, मातृ वंदना)।",
+    category: "citizen",
+    qEn: "Why do you ask age, state, and income?",
+    qHi: "आप उम्र, राज्य और आय क्यों पूछते हैं?",
+    aEn: "Most pension, scholarship, farmer, and family schemes depend on those three facts. We never guess missing details — if something is empty, we ask instead of giving a wrong answer.",
+    aHi: "ज़्यादातर पेंशन, छात्रवृत्ति, किसान और परिवार योजनाएं इन्हीं तीन बातों पर निर्भर करती हैं। हम खाली जानकारी का अंदाज़ा कभी नहीं लगाते — गलत जवाब देने के बजाय आपसे पूछते हैं।",
   },
   {
-    category: "technical",
+    category: "citizen",
+    qEn: "How many schemes are on this site?",
+    qHi: "इस वेबसाइट पर कितनी योजनाएं हैं?",
+    aEn: "This site currently checks 30 verified schemes across pensions, scholarships, farmer support, and women & family schemes. India has many more schemes — you can browse all of them on myscheme.gov.in.",
+    aHi: "यह साइट अभी पेंशन, छात्रवृत्ति, किसान सहायता और महिला एवं परिवार की 30 जाँची हुई योजनाओं की जाँच करती है। भारत में और भी कई योजनाएं हैं जिन्हें आप myscheme.gov.in पर देख सकते हैं।",
+  },
+  {
+    category: "citizen",
+    qEn: "Is my data sent to a company or saved on a server?",
+    qHi: "क्या मेरा डेटा किसी कंपनी या सर्वर पर सेव होता है?",
+    aEn: "No login and no profile database. Your profile and chat stay in this browser until you click Clear my data — closing the tab does not erase them. When you send a chat message, it is sent only to this site's checker to reply, and is not saved as an account.",
+    aHi: "कोई लॉगिन और कोई प्रोफ़ाइल डेटाबेस नहीं है। आपकी प्रोफ़ाइल और चैट इसी ब्राउज़र में रहती हैं जब तक आप 'मेरा डेटा मिटाएं' नहीं दबाते — टैब बंद करने से वे नहीं मिटतीं। चैट संदेश सिर्फ जवाब बनाने के लिए इस साइट के चेकर को जाता है और खाते के रूप में सेव नहीं होता।",
+  },
+
+  // Technical / Reviewer Q&A ("For students and reviewers / छात्रों और समीक्षकों के लिए")
+  {
+    category: "research",
+    qEn: "Does the AI (LLM) decide whether a citizen is eligible?",
+    qHi: "क्या AI (LLM) तय करता है कि नागरिक पात्र है या नहीं?",
+    aEn: "No — that is our core safety rule. The small LLM (qwen2.5:3b) is used offline to extract structured Pydantic JSON rules from scheme text, and online only for language parsing. The actual eligibility verdict is computed by a 100% deterministic Python/TypeScript rule engine (checker.py / checker.ts).",
+    aHi: "नहीं — यह हमारा मुख्य सुरक्षा नियम है। छोटा LLM (qwen2.5:3b) केवल ऑफ़लाइन JSON नियम निकालने और भाषा समझने के लिए उपयोग होता है। पात्रता का असली निर्णय 100% नियम-आधारित Python/TypeScript इंजन करता है।",
+  },
+  {
+    category: "research",
+    qEn: "How was accuracy measured on the 90-case benchmark?",
+    qHi: "90-केस बेंचमार्क पर सटीकता कैसे मापी गई?",
+    aEn: "We evaluated 30 central and state schemes across 18 independent citizen personas (60 dev + 30 held-out test cases in evaluation/cases.csv). Checker v2 raised accuracy from 87.8% (m2-baseline) to 100.0% (90/90, 95% Wilson CI [95.9%, 100.0%]) with 0 false 'not_eligible' rejections. A Vitest parity suite verifies the TypeScript port against Python on all 90 fixtures.",
+    aHi: "हमने 30 योजनाओं को 18 नागरिक प्रोफ़ाइलों (60 dev + 30 test = 90 केसेस) पर जाँचा। Checker v2 ने सटीकता 87.8% से बढ़ाकर 100.0% (90/90, 95% Wilson CI [95.9%, 100.0%]) की और गलत 'अपात्र' निर्णयों को 0 कर दिया।",
+  },
+  {
+    category: "research",
+    qEn: "Which 30 schemes are covered in the verified benchmark?",
+    qHi: "सत्यापित बेंचमार्क में कौन-सी 30 योजनाएं शामिल हैं?",
+    aEn: "10 Pension schemes (APY, IGNDPS, IGNWPS, NPS-TSEP, CMENSPY, MVSPY, DPSWDWP, OAP, OAPSP, KPY), 10 Scholarships (PMSFSS, Pre-Matric SC/ST/Minority, MCM-Min, CBSE Single Girl Child, Pragati, UP General/OBC, Post-Matric Disability), 7 Farmer schemes (PM-KISAN, PMFBY, KCC, RGKNY, CMKRY, Gujarat AGR-3/AGR-4), and 3 Women & Family schemes (Sukanya Samriddhi, PMMVY, Ujjwala). ChromaDB also indexes 128 schemes (1,316 chunks) from the 2,066-scheme dataset.",
+    aHi: "10 पेंशन योजनाएं, 10 छात्रवृत्ति योजनाएं, 7 किसान योजनाएं, और 3 महिला एवं परिवार योजनाएं (सुकन्या समृद्धि, मातृ वंदना, उज्ज्वला)। ChromaDB 2,066-योजना डेटासेट से 128 योजनाओं (1,316 चंक्स) को भी इंडेक्स करता है।",
+  },
+  {
+    category: "research",
     qEn: "Can I run EligiBharat completely offline on my own laptop?",
-    qHi: "क्या मैं EligiBharat को अपने लैपटॉप पर पूरी तरह से ऑफ़लाइन चला सकता हूँ?",
-    aEn: "Yes! By installing Ollama (with qwen2.5:3b and bge-m3) and cloning our public GitHub repository, the entire RAG pipeline, rule extractor, deterministic checker, FastAPI backend, and Next.js frontend run 100% offline on a 16 GB CPU laptop at zero cost.",
-    aHi: "हाँ! Ollama (qwen2.5:3b और bge-m3) और हमारे GitHub रिपॉजिटरी की मदद से आप इसे बिना इंटरनेट या API कुंजी के अपने 16 GB RAM लैपटॉप पर पूरी तरह ऑफ़लाइन चला सकते हैं।",
+    qHi: "क्या मैं EligiBharat को अपने लैपटॉप पर पूरी तरह ऑफ़लाइन चला सकता हूँ?",
+    aEn: "Yes. Install Ollama with qwen2.5:3b and bge-m3, clone the GitHub repository, and the full RAG pipeline, rule extractor, deterministic checker, FastAPI backend, and Next.js frontend run 100% locally on a 16 GB CPU laptop with zero paid API keys.",
+    aHi: "हाँ। Ollama (qwen2.5:3b और bge-m3) और GitHub रिपॉजिटरी की मदद से पूरी पाइपलाइन बिना किसी पेड API कुंजी के 16 GB RAM लैपटॉप पर पूरी तरह ऑफ़लाइन चलती है।",
   },
 ];
 
 const CATEGORIES = [
-  { id: "all" as const, en: "All Questions", hi: "सभी प्रश्न", icon: BookOpen },
-  { id: "general" as const, en: "General", hi: "सामान्य", icon: HelpCircle },
-  { id: "eligibility" as const, en: "Eligibility Logic", hi: "पात्रता नियम", icon: Scale },
-  { id: "privacy" as const, en: "Privacy & Safety", hi: "गोपनीयता", icon: Shield },
-  { id: "technical" as const, en: "Technical & Schemes", hi: "तकनीकी", icon: Cpu },
+  {
+    id: "citizen" as const,
+    en: "For you",
+    hi: "आपके लिए",
+    icon: UserCheck,
+  },
+  {
+    id: "research" as const,
+    en: "For students and reviewers",
+    hi: "छात्रों और समीक्षकों के लिए",
+    icon: Cpu,
+  },
+  {
+    id: "all" as const,
+    en: "All Questions",
+    hi: "सभी प्रश्न",
+    icon: BookOpen,
+  },
 ];
 
 export default function FaqPage() {
   const { language, setLanguage } = useSession();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const [activeCat, setActiveCat] = useState<
-    "all" | "general" | "eligibility" | "privacy" | "technical"
-  >("all");
+  const [activeCat, setActiveCat] = useState<"citizen" | "research" | "all">(
+    "citizen"
+  );
   const [searchQuery, setSearchQuery] = useState("");
 
   const filtered = FAQ_ITEMS.filter((item) => {
@@ -130,28 +180,28 @@ export default function FaqPage() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#0F2749]/95 via-[#132F5B]/85 to-[#1E3A8A]/70" />
         </div>
 
-        <div className="relative z-10 mx-auto max-w-[1000px] px-4 py-16 sm:py-20">
+        <div className="relative z-10 mx-auto max-w-[1000px] px-4 py-14 sm:py-16">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 border border-amber-400/40 px-3.5 py-1 text-xs font-bold text-amber-300">
             <HelpCircle className="h-4 w-4" />
             <span>
               {language === "hi"
-                ? "अक्सर पूछे जाने वाले प्रश्न"
+                ? "अक्सर पूछे जाने वाले सवाल"
                 : "Frequently Asked Questions"}
             </span>
           </span>
-          <h1 className="mt-4 font-serif text-4xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.1]">
+          <h1 className="mt-4 font-serif text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-[1.1]">
             {language === "hi"
-              ? "आपके प्रश्नों के स्पष्ट उत्तर"
-              : "Frequently Asked Questions"}
+              ? "आपके सवालों के सीधे जवाब"
+              : "Simple Answers to Common Questions"}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-200 sm:text-base">
             {language === "hi"
-              ? "EligiBharat की पात्रता जांच, डेटा गोपनीयता और स्थानीय AI मॉडल के बारे में सामान्य प्रश्न।"
-              : "Everything you need to know about how EligiBharat checks scheme eligibility, protects your privacy, and runs locally."}
+              ? "आधार, आवेदन, रंगों का मतलब और आपकी जानकारी की सुरक्षा से जुड़े आसान जवाब।"
+              : "Clear answers about Aadhaar, applying, what the status colours mean, and how your browser data is handled."}
           </p>
 
           {/* Search Bar */}
-          <div className="mt-8 max-w-lg">
+          <div className="mt-6 max-w-lg">
             <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 backdrop-blur-sm focus-within:border-amber-400/60 focus-within:bg-white/15 transition">
               <Search className="h-4 w-4 text-slate-300" />
               <input
@@ -162,9 +212,7 @@ export default function FaqPage() {
                   setOpenIndex(0);
                 }}
                 placeholder={
-                  language === "hi"
-                    ? "प्रश्न खोजें..."
-                    : "Search questions..."
+                  language === "hi" ? "सवाल खोजें..." : "Search questions..."
                 }
                 className="w-full bg-transparent text-sm text-white placeholder-slate-400 outline-none"
               />
@@ -173,8 +221,11 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-[1000px] flex-1 space-y-6 px-4 py-8 sm:px-6">
-        {/* Category Filter Pills */}
+      <main
+        id="workspace"
+        className="mx-auto w-full max-w-[1000px] flex-1 space-y-6 px-4 py-8 sm:px-6"
+      >
+        {/* Category Filter Pills (Citizen tab first!) */}
         <div className="flex flex-wrap gap-2">
           {CATEGORIES.map((tab) => {
             const Icon = tab.icon;
@@ -219,16 +270,14 @@ export default function FaqPage() {
               <Search className="mx-auto h-10 w-10 text-slate-300" />
               <p className="mt-3 text-sm font-bold text-slate-500">
                 {language === "hi"
-                  ? "कोई प्रश्न नहीं मिला।"
+                  ? "कोई सवाल नहीं मिला।"
                   : "No questions match your search."}
               </p>
             </div>
           ) : (
             filtered.map((item, idx) => {
               const isOpen = openIndex === idx;
-              const catConfig = CATEGORIES.find(
-                (c) => c.id === item.category
-              );
+              const catConfig = CATEGORIES.find((c) => c.id === item.category);
               return (
                 <div
                   key={idx}
@@ -295,13 +344,13 @@ export default function FaqPage() {
             <div>
               <h3 className="font-serif text-lg font-extrabold text-[#0F2749] sm:text-xl">
                 {language === "hi"
-                  ? "कोई अन्य प्रश्न है या नियम में त्रुटि मिली?"
-                  : "Still have a question or spotted an extraction bug?"}
+                  ? "कोई और सवाल है या किसी नियम में गलती दिखी?"
+                  : "Still have a question or spotted a wrong rule?"}
               </h3>
               <p className="mt-1 text-sm text-slate-600">
                 {language === "hi"
-                  ? "संपर्क पृष्ठ के माध्यम से हमें बताएं या सीधे पात्रता जांचें।"
-                  : "Reach out on our Contact page or test your profile on the Home screen."}
+                  ? "संपर्क पेज पर हमें बताएं या सीधे अपनी योजनाएं जाँचें।"
+                  : "Tell us on the Contact page or start checking schemes on Home."}
               </p>
             </div>
           </div>
@@ -318,7 +367,7 @@ export default function FaqPage() {
               className="inline-flex items-center gap-1.5 rounded-full bg-[#132F5B] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#0F2749] transition"
             >
               <span>
-                {language === "hi" ? "पात्रता जांचें" : "Check Eligibility"}
+                {language === "hi" ? "योजनाएं जाँचें" : "Check Schemes"}
               </span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>

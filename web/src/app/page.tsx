@@ -9,6 +9,7 @@ import {
 } from "@/components/EligibilitySummary";
 import { Footer } from "@/components/Footer";
 import { HeroBanner } from "@/components/HeroBanner";
+import { HowToStrip } from "@/components/HowToStrip";
 import { Navbar } from "@/components/Navbar";
 import { ProfileForm } from "@/components/ProfileForm";
 import { SchemeResultsList } from "@/components/SchemeResultsList";
@@ -50,9 +51,10 @@ export default function HomePage() {
         totalSchemes={SCHEMES_DATA.length}
       />
 
-      {/* 2. Civic Hero Banner with Sansad Bhavan & Trust Badges */}
+      {/* 2. Civic Hero Banner + 3-Step Citizen How-To Strip */}
       <div className="print-hide">
         <HeroBanner language={language} />
+        <HowToStrip language={language} />
       </div>
 
       {/* 3. Three-Column Interactive Workspace with Clean Top Gap Below Hero */}

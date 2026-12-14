@@ -165,7 +165,29 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-[1200px] flex-1 space-y-10 px-4 py-10 sm:px-6">
+      <main
+        id="workspace"
+        className="mx-auto w-full max-w-[1200px] flex-1 space-y-10 px-4 py-10 sm:px-6"
+      >
+        {/* 0. Citizen-Friendly Summary ("In simple words") */}
+        <section className="rounded-2xl border border-amber-200 bg-[#FFF8EB] p-6 shadow-sm sm:p-8">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132F5B] px-3.5 py-1 text-xs font-bold text-white">
+            {language === "hi" ? "आसान शब्दों में" : "In simple words"}
+          </span>
+          <p className="mt-4 max-w-4xl font-serif text-lg font-bold leading-relaxed text-[#0F2749] sm:text-xl">
+            {language === "hi"
+              ? "EligiBharat एक छात्र परियोजना है। आप अपने बारे में बताते हैं। तय नियमों की सूची जाँची जाती है। हाँ या ना का फैसला कोई AI नहीं करता। आवेदन सरकारी साइट पर ही होता है।"
+              : "EligiBharat is a student project. You describe yourself. A fixed list of rules is checked. An AI does not decide yes or no. You still apply on the government site."}
+          </p>
+        </section>
+
+        {/* Researcher Section Divider */}
+        <div className="border-t border-slate-300/80 pt-4">
+          <p className="text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
+            {language === "hi" ? "शोध के लिए" : "For researchers"}
+          </p>
+        </div>
+
         {/* 1. Three Core Design Pillars */}
         <section>
           <div className="text-center">

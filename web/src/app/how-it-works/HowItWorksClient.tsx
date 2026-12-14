@@ -221,7 +221,78 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <main className="mx-auto w-full max-w-[1200px] flex-1 space-y-10 px-4 py-10 sm:px-6">
+      <main
+        id="workspace"
+        className="mx-auto w-full max-w-[1200px] flex-1 space-y-10 px-4 py-10 sm:px-6"
+      >
+        {/* 0. Citizen-Friendly 3-Step Visual Flow */}
+        <section className="rounded-2xl border border-amber-200 bg-[#FFF8EB] p-6 shadow-sm sm:p-8">
+          <div className="text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132F5B] px-3.5 py-1 text-xs font-bold text-white">
+              {language === "hi" ? "तीन आसान कदम" : "In Three Simple Steps"}
+            </span>
+            <h2 className="mt-3 font-serif text-2xl font-extrabold text-[#0F2749] sm:text-3xl">
+              {language === "hi"
+                ? "यह आम नागरिकों के लिए कैसे काम करता है"
+                : "How It Works for You"}
+            </h2>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {[
+              {
+                num: "1",
+                titleEn: "You speak or fill a few details",
+                titleHi: "आप अपने बारे में बताते हैं",
+                bodyEn:
+                  "Share simple facts like age, state, and yearly income in English or Hindi — no login and no Aadhaar needed.",
+                bodyHi:
+                  "अंग्रेज़ी या हिंदी में अपनी उम्र, राज्य और सालाना आय जैसी आसान बातें बताएं — न लॉगिन चाहिए, न आधार।",
+              },
+              {
+                num: "2",
+                titleEn: "We check a list of rules",
+                titleHi: "हम नियमों की सूची जाँचते हैं",
+                bodyEn:
+                  "Your answers are checked against a fixed list of scheme rules — green means looks eligible, yellow means check extra conditions.",
+                bodyHi:
+                  "आपके जवाब तय नियमों की सूची से मिलाए जाते हैं — हरा मतलब पात्र दिखते हैं, पीला मतलब और शर्तें जाँचें।",
+              },
+              {
+                num: "3",
+                titleEn: "You open myscheme.gov.in",
+                titleHi: "आप myscheme.gov.in खोलते हैं",
+                bodyEn:
+                  "Open the official government page linked on each card to confirm rules, see required documents, and apply directly.",
+                bodyHi:
+                  "हर कार्ड पर दिए सरकारी लिंक को खोलें, नियम व ज़रूरी कागज़ देखें, और सीधे आधिकारिक साइट पर आवेदन करें।",
+              },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="rounded-2xl border border-amber-200/80 bg-white p-5 shadow-sm"
+              >
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#132F5B] text-sm font-extrabold text-white shadow-sm">
+                  {step.num}
+                </span>
+                <h3 className="mt-3 font-serif text-lg font-extrabold text-[#0F2749]">
+                  {language === "hi" ? step.titleHi : step.titleEn}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {language === "hi" ? step.bodyHi : step.bodyEn}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technical Detail Divider */}
+        <div className="border-t border-slate-300/80 pt-4">
+          <p className="text-center text-xs font-extrabold uppercase tracking-widest text-slate-500">
+            {language === "hi" ? "तकनीकी विवरण" : "Technical detail"}
+          </p>
+        </div>
+
         {/* 1. Stage 1: Offline Pipeline */}
         <section>
           <div className="flex items-center gap-3">

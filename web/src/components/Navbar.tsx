@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,
   Compass,
   Globe,
   HelpCircle,
@@ -34,6 +35,12 @@ export function Navbar({
       labelEn: "Home",
       labelHi: "होम",
       icon: Home,
+    },
+    {
+      href: "/schemes",
+      labelEn: "Schemes",
+      labelHi: "योजनाएं",
+      icon: BookOpen,
     },
     {
       href: "/about",

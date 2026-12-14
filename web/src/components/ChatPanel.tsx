@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { MessageCircleMore, Send, Trash2 } from "lucide-react";
 import { useSession } from "@/components/SessionProvider";
 import { runConversationalTurn } from "@/lib/checker";
+import { CHAT_COPY, t } from "@/lib/copy";
 import type { ChatMessage } from "@/lib/sessionStorage";
 import type { Language, UserProfile } from "@/types/scheme";
 
@@ -195,49 +196,83 @@ export function ChatPanel({
           </div>
         </div>
 
-        {/* Conversation History (When active) */}
-        {messages.length > 0 && (
-          <div className="no-scrollbar max-h-52 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2.5 text-xs shadow-inner">
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`rounded-xl p-2.5 whitespace-pre-wrap ${
-                  m.role === "user"
-                    ? "ml-6 bg-[#132F5B] text-white"
-                    : "mr-3 border border-slate-200 bg-slate-50 text-slate-800"
-                }`}
-              >
-                <div className="mb-0.5 text-[10px] font-bold uppercase opacity-75">
-                  {m.role === "user"
-                    ? language === "hi"
-                      ? "आप"
-                      : "You"
-                    : "EligiBharat AI"}
+        {/* Conversation History OR First-Sentence Teaching Box */}
+        {messages.length > 0 ? (
+          <>
+            <div className="no-scrollbar max-h-52 space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2.5 text-xs shadow-inner">
+              {messages.map((m) => (
+                <div
+                  key={m.id}
+                  className={`rounded-xl p-2.5 whitespace-pre-wrap ${
+                    m.role === "user"
+                      ? "ml-6 bg-[#132F5B] text-white"
+                      : "mr-3 border border-slate-200 bg-slate-50 text-slate-800"
+                  }`}
+                >
+                  <div className="mb-0.5 text-[10px] font-bold uppercase opacity-75">
+                    {m.role === "user"
+                      ? language === "hi"
+                        ? "आप"
+                        : "You"
+                      : "EligiBharat"}
+                  </div>
+                  {m.content}
                 </div>
-                {m.content}
-              </div>
-            ))}
+              ))}
+            </div>
+
+            {/* Compact 3-pill quick actions when thread is active */}
+            <div className="grid grid-cols-3 gap-2">
+              {QUICK_PERSONA_PILLS.map((pill, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() =>
+                    void sendMessage(
+                      language === "hi" ? pill.messageHi : pill.messageEn
+                    )
+                  }
+                  className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-[#E4EFFB] px-2 py-2 text-center text-[11px] font-bold leading-snug text-[#0F2749] shadow-sm hover:border-[#132F5B] hover:bg-white transition"
+                >
+                  <span>{language === "hi" ? pill.line1Hi : pill.line1En}</span>
+                  <span>{language === "hi" ? pill.line2Hi : pill.line2En}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <div className="space-y-2 rounded-xl border border-slate-200/90 bg-white/95 p-3 shadow-sm">
+            <p className="font-serif text-xs font-extrabold text-[#0F2749]">
+              {t(CHAT_COPY.emptyTitle, language)}
+            </p>
+            <p className="rounded-lg bg-[#FFF8EB] px-2.5 py-1.5 text-[11px] leading-snug text-slate-700 border border-amber-200/80">
+              {t(CHAT_COPY.exampleLine, language)}
+            </p>
+            <div className="space-y-1.5 pt-0.5">
+              {QUICK_PERSONA_PILLS.map((pill, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() =>
+                    void sendMessage(
+                      language === "hi" ? pill.messageHi : pill.messageEn
+                    )
+                  }
+                  className="block w-full rounded-xl border border-slate-200 bg-[#EDF4FC]/80 px-3 py-2 text-left transition hover:border-[#132F5B] hover:bg-white"
+                >
+                  <span className="block text-[11.5px] font-extrabold text-[#0F2749]">
+                    {language === "hi"
+                      ? `${pill.line1Hi} ${pill.line2Hi}`
+                      : `${pill.line1En} ${pill.line2En}`}
+                  </span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-slate-600">
+                    &ldquo;{language === "hi" ? pill.messageHi : pill.messageEn}&rdquo;
+                  </span>
+                </button>
+              ))}
+            </div>
           </div>
         )}
-
-        {/* 3. Three 2-Line Quick Persona Pill Buttons */}
-        <div className="grid grid-cols-3 gap-2">
-          {QUICK_PERSONA_PILLS.map((pill, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() =>
-                void sendMessage(
-                  language === "hi" ? pill.messageHi : pill.messageEn
-                )
-              }
-              className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/90 bg-[#E4EFFB] px-2 py-2.5 text-center text-[11px] font-bold leading-snug text-[#0F2749] shadow-sm hover:border-[#132F5B] hover:bg-white transition"
-            >
-              <span>{language === "hi" ? pill.line1Hi : pill.line1En}</span>
-              <span>{language === "hi" ? pill.line2Hi : pill.line2En}</span>
-            </button>
-          ))}
-        </div>
 
         {/* 4. Rounded Chat Input Bar + Navy Paper-Plane Send Button */}
         <form

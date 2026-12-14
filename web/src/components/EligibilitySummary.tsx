@@ -8,6 +8,7 @@ import {
   HelpCircle,
   XCircle,
 } from "lucide-react";
+import { BROWSE_COPY, STATUS_COPY, t } from "@/lib/copy";
 import type {
   EligibilityStatus,
   Language,
@@ -39,22 +40,20 @@ export function EligibilitySummary({
 }: EligibilitySummaryProps) {
   const statusTiles: Array<{
     id: EligibilityStatus;
-    labelEn: string;
-    labelHi: string;
     count: number;
     bg: string;
     border: string;
+    dot: string;
     activeRing: string;
     titleColor: string;
     icon: React.ReactNode;
   }> = [
     {
       id: "eligible",
-      labelEn: "Eligible",
-      labelHi: "पात्र",
       count: counts.eligible,
       bg: "bg-[#E2F3E7]",
       border: "border-[#B9E2C6]",
+      dot: "bg-emerald-700",
       activeRing: "ring-2 ring-emerald-700",
       titleColor: "text-emerald-950",
       icon: (
@@ -63,33 +62,30 @@ export function EligibilitySummary({
     },
     {
       id: "possibly_eligible",
-      labelEn: "Possibly Eligible",
-      labelHi: "संभावित पात्र",
       count: counts.possibly_eligible,
       bg: "bg-[#FCECC9]",
       border: "border-[#F7D48C]",
+      dot: "bg-amber-500",
       activeRing: "ring-2 ring-amber-600",
       titleColor: "text-amber-950",
       icon: <AlertCircle className="h-7 w-7 fill-amber-500 text-white" />,
     },
     {
       id: "need_more_info",
-      labelEn: "Need More Info",
-      labelHi: "जानकारी अधूरी",
       count: counts.need_more_info,
       bg: "bg-[#DCEBFA]",
       border: "border-[#B3D2F5]",
+      dot: "bg-blue-600",
       activeRing: "ring-2 ring-blue-600",
       titleColor: "text-blue-950",
       icon: <HelpCircle className="h-7 w-7 fill-blue-600 text-white" />,
     },
     {
       id: "not_eligible",
-      labelEn: "Not Eligible",
-      labelHi: "अपात्र",
       count: counts.not_eligible,
       bg: "bg-[#FADCD9]",
       border: "border-[#F4B8B1]",
+      dot: "bg-rose-600",
       activeRing: "ring-2 ring-rose-600",
       titleColor: "text-rose-950",
       icon: <XCircle className="h-7 w-7 fill-rose-600 text-white" />,
@@ -157,9 +153,9 @@ export function EligibilitySummary({
             >
               {tile.icon}
               <span
-                className={`mt-1.5 text-[11.5px] font-extrabold leading-tight ${tile.titleColor}`}
+                className={`mt-1.5 text-[11px] font-extrabold leading-tight ${tile.titleColor}`}
               >
-                {language === "hi" ? tile.labelHi : tile.labelEn}
+                {t(STATUS_COPY[tile.id].label, language)}
               </span>
               <span
                 className={`mt-1 text-2xl font-black tracking-tight ${tile.titleColor}`}
@@ -169,6 +165,29 @@ export function EligibilitySummary({
             </button>
           );
         })}
+      </div>
+
+      {/* 2b. Plain-Language Colour Glossary */}
+      <div className="mt-3 rounded-xl border border-amber-200/80 bg-white/80 p-2.5 text-[11px] text-slate-700">
+        <p className="font-extrabold text-[#0F2749]">
+          {t(BROWSE_COPY.glossaryTitle, language)}
+        </p>
+        <ul className="mt-1.5 space-y-1">
+          {statusTiles.map((tile) => (
+            <li key={tile.id} className="flex items-start gap-2 leading-snug">
+              <span
+                className={`mt-1 h-2 w-2 shrink-0 rounded-full ${tile.dot}`}
+                aria-hidden="true"
+              />
+              <span>
+                <strong className="text-[#0F2749]">
+                  {t(STATUS_COPY[tile.id].label, language)}:
+                </strong>{" "}
+                {t(STATUS_COPY[tile.id].meaning, language)}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* 3. Filter by Category Pill Bar */}

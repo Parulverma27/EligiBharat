@@ -7,6 +7,8 @@ import {
   ArrowLeft,
   ArrowUpRight,
   CheckCircle2,
+  ClipboardList,
+  FileText,
   HelpCircle,
   Landmark,
   ShieldCheck,
@@ -16,7 +18,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { useSession } from "@/components/SessionProvider";
 import { checkScheme } from "@/lib/checker";
+import { BROWSE_COPY, STATUS_COPY, t } from "@/lib/copy";
 import { getSchemeRuleItems } from "@/lib/schemeCopy";
+import { getSchemeExplanation } from "@/lib/schemeExplain";
 import { SCHEMES_DATA } from "@/lib/schemesData";
 import type {
   EligibilityStatus,
@@ -54,36 +58,26 @@ const GROUP_LABELS: Record<
   },
 };
 
-const STATUS_META: Record<
+const STATUS_STYLE: Record<
   EligibilityStatus,
   {
-    labelEn: string;
-    labelHi: string;
     boxClass: string;
     pillClass: string;
   }
 > = {
   eligible: {
-    labelEn: "Eligible",
-    labelHi: "पात्र",
     boxClass: "border-emerald-200 bg-emerald-50 text-emerald-950",
     pillClass: "border-[#9CE0AF] bg-[#D1F2D9] text-emerald-900",
   },
   possibly_eligible: {
-    labelEn: "Possibly Eligible",
-    labelHi: "संभावित पात्र",
     boxClass: "border-amber-200 bg-[#FFF8EB] text-amber-950",
     pillClass: "border-[#F7D38B] bg-[#FDECC8] text-amber-900",
   },
   need_more_info: {
-    labelEn: "Need More Info",
-    labelHi: "जानकारी अधूरी",
     boxClass: "border-blue-200 bg-blue-50 text-blue-950",
     pillClass: "border-[#B3D2F5] bg-[#DCEBFA] text-blue-900",
   },
   not_eligible: {
-    labelEn: "Not Eligible",
-    labelHi: "अपात्र",
     boxClass: "border-rose-200 bg-rose-50 text-rose-950",
     pillClass: "border-[#F4B8B1] bg-[#FADCD9] text-rose-900",
   },
@@ -97,6 +91,8 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
   const { language, setLanguage, profile } = useSession();
 
   const ruleItems = useMemo(() => getSchemeRuleItems(scheme), [scheme]);
+  const explanation = useMemo(() => getSchemeExplanation(scheme), [scheme]);
+
   const hasCoreProfile =
     profile.age !== null ||
     Boolean(profile.state) ||
@@ -121,22 +117,26 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
         id="workspace"
         className="mx-auto w-full max-w-[1000px] flex-1 space-y-6 px-4 py-8 sm:px-6"
       >
-        {/* Back link */}
-        <div>
+        {/* Back links */}
+        <div className="flex flex-wrap items-center gap-4">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#132F5B] hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>
-              {language === "hi"
-                ? "सभी योजनाओं पर वापस जाएं"
-                : "Back to Eligibility Checker"}
+              {language === "hi" ? "होम चेकर पर वापस जाएं" : "Back to Checker"}
             </span>
+          </Link>
+          <Link
+            href="/schemes"
+            className="text-xs font-bold text-slate-600 hover:text-[#132F5B] hover:underline"
+          >
+            {language === "hi" ? "सभी 30 योजनाएं देखें" : "Browse all 30 schemes"}
           </Link>
         </div>
 
-        {/* Header Card */}
+        {/* 1. Name, Category, State or All India */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap items-center gap-2">
             <span
@@ -150,8 +150,8 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
                 {scheme.scope_state
                   ? scheme.scope_state
                   : language === "hi"
-                    ? "केंद्र सरकार"
-                    : "Central Government"}
+                    ? "संपूर्ण भारत (केंद्र सरकार)"
+                    : "All India (Central Government)"}
               </span>
             </span>
           </div>
@@ -160,37 +160,25 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
             {scheme.scheme}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <a
-              href={scheme.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#132F5B] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#0F2749] transition sm:text-sm"
-            >
-              <span>
-                {language === "hi"
-                  ? "myscheme.gov.in पर आधिकारिक विवरण देखें"
-                  : "Verify on myscheme.gov.in"}
-              </span>
-              <ArrowUpRight className="h-4 w-4" />
-            </a>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-[#0F2749] hover:bg-slate-50 transition sm:text-sm"
-            >
-              <span>
-                {language === "hi" ? "प्रोफ़ाइल संपादित करें" : "Edit Your Profile"}
-              </span>
-            </Link>
+          {/* 2. In short / संक्षेप में */}
+          <div className="mt-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#132F5B]">
+              {language === "hi" ? "संक्षेप में" : "In short"}
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-800 sm:text-base">
+              {t(explanation, language)}
+            </p>
           </div>
         </section>
 
-        {/* Section 1: Who it is for */}
+        {/* 3. Who it is usually for / आम तौर पर किसके लिए */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-[#132F5B]" />
             <h2 className="font-serif text-xl font-extrabold text-[#0F2749]">
-              {language === "hi" ? "यह योजना किसके लिए है" : "Who it is for"}
+              {language === "hi"
+                ? "आम तौर पर किसके लिए"
+                : "Who it is usually for"}
             </h2>
           </div>
 
@@ -213,8 +201,8 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
           ) : (
             <p className="mt-3 text-sm text-slate-600">
               {language === "hi"
-                ? "इस योजना के लिए कोई विशिष्ट जनसांख्यिकीय सीमा दर्ज नहीं है। नीचे दी गई अतिरिक्त शर्तें और आधिकारिक पोर्टल देखें।"
-                : "No specific demographic cutoffs are recorded in the structured rules. Review the additional conditions below and on myscheme.gov.in."}
+                ? "नीचे दी गई शर्तें और आधिकारिक myscheme.gov.in पेज पढ़ें।"
+                : "Check the additional conditions below and the official myscheme.gov.in page."}
             </p>
           )}
 
@@ -225,8 +213,8 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
                 <div>
                   <h3 className="font-serif font-extrabold text-amber-950">
                     {language === "hi"
-                      ? "अतिरिक्त शर्तें (आधिकारिक पोर्टल पर जांचें)"
-                      : "Additional conditions to verify"}
+                      ? "अतिरिक्त शर्तें (आधिकारिक साइट पर जाँचें)"
+                      : "Extra conditions to check on the official page"}
                   </h3>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-amber-950">
                     {scheme.rules.other_conditions.map((cond, idx) => (
@@ -239,7 +227,9 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
               {scheme.rules.exclusions.length > 0 && (
                 <div>
                   <h3 className="font-serif font-extrabold text-rose-950">
-                    {language === "hi" ? "अपात्रता शर्तें" : "Exclusions"}
+                    {language === "hi"
+                      ? "कौन आवेदन नहीं कर सकता"
+                      : "Who may not qualify"}
                   </h3>
                   <ul className="mt-1.5 list-disc space-y-1 pl-5 text-rose-950">
                     {scheme.rules.exclusions.map((ex, idx) => (
@@ -252,35 +242,39 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
           )}
         </section>
 
-        {/* Section 2: Your Result */}
+        {/* 4. Your result / आपका नतीजा */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="font-serif text-xl font-extrabold text-[#0F2749]">
-            {language === "hi" ? "आपका परिणाम" : "Your result"}
+            {language === "hi" ? "आपका नतीजा" : "Your result"}
           </h2>
 
           {!evaluation ? (
             <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 text-sm text-slate-700">
-              <p className="font-bold text-[#0F2749]">
-                {language === "hi"
-                  ? "अपना व्यक्तिगत परिणाम देखने के लिए आयु, राज्य या आय जोड़ें।"
-                  : "Add age, state, or income on the checker page to see your personalized result."}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-extrabold text-slate-700">
+                <HelpCircle className="h-3.5 w-3.5 text-slate-500" />
+                <span>{t(BROWSE_COPY.notCheckedYet, language)}</span>
+              </span>
+              <p className="mt-3 font-medium text-slate-700">
+                {t(BROWSE_COPY.notCheckedBanner, language)}
               </p>
               <Link
                 href="/"
                 className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#132F5B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F2749] transition"
               >
                 <span>
-                  {language === "hi" ? "प्रोफ़ाइल भरें" : "Go to Checker"}
+                  {language === "hi"
+                    ? "होम पर अपनी जानकारी भरें"
+                    : "Fill your details on Home"}
                 </span>
               </Link>
             </div>
           ) : (
             <div
-              className={`mt-4 space-y-3 rounded-xl border p-5 ${STATUS_META[evaluation.status].boxClass}`}
+              className={`mt-4 space-y-3 rounded-xl border p-5 ${STATUS_STYLE[evaluation.status].boxClass}`}
             >
               <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold ${STATUS_META[evaluation.status].pillClass}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold ${STATUS_STYLE[evaluation.status].pillClass}`}
                 >
                   {evaluation.status === "eligible" && (
                     <CheckCircle2 className="h-4 w-4 fill-emerald-700 text-white" />
@@ -294,26 +288,23 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
                   {evaluation.status === "not_eligible" && (
                     <XCircle className="h-4 w-4 fill-rose-600 text-white" />
                   )}
-                  <span>
-                    {language === "hi"
-                      ? STATUS_META[evaluation.status].labelHi
-                      : STATUS_META[evaluation.status].labelEn}
-                  </span>
+                  <span>{t(STATUS_COPY[evaluation.status].label, language)}</span>
+                </span>
+                <span className="text-xs font-semibold">
+                  {t(STATUS_COPY[evaluation.status].meaning, language)}
                 </span>
               </div>
 
               {evaluation.passed.length > 0 && (
                 <div className="text-xs sm:text-sm">
-                  <strong>{language === "hi" ? "पूर्ण नियम:" : "Passed:"}</strong>{" "}
+                  <strong>{language === "hi" ? "पास:" : "Passed:"}</strong>{" "}
                   {evaluation.passed.join(" • ")}
                 </div>
               )}
 
               {evaluation.failed.length > 0 && (
                 <div className="text-xs sm:text-sm text-rose-900">
-                  <strong>
-                    {language === "hi" ? "अपूर्ण नियम:" : "Failed:"}
-                  </strong>{" "}
+                  <strong>{language === "hi" ? "असफल:" : "Failed:"}</strong>{" "}
                   {evaluation.failed.join(" • ")}
                 </div>
               )}
@@ -321,9 +312,7 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
               {evaluation.missing.length > 0 && (
                 <div className="text-xs sm:text-sm text-blue-900">
                   <strong>
-                    {language === "hi"
-                      ? "आवश्यक जानकारी:"
-                      : "Missing profile facts:"}
+                    {language === "hi" ? "अभी और जानकारी:" : "Still needed:"}
                   </strong>{" "}
                   {evaluation.missing.join(", ")}
                 </div>
@@ -333,8 +322,8 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
                 <div className="text-xs sm:text-sm">
                   <strong>
                     {language === "hi"
-                      ? "पोर्टल पर सत्यापित करने योग्य शर्तें:"
-                      : "Caveats to verify on official portal:"}
+                      ? "आधिकारिक पृष्ठ पर जाँचें:"
+                      : "Check on the official page:"}
                   </strong>
                   <ul className="mt-1 list-disc space-y-0.5 pl-5">
                     {evaluation.caveats.map((c, idx) => (
@@ -345,6 +334,82 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
               )}
             </div>
           )}
+        </section>
+
+        {/* 5. What you should do next / अब क्या करें */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="flex items-center gap-2">
+            <ClipboardList className="h-5 w-5 text-[#132F5B]" />
+            <h2 className="font-serif text-xl font-extrabold text-[#0F2749]">
+              {language === "hi" ? "अब क्या करें" : "What you should do next"}
+            </h2>
+          </div>
+
+          <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {[
+              {
+                num: "1",
+                en: "Read this page and check the extra conditions above.",
+                hi: "इस पेज और ऊपर दी गई अतिरिक्त शर्तों को ध्यान से पढ़ें।",
+              },
+              {
+                num: "2",
+                en: "Open the official myscheme.gov.in page using the button below.",
+                hi: "नीचे दिए बटन से आधिकारिक myscheme.gov.in पेज खोलें।",
+              },
+              {
+                num: "3",
+                en: "Keep the documents listed on the official page ready and apply there.",
+                hi: "आधिकारिक पेज पर बताए गए कागज़ तैयार रखें और वहीं आवेदन करें।",
+              },
+            ].map((step) => (
+              <li
+                key={step.num}
+                className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 text-xs sm:text-sm text-slate-700"
+              >
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#132F5B] text-xs font-extrabold text-white">
+                  {step.num}
+                </span>
+                <span className="font-medium leading-snug">
+                  {language === "hi" ? step.hi : step.en}
+                </span>
+              </li>
+            ))}
+          </ol>
+
+          <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-[#FFF8EB] p-4 text-xs sm:text-sm text-amber-950">
+            <FileText className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <p className="font-medium leading-relaxed">
+              {language === "hi"
+                ? "अक्सर मांगे जाने वाले कागज़: आधार, बैंक पासबुक, आय या बीपीएल प्रमाण, और अगर योजना माँगती है तो जाति प्रमाण पत्र। आखिरी बात आधिकारिक पेज की है।"
+                : "Common papers people are asked for: Aadhaar, bank passbook, income or BPL proof, caste certificate if the scheme needs it. The official page is the last word."}
+            </p>
+          </div>
+
+          {/* 6. Large Navy Official Button */}
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href={scheme.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#132F5B] px-7 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-[#0F2749] transition"
+            >
+              <span>
+                {language === "hi"
+                  ? "myscheme.gov.in पर आधिकारिक पेज खोलें"
+                  : "Open Official Page on myscheme.gov.in"}
+              </span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-[#0F2749] hover:bg-slate-50 transition"
+            >
+              <span>
+                {language === "hi" ? "अपनी पात्रता जाँचें" : "Check Your Eligibility"}
+              </span>
+            </Link>
+          </div>
         </section>
       </main>
 

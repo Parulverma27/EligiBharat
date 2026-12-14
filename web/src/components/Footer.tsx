@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { Heart } from "lucide-react";
+import { FOOTER_COPY, t } from "@/lib/copy";
 import type { Language } from "@/types/scheme";
 
 export interface FooterProps {
@@ -39,29 +40,24 @@ export function Footer({ language }: FooterProps) {
 
         {/* Center Links */}
         <div className="flex flex-wrap items-center gap-3 text-slate-300 font-medium">
-          <Link href="/about" className="hover:text-white transition">
-            {language === "hi" ? "परिचय" : "About"}
-          </Link>
-          <span className="text-slate-600">|</span>
-          <Link href="/how-it-works" className="hover:text-white transition">
-            {language === "hi" ? "कैसे काम करता है" : "How It Works"}
+          <Link href="/schemes" className="hover:text-white transition">
+            {language === "hi" ? "योजनाएं" : "Schemes"}
           </Link>
           <span className="text-slate-600">|</span>
           <Link href="/faq" className="hover:text-white transition">
             {language === "hi" ? "प्रश्न (FAQ)" : "FAQ"}
           </Link>
           <span className="text-slate-600">|</span>
-          <a
-            href="https://www.myscheme.gov.in"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-white transition"
-          >
-            {language === "hi" ? "अस्वीकरण" : "Disclaimer"}
-          </a>
+          <Link href="/how-it-works" className="hover:text-white transition">
+            {language === "hi" ? "कैसे काम करता है" : "How It Works"}
+          </Link>
+          <span className="text-slate-600">|</span>
+          <Link href="/about" className="hover:text-white transition">
+            {language === "hi" ? "परिचय" : "About"}
+          </Link>
           <span className="text-slate-600">|</span>
           <Link href="/contact" className="hover:text-white transition">
-            {language === "hi" ? "संपर्क ▾" : "Contact ▾"}
+            {language === "hi" ? "संपर्क" : "Contact"}
           </Link>
         </div>
 
@@ -78,6 +74,11 @@ export function Footer({ language }: FooterProps) {
             className="h-7 w-auto object-contain"
           />
         </div>
+      </div>
+
+      {/* Citizen Trust Line */}
+      <div className="mx-auto mt-2.5 max-w-[1440px] border-t border-white/10 pt-2 text-center text-[11.5px] font-medium text-amber-300/95">
+        {t(FOOTER_COPY.noAadhaarLine, language)}
       </div>
     </footer>
   );

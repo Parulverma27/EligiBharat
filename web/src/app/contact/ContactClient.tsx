@@ -214,8 +214,8 @@ export default function ContactPage() {
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
             {language === "hi"
-              ? "यदि आपको किसी योजना के निकाले गए नियमों में कोई अंतर मिलता है या आप इस ओपन-सोर्स परियोजना में योगदान देना चाहते हैं, तो हमें लिखें।"
-              : "Spotted an outdated eligibility rule, want to contribute human annotations to our benchmark, or interested in running EligiBharat at your NGO or college? Send a note below."}
+              ? "गलत नियम या नई योजना के लिए हमें लिखें या GitHub इश्यू खोलें। यह सरकारी हेल्पलाइन नहीं है।"
+              : "To report a wrong rule or ask for a new scheme, write to us or open a GitHub issue. This is not a government helpline."}
           </p>
 
           {/* Quick Stats */}

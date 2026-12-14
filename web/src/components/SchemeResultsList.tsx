@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, ListFilter, Printer, Scale, Search } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronDown, Info, ListFilter, Printer, Scale, Search } from "lucide-react";
 import type { GroupFilter, StatusFilter } from "@/components/EligibilitySummary";
 import { SchemeCard } from "@/components/SchemeCard";
+import { BROWSE_COPY, STATUS_COPY, t } from "@/lib/copy";
 import type {
   CheckerEvaluation,
   Language,
@@ -32,32 +33,57 @@ export function SchemeResultsList({
 }: SchemeResultsListProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilterMenu, setShowFilterMenu] = useState(false);
+  const [userPickedMode, setUserPickedMode] = useState<
+    "matches" | "browse" | null
+  >(null);
 
-  const isCoreProfileEmpty = profile
-    ? profile.age === null &&
-    !profile.state &&
-    profile.annual_income_inr === null
+  const hasCoreFields = profile
+    ? profile.age !== null &&
+      Boolean(profile.state) &&
+      profile.annual_income_inr !== null
     : false;
 
+  // When the user completes age, state, and income, switch automatically to My matches.
+  useEffect(() => {
+    setUserPickedMode(null);
+  }, [hasCoreFields]);
+
+  const effectiveMode: "matches" | "browse" =
+    userPickedMode ?? (hasCoreFields ? "matches" : "browse");
+
   const filtered = results.filter((r) => {
-    if (statusFilter !== "all" && r.status !== statusFilter) return false;
     if (groupFilter !== "all" && r.group !== groupFilter) return false;
     if (searchQuery.trim() !== "") {
       const q = searchQuery.toLowerCase();
-      return (
+      const hit =
         r.scheme.toLowerCase().includes(q) ||
         r.slug.toLowerCase().includes(q) ||
-        (r.scope_state ?? "").toLowerCase().includes(q)
-      );
+        (r.scope_state ?? "").toLowerCase().includes(q);
+      if (!hit) return false;
     }
+
+    if (!hasCoreFields) {
+      // Browse-without-profile mode always shows all matching schemes by category/search.
+      return true;
+    }
+
+    if (statusFilter !== "all") {
+      return r.status === statusFilter;
+    }
+
+    if (effectiveMode === "matches") {
+      return r.status === "eligible" || r.status === "possibly_eligible";
+    }
+
     return true;
   });
 
-  const shownCount = isCoreProfileEmpty ? 0 : filtered.length;
+  const shownCount = filtered.length;
+  const matchTotal = counts.eligible + counts.possibly_eligible;
 
   return (
     <section className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-[#EDF4FC] shadow-md">
-      {/* 1. Deep Navy Header Bar with Real Vector Scale Icon */}
+      {/* 1. Deep Navy Header Bar */}
       <div className="flex items-center justify-between bg-[#132F5B] px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
           <Scale className="h-5 w-5 text-white" />
@@ -73,8 +99,69 @@ export function SchemeResultsList({
         </span>
       </div>
 
-      {/* 2. Search Bar + "Filters v" Button + Print Button */}
-      <div className="print-hide p-3.5 pb-2 space-y-2">
+      {/* 2. Mode Toggle (My matches vs Browse all 30) + Search + Filter + Print */}
+      <div className="print-hide p-3.5 pb-2 space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div
+            className="inline-flex rounded-full border border-slate-300 bg-white p-0.5 text-xs font-bold shadow-sm"
+            role="group"
+            aria-label={language === "hi" ? "दृश्य चुनें" : "Select list view"}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setUserPickedMode("matches");
+                onStatusFilterChange?.("all");
+              }}
+              className={`rounded-full px-3 py-1 transition ${
+                effectiveMode === "matches"
+                  ? "bg-[#132F5B] text-white shadow-sm"
+                  : "text-[#0F2749] hover:bg-slate-100"
+              }`}
+            >
+              {t(BROWSE_COPY.myMatches, language)}
+              {hasCoreFields ? ` (${matchTotal})` : ""}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setUserPickedMode("browse");
+                onStatusFilterChange?.("all");
+              }}
+              className={`rounded-full px-3 py-1 transition ${
+                effectiveMode === "browse"
+                  ? "bg-[#132F5B] text-white shadow-sm"
+                  : "text-[#0F2749] hover:bg-slate-100"
+              }`}
+            >
+              {t(BROWSE_COPY.browseAll, language)}
+            </button>
+          </div>
+
+          {hasCoreFields && matchTotal > 0 && (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#132F5B]/30 bg-white px-3 py-1 text-xs font-bold text-[#132F5B] shadow-sm hover:bg-slate-50 transition"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>
+                {language === "hi"
+                  ? "मेरे परिणाम प्रिंट / सेव करें"
+                  : "Print / save my matches"}
+              </span>
+            </button>
+          )}
+        </div>
+
+        {/* Helpful banner when age, state, or income is still missing */}
+        {!hasCoreFields && (
+          <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-xs font-semibold text-[#0F2749]">
+            <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <span>{t(BROWSE_COPY.notCheckedBanner, language)}</span>
+          </div>
+        )}
+
         <div className="flex items-center gap-2">
           <div className="relative flex flex-1 items-center rounded-full border border-slate-300 bg-white px-3.5 py-2 shadow-sm focus-within:border-[#132F5B]">
             <Search className="mr-2 h-4 w-4 shrink-0 text-slate-500" />
@@ -103,7 +190,7 @@ export function SchemeResultsList({
             </button>
 
             {showFilterMenu && onStatusFilterChange && (
-              <div className="absolute right-0 z-20 mt-1.5 w-52 rounded-xl border border-slate-200 bg-white p-1.5 text-xs shadow-lg">
+              <div className="absolute right-0 z-20 mt-1.5 w-56 rounded-xl border border-slate-200 bg-white p-1.5 text-xs shadow-lg">
                 {(
                   [
                     {
@@ -115,31 +202,19 @@ export function SchemeResultsList({
                     },
                     {
                       id: "eligible",
-                      label:
-                        language === "hi"
-                          ? `पात्र (${counts.eligible})`
-                          : `Eligible (${counts.eligible})`,
+                      label: `${t(STATUS_COPY.eligible.label, language)} (${counts.eligible})`,
                     },
                     {
                       id: "possibly_eligible",
-                      label:
-                        language === "hi"
-                          ? `संभावित पात्र (${counts.possibly_eligible})`
-                          : `Possibly Eligible (${counts.possibly_eligible})`,
+                      label: `${t(STATUS_COPY.possibly_eligible.label, language)} (${counts.possibly_eligible})`,
                     },
                     {
                       id: "need_more_info",
-                      label:
-                        language === "hi"
-                          ? `जानकारी अधूरी (${counts.need_more_info})`
-                          : `Need More Info (${counts.need_more_info})`,
+                      label: `${t(STATUS_COPY.need_more_info.label, language)} (${counts.need_more_info})`,
                     },
                     {
                       id: "not_eligible",
-                      label:
-                        language === "hi"
-                          ? `अपात्र (${counts.not_eligible})`
-                          : `Not Eligible (${counts.not_eligible})`,
+                      label: `${t(STATUS_COPY.not_eligible.label, language)} (${counts.not_eligible})`,
                     },
                   ] as Array<{ id: StatusFilter; label: string }>
                 ).map((opt) => (
@@ -148,12 +223,14 @@ export function SchemeResultsList({
                     type="button"
                     onClick={() => {
                       onStatusFilterChange(opt.id);
+                      if (opt.id !== "all") setUserPickedMode("browse");
                       setShowFilterMenu(false);
                     }}
-                    className={`block w-full rounded-lg px-3 py-1.5 text-left font-semibold ${statusFilter === opt.id
-                      ? "bg-[#132F5B] text-white"
-                      : "text-slate-700 hover:bg-slate-100"
-                      }`}
+                    className={`block w-full rounded-lg px-3 py-1.5 text-left font-semibold ${
+                      statusFilter === opt.id
+                        ? "bg-[#132F5B] text-white"
+                        : "text-slate-700 hover:bg-slate-100"
+                    }`}
                   >
                     {opt.label}
                   </button>
@@ -162,78 +239,38 @@ export function SchemeResultsList({
             )}
           </div>
         </div>
-
-        {!isCoreProfileEmpty && counts.eligible + counts.possibly_eligible > 0 && (
-          <div className="flex justify-end">
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#132F5B]/30 bg-white px-3.5 py-1.5 text-xs font-bold text-[#132F5B] shadow-sm hover:bg-slate-50 transition"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>
-                {language === "hi"
-                  ? "मेरे परिणाम प्रिंट / सेव करें"
-                  : "Print / save my matches"}
-              </span>
-            </button>
-          </div>
-        )}
       </div>
 
-      {/* 3. Scrollable List of Illustrated Scheme Result Cards */}
+      {/* 3. Scrollable List of Scheme Result Cards (Always Browseable!) */}
       <div className="results-scroll-list no-scrollbar max-h-[540px] space-y-3 overflow-y-auto p-3.5 pt-2">
-        {isCoreProfileEmpty ? (
-          <div className="flex min-h-[370px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center shadow-sm">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EDF4FC] text-[#132F5B] shadow-inner">
-              <Scale className="h-7 w-7" />
-            </div>
-            <h3 className="mt-4 font-serif text-xl font-extrabold text-[#0F2749]">
+        {filtered.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-600">
+            <p className="font-bold text-[#0F2749]">
               {language === "hi"
-                ? "आयु, राज्य और आय जोड़ें"
-                : "Add age, state, and income"}
-            </h3>
-            <p className="mx-auto mt-2 max-w-sm text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-              {language === "hi"
-                ? "अपनी पात्रता देखने के लिए प्रोफ़ाइल में विवरण भरें, कोई त्वरित उदाहरण चुनें, या चैट सहायक में अपनी स्थिति लिखें।"
-                : "Enter your details in Your Profile, pick a quick sample persona, or describe your situation in Chat Assistant to see matching schemes."}
+                ? "इस फ़िल्टर में कोई योजना नहीं मिली।"
+                : "No schemes match this view or filter."}
             </p>
-
-            <div className="mt-5 grid w-full max-w-sm grid-cols-3 gap-2">
-              {[
-                { num: "1", en: "Age", hi: "आयु" },
-                { num: "2", en: "State", hi: "राज्य" },
-                { num: "3", en: "Income", hi: "आय" },
-              ].map((step) => (
-                <div
-                  key={step.num}
-                  className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/90 px-2 py-2.5"
-                >
-                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#132F5B] text-[10px] font-bold text-white">
-                    {step.num}
-                  </span>
-                  <span className="mt-1 text-[11.5px] font-bold text-[#0F2749]">
-                    {language === "hi" ? step.hi : step.en}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <p className="mt-5 text-[11px] font-semibold text-slate-500">
-              {language === "hi"
-                ? `${results.length} सत्यापित योजनाएं • पेंशन • छात्रवृत्ति • किसान • महिला एवं परिवार`
-                : `${results.length} verified schemes • Pensions • Scholarships • Farmers • Women & Family`}
-            </p>
-          </div>
-        ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-500">
-            {language === "hi"
-              ? "इस फ़िल्टर में कोई योजना नहीं मिली। कृपया फ़िल्टर बदलें।"
-              : "No schemes match the current filter. Try selecting another category or status tile."}
+            {effectiveMode === "matches" && hasCoreFields && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUserPickedMode("browse");
+                  onStatusFilterChange?.("all");
+                }}
+                className="mt-3 rounded-full bg-[#132F5B] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0F2749] transition"
+              >
+                {t(BROWSE_COPY.browseAll, language)}
+              </button>
+            )}
           </div>
         ) : (
           filtered.map((ev) => (
-            <SchemeCard key={ev.slug} evaluation={ev} language={language} />
+            <SchemeCard
+              key={ev.slug}
+              evaluation={ev}
+              language={language}
+              browseOnly={!hasCoreFields}
+            />
           ))
         )}
       </div>
@@ -241,8 +278,8 @@ export function SchemeResultsList({
       {/* Print-only single disclaimer line */}
       <p className="hidden print:block border-t border-slate-300 px-3.5 py-3 text-[11px] font-medium text-slate-700">
         {language === "hi"
-          ? "अस्वीकरण: EligiBharat एक ओपन-सोर्स छात्र परियोजना है, कोई आधिकारिक सरकारी पोर्टल नहीं। सभी विवरण myscheme.gov.in पर सत्यापित करें।"
-          : "Disclaimer: EligiBharat is an open-source student project, NOT an official government portal. Verify all details on myscheme.gov.in."}
+          ? "यह छात्र परियोजना है। आवेदन से पहले myscheme.gov.in पर जाँच करें।"
+          : "Student project. Verify on myscheme.gov.in before you apply."}
       </p>
     </section>
   );

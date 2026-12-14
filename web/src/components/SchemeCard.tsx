@@ -14,6 +14,12 @@ import {
   PlusCircle,
   XCircle,
 } from "lucide-react";
+import {
+  BROWSE_COPY,
+  GROUP_SUPPORT_COPY,
+  STATUS_COPY,
+  t,
+} from "@/lib/copy";
 import type {
   CheckerEvaluation,
   EligibilityStatus,
@@ -24,60 +30,41 @@ import type {
 export interface SchemeCardProps {
   evaluation: CheckerEvaluation;
   language: Language;
+  browseOnly?: boolean;
 }
 
-const STATUS_CONFIG: Record<
+const STATUS_STYLE: Record<
   EligibilityStatus,
   {
     pillBg: string;
     pillText: string;
-    labelEn: string;
-    labelHi: string;
     calloutBg: string;
     calloutText: string;
-    calloutMsgEn: string;
-    calloutMsgHi: string;
   }
 > = {
   eligible: {
     pillBg: "bg-[#D1F2D9] border-[#9CE0AF]",
     pillText: "text-emerald-900",
-    labelEn: "Eligible",
-    labelHi: "पात्र",
     calloutBg: "bg-[#E5F6EB] border-[#BCE8C8]",
     calloutText: "text-emerald-950",
-    calloutMsgEn: "You are eligible for this scheme.",
-    calloutMsgHi: "आप इस योजना के लिए पात्र हैं।",
   },
   possibly_eligible: {
     pillBg: "bg-[#FDECC8] border-[#F7D38B]",
     pillText: "text-amber-900",
-    labelEn: "Possibly Eligible",
-    labelHi: "संभावित पात्र",
     calloutBg: "bg-[#FEF6E4] border-[#F7D38B]",
     calloutText: "text-amber-950",
-    calloutMsgEn: "You meet core rules; verify caveats on portal.",
-    calloutMsgHi: "मुख्य नियम पूरे हैं; पोर्टल पर शर्तें जांचें।",
   },
   need_more_info: {
     pillBg: "bg-[#DCEBFA] border-[#B3D2F5]",
     pillText: "text-blue-900",
-    labelEn: "Need More Info",
-    labelHi: "जानकारी अधूरी",
     calloutBg: "bg-[#EAF3FC] border-[#C2DBF7]",
     calloutText: "text-blue-950",
-    calloutMsgEn: "More details required",
-    calloutMsgHi: "पात्रता जांचने हेतु अधिक जानकारी आवश्यक",
   },
   not_eligible: {
     pillBg: "bg-[#FADCD9] border-[#F4B8B1]",
     pillText: "text-rose-900",
-    labelEn: "Not Eligible",
-    labelHi: "अपात्र",
     calloutBg: "bg-[#FDF0EE] border-[#F4B8B1]",
     calloutText: "text-rose-950",
-    calloutMsgEn: "Does not match one or more criteria.",
-    calloutMsgHi: "एक या अधिक पात्रता शर्तें मेल नहीं खातीं।",
   },
 };
 
@@ -121,40 +108,76 @@ const GROUP_META: Record<
   },
 };
 
-export function SchemeCard({ evaluation, language }: SchemeCardProps) {
+export function SchemeCard({
+  evaluation,
+  language,
+  browseOnly = false,
+}: SchemeCardProps) {
   const [showDetails, setShowDetails] = useState(false);
-  const cfg = STATUS_CONFIG[evaluation.status];
+  const cfg = STATUS_STYLE[evaluation.status];
+  const statusCopy = STATUS_COPY[evaluation.status];
   const grp = GROUP_META[evaluation.group] ?? GROUP_META.pension;
 
-  // Format 2-3 readable human criteria bullets matching the reference mockup
+  // Format readable bilingual criteria bullets + support type (no invented amounts)
   const r = evaluation.rules;
   const bullets: string[] = [];
 
   if (r.min_age !== null || r.max_age !== null) {
     if (r.min_age !== null && r.max_age !== null) {
-      bullets.push(`Age: ${r.min_age}-${r.max_age} years`);
+      bullets.push(
+        language === "hi"
+          ? `आयु: ${r.min_age}–${r.max_age} वर्ष`
+          : `Age: ${r.min_age}–${r.max_age} years`
+      );
     } else if (r.min_age !== null) {
-      bullets.push(`Age: ${r.min_age}+ years`);
+      bullets.push(
+        language === "hi"
+          ? `आयु: ${r.min_age}+ वर्ष`
+          : `Age: ${r.min_age}+ years`
+      );
     } else if (r.max_age !== null) {
-      bullets.push(`Age: up to ${r.max_age} years`);
+      bullets.push(
+        language === "hi"
+          ? `आयु: अधिकतम ${r.max_age} वर्ष`
+          : `Age: up to ${r.max_age} years`
+      );
     }
   } else if (r.requires_student || evaluation.group === "scholarship") {
-    bullets.push("Education: School / Post-Matric / Degree");
+    bullets.push(
+      language === "hi"
+        ? "शिक्षा: स्कूल / पोस्ट-मैट्रिक / डिग्री छात्र"
+        : "Education: School / Post-Matric / Degree"
+    );
   } else if (r.occupations.length > 0) {
-    bullets.push(`Occupation: ${r.occupations.slice(0, 2).join(", ")}`);
+    bullets.push(
+      language === "hi"
+        ? `व्यवसाय: ${r.occupations.slice(0, 2).join(", ")}`
+        : `Occupation: ${r.occupations.slice(0, 2).join(", ")}`
+    );
   }
 
   bullets.push(
-    `State: ${evaluation.scope_state ?? (language === "hi" ? "संपूर्ण भारत" : "All India")}`
+    language === "hi"
+      ? `राज्य: ${evaluation.scope_state ?? "संपूर्ण भारत"}`
+      : `State: ${evaluation.scope_state ?? "All India"}`
   );
 
   if (r.max_annual_income_inr !== null) {
+    const formatted = r.max_annual_income_inr.toLocaleString("en-IN");
     bullets.push(
-      `Income: ₹ ${r.max_annual_income_inr.toLocaleString("en-IN")} (within limit)`
+      language === "hi"
+        ? `आय सीमा: ₹ ${formatted} तक`
+        : `Income limit: up to ₹ ${formatted}`
     );
   } else if (r.social_categories.length > 0) {
-    bullets.push(`Category: ${r.social_categories.join(", ")}`);
+    bullets.push(
+      language === "hi"
+        ? `वर्ग: ${r.social_categories.join(", ")}`
+        : `Category: ${r.social_categories.join(", ")}`
+    );
   }
+
+  bullets.push(t(GROUP_SUPPORT_COPY[evaluation.group], language));
 
   return (
     <article
@@ -181,29 +204,36 @@ export function SchemeCard({ evaluation, language }: SchemeCardProps) {
           </span>
         </div>
 
-        <span
-          className={`inline-flex items-center gap-1 rounded-full border px-3 py-0.5 text-xs font-extrabold ${cfg.pillBg} ${cfg.pillText}`}
-        >
-          {evaluation.status === "eligible" && (
-            <CheckCircle2 className="h-3.5 w-3.5 fill-emerald-700 text-white" />
-          )}
-          {evaluation.status === "possibly_eligible" && (
-            <AlertCircle className="h-3.5 w-3.5 fill-amber-600 text-white" />
-          )}
-          {evaluation.status === "need_more_info" && (
-            <PlusCircle className="h-3.5 w-3.5 fill-blue-600 text-white" />
-          )}
-          {evaluation.status === "not_eligible" && (
-            <XCircle className="h-3.5 w-3.5 fill-rose-600 text-white" />
-          )}
-          <span>{language === "hi" ? cfg.labelHi : cfg.labelEn}</span>
-          {evaluation.status === "eligible" && (
-            <Check className="h-3.5 w-3.5 stroke-[3]" />
-          )}
-          {evaluation.status === "need_more_info" && (
-            <HelpCircle className="h-3.5 w-3.5" />
-          )}
-        </span>
+        {browseOnly ? (
+          <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-3 py-0.5 text-xs font-extrabold text-slate-700">
+            <HelpCircle className="h-3.5 w-3.5 text-slate-500" />
+            <span>{t(BROWSE_COPY.notCheckedYet, language)}</span>
+          </span>
+        ) : (
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border px-3 py-0.5 text-xs font-extrabold ${cfg.pillBg} ${cfg.pillText}`}
+          >
+            {evaluation.status === "eligible" && (
+              <CheckCircle2 className="h-3.5 w-3.5 fill-emerald-700 text-white" />
+            )}
+            {evaluation.status === "possibly_eligible" && (
+              <AlertCircle className="h-3.5 w-3.5 fill-amber-600 text-white" />
+            )}
+            {evaluation.status === "need_more_info" && (
+              <PlusCircle className="h-3.5 w-3.5 fill-blue-600 text-white" />
+            )}
+            {evaluation.status === "not_eligible" && (
+              <XCircle className="h-3.5 w-3.5 fill-rose-600 text-white" />
+            )}
+            <span>{t(statusCopy.label, language)}</span>
+            {evaluation.status === "eligible" && (
+              <Check className="h-3.5 w-3.5 stroke-[3]" />
+            )}
+            {evaluation.status === "need_more_info" && (
+              <HelpCircle className="h-3.5 w-3.5" />
+            )}
+          </span>
+        )}
       </div>
 
       {/* 2. Card Body: Real Cropped Photograph + Title/Bullets + Right Callout Box */}
@@ -221,7 +251,7 @@ export function SchemeCard({ evaluation, language }: SchemeCardProps) {
             </h3>
 
             <ul className="mt-1.5 space-y-1 text-xs text-slate-800">
-              {bullets.slice(0, 3).map((text, idx) => (
+              {bullets.slice(0, 4).map((text, idx) => (
                 <li key={idx} className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 shrink-0 fill-emerald-700 text-white" />
                   <span className="leading-snug font-medium">{text}</span>
@@ -232,16 +262,22 @@ export function SchemeCard({ evaluation, language }: SchemeCardProps) {
         </div>
 
         {/* Right Status Callout Box */}
-        <div
-          className={`sm:w-44 shrink-0 rounded-xl border ${cfg.calloutBg} px-3 py-2.5 text-center text-xs font-bold leading-snug ${cfg.calloutText}`}
-        >
-          <p>{language === "hi" ? cfg.calloutMsgHi : cfg.calloutMsgEn}</p>
-          {evaluation.missing.length > 0 && (
-            <p className="mt-0.5 text-[11px] font-medium opacity-90">
-              (e.g. {evaluation.missing.slice(0, 2).join(", ")})
-            </p>
-          )}
-        </div>
+        {browseOnly ? (
+          <div className="sm:w-44 shrink-0 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-center text-xs font-semibold leading-snug text-slate-700">
+            <p>{t(BROWSE_COPY.notCheckedCardCallout, language)}</p>
+          </div>
+        ) : (
+          <div
+            className={`sm:w-44 shrink-0 rounded-xl border ${cfg.calloutBg} px-3 py-2.5 text-center text-xs font-bold leading-snug ${cfg.calloutText}`}
+          >
+            <p>{t(statusCopy.meaning, language)}</p>
+            {evaluation.missing.length > 0 && (
+              <p className="mt-0.5 text-[11px] font-medium opacity-90">
+                ({evaluation.missing.slice(0, 2).join(", ")})
+              </p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* 3. Footer Row: "View Details ->" & "Open scheme page" on Left, "Verify on myscheme.gov.in ↗" Navy CTA on Right */}
