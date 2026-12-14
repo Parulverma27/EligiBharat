@@ -44,6 +44,8 @@ const TOPIC_OPTIONS = [
   },
 ] as const;
 
+const CONTACT_EMAIL = "vermaparul897@gmail.com";
+
 export default function ContactPage() {
   const { language, setLanguage } = useSession();
   const [name, setName] = useState("");
@@ -51,45 +53,73 @@ export default function ContactPage() {
   const [topic, setTopic] = useState<string>("rule_discrepancy");
   const [schemeSlug, setSchemeSlug] = useState("");
   const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [emailDelivered, setEmailDelivered] = useState(false);
+  const [mailtoUrl, setMailtoUrl] = useState("");
   const [draftUrl, setDraftUrl] = useState("");
-  const [popupBlocked, setPopupBlocked] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) return;
+    if (!message.trim() || sending) return;
 
     const topicObj = TOPIC_OPTIONS.find((t) => t.value === topic);
     const topicLabel = topicObj?.labelEn ?? topic;
-    const titleParts = [`[${topicLabel}]`];
+    const titleParts = [`[EligiBharat] ${topicLabel}`];
     if (schemeSlug) titleParts.push(`(${schemeSlug})`);
     if (name.trim()) titleParts.push(`— ${name.trim()}`);
-    const issueTitle = titleParts.join(" ");
+    const subjectLine = titleParts.join(" ");
 
     const bodyLines = [
-      `**Topic:** ${topicLabel}`,
-      schemeSlug ? `**Scheme Slug:** \`${schemeSlug}\`` : null,
-      name.trim() ? `**Reporter:** ${name.trim()}` : null,
-      email.trim() ? `**Contact Email:** ${email.trim()}` : null,
+      `Topic: ${topicLabel}`,
+      schemeSlug ? `Scheme Slug: ${schemeSlug}` : null,
+      name.trim() ? `Reporter: ${name.trim()}` : null,
+      email.trim() ? `Contact Email: ${email.trim()}` : null,
       "",
-      "### Details",
+      "Details:",
       message.trim(),
     ].filter((line): line is string => line !== null);
 
-    const url = `https://github.com/Parulverma27/EligiBharat/issues/new?title=${encodeURIComponent(issueTitle)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    const ghUrl = `https://github.com/Parulverma27/EligiBharat/issues/new?title=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+    const mailUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
 
-    setDraftUrl(url);
-    setPopupBlocked(!popup);
+    setSending(true);
+    setDraftUrl(ghUrl);
+    setMailtoUrl(mailUrl);
     setCopied(false);
-    setSubmitted(true);
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          _replyto: email.trim(),
+          _subject: subjectLine,
+          topic: topicLabel,
+          scheme: schemeSlug || "Not specified",
+          message: message.trim(),
+          _captcha: "false",
+          _template: "table",
+        }),
+      });
+      setEmailDelivered(res.ok);
+    } catch {
+      setEmailDelivered(false);
+    } finally {
+      setSending(false);
+      setSubmitted(true);
+    }
   };
 
-  const handleCopyUrl = async () => {
-    if (!draftUrl) return;
+  const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(draftUrl);
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -97,6 +127,18 @@ export default function ContactPage() {
   };
 
   const sideCards = [
+    {
+      icon: Mail,
+      iconBg: "bg-[#EA580C]",
+      title: "Direct Email",
+      subtitle: CONTACT_EMAIL,
+      desc: "All contact form submissions are delivered directly to this inbox, or you can email directly for collaborations and feedback.",
+      linkText: `Email ${CONTACT_EMAIL}`,
+      linkHref: `mailto:${CONTACT_EMAIL}`,
+      linkColor: "text-[#132F5B]",
+      border: "border-orange-200",
+      bg: "bg-orange-50/50",
+    },
     {
       icon: FileCode2,
       iconBg: "bg-[#132F5B]",
@@ -226,38 +268,42 @@ export default function ContactPage() {
                       <CheckCircle2 className="h-7 w-7 text-white" />
                     </div>
                     <h3 className="mt-4 font-serif text-lg font-extrabold text-emerald-950">
-                      {language === "hi"
-                        ? "GitHub इश्यू ड्राफ़्ट तैयार है"
-                        : "GitHub Issue Draft Ready"}
+                      {emailDelivered
+                        ? language === "hi"
+                          ? "आपका संदेश ईमेल द्वारा भेज दिया गया है!"
+                          : "Feedback Sent to Email!"
+                        : language === "hi"
+                          ? "सीधे ईमेल या GitHub द्वारा भेजें"
+                          : "Send Directly via Email or GitHub"}
                     </h3>
                     <p className="mt-2 text-sm text-emerald-900">
-                      {language === "hi"
-                        ? "EligiBharat ने आपका संदेश किसी सर्वर या डेटाबेस में संग्रहीत नहीं किया है। आपका विवरण केवल आपके ब्राउज़र से GitHub इश्यू ड्राफ़्ट में भेजा गया है।"
-                        : "EligiBharat did not store your message. Your details were only passed from your browser to a pre-filled GitHub issue draft."}
+                      {emailDelivered
+                        ? language === "hi"
+                          ? `आपका संदेश ${CONTACT_EMAIL} पर भेज दिया गया है। EligiBharat ने इसे किसी डेटाबेस में संग्रहीत नहीं किया है।`
+                          : `Your feedback was sent directly to ${CONTACT_EMAIL}. EligiBharat did not store your message in any database.`
+                        : language === "hi"
+                          ? `स्वचालित ईमेल सेवा अभी उपलब्ध नहीं है। नीचे दिए गए बटन से ${CONTACT_EMAIL} पर ईमेल खोलें या पता कॉपी करें। EligiBharat ने आपका संदेश संग्रहीत नहीं किया है।`
+                          : `Could not reach the automatic mail relay right now. Use the button below to open your email app for ${CONTACT_EMAIL} or copy the address. EligiBharat did not store your message.`}
                     </p>
 
-                    {popupBlocked && draftUrl && (
+                    {!emailDelivered && (
                       <div className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-left">
                         <p className="text-xs font-bold text-amber-950">
                           {language === "hi"
-                            ? "पॉपअप ब्लॉक हो गया था। नीचे दिया गया लिंक कॉपी करें या सीधे खोलें:"
-                            : "Your browser blocked the popup. Copy the GitHub draft URL below or open it directly:"}
+                            ? "सीधा ईमेल पता:"
+                            : "Direct email address:"}
                         </p>
                         <div className="mt-2 flex items-center gap-2">
                           <input
                             type="text"
                             readOnly
-                            value={draftUrl}
-                            aria-label={
-                              language === "hi"
-                                ? "GitHub इश्यू ड्राफ़्ट URL"
-                                : "GitHub issue draft URL"
-                            }
+                            value={CONTACT_EMAIL}
+                            aria-label="Contact email address"
                             className="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs text-slate-800"
                           />
                           <button
                             type="button"
-                            onClick={() => void handleCopyUrl()}
+                            onClick={() => void handleCopyEmail()}
                             className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#132F5B] px-3 py-2 text-xs font-bold text-white hover:bg-[#0F2749] transition"
                           >
                             {copied ? (
@@ -271,7 +317,7 @@ export default function ContactPage() {
                               <>
                                 <Copy className="h-3.5 w-3.5" />
                                 <span>
-                                  {language === "hi" ? "URL कॉपी करें" : "Copy URL"}
+                                  {language === "hi" ? "कॉपी करें" : "Copy Email"}
                                 </span>
                               </>
                             )}
@@ -281,6 +327,19 @@ export default function ContactPage() {
                     )}
 
                     <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+                      {!emailDelivered && mailtoUrl && (
+                        <a
+                          href={mailtoUrl}
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#EA580C] px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-orange-700 transition"
+                        >
+                          <Mail className="h-4 w-4" />
+                          <span>
+                            {language === "hi"
+                              ? "ईमेल ऐप खोलें"
+                              : "Open Email App"}
+                          </span>
+                        </a>
+                      )}
                       {draftUrl && (
                         <a
                           href={draftUrl}
@@ -290,8 +349,8 @@ export default function ContactPage() {
                         >
                           <span>
                             {language === "hi"
-                              ? "GitHub ड्राफ़्ट खोलें"
-                              : "Open GitHub Draft"}
+                              ? "GitHub ड्राफ़्ट भी खोलें"
+                              : "Also Open GitHub Draft"}
                           </span>
                           <ExternalLink className="h-4 w-4" />
                         </a>
@@ -302,7 +361,8 @@ export default function ContactPage() {
                           setSubmitted(false);
                           setMessage("");
                           setDraftUrl("");
-                          setPopupBlocked(false);
+                          setMailtoUrl("");
+                          setEmailDelivered(false);
                           setCopied(false);
                         }}
                         className="rounded-full bg-[#132F5B] px-6 py-2.5 text-sm font-bold text-white shadow-md hover:bg-[#0F2749] transition"
@@ -314,7 +374,10 @@ export default function ContactPage() {
                     </div>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5 text-sm">
+                  <form
+                    onSubmit={(e) => void handleSubmit(e)}
+                    className="space-y-5 text-sm"
+                  >
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                       <div>
                         <label className="block font-bold text-[#0F2749]">
@@ -407,11 +470,18 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#132F5B] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#0F2749] transition"
+                      disabled={sending}
+                      className="inline-flex items-center gap-2.5 rounded-full bg-[#132F5B] px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-[#0F2749] disabled:opacity-60 transition"
                     >
                       <Send className="h-4 w-4" />
                       <span>
-                        {language === "hi" ? "फीडबैक भेजें" : "Submit Feedback"}
+                        {sending
+                          ? language === "hi"
+                            ? "भेजा जा रहा है..."
+                            : "Sending..."
+                          : language === "hi"
+                            ? "फीडबैक भेजें"
+                            : "Submit Feedback"}
                       </span>
                     </button>
                   </form>
