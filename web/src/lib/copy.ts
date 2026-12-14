@@ -132,8 +132,8 @@ export const STATUS_COPY: Record<
 
 export const GROUP_SUPPORT_COPY: Record<SchemeGroup, BiText> = {
   pension: {
-    en: "Support type: Pension",
-    hi: "सहायता प्रकार: पेंशन",
+    en: "Support type: Pension & insurance",
+    hi: "सहायता प्रकार: पेंशन एवं बीमा",
   },
   scholarship: {
     en: "Support type: Scholarship",
@@ -146,6 +146,29 @@ export const GROUP_SUPPORT_COPY: Record<SchemeGroup, BiText> = {
   women_family: {
     en: "Support type: Women and family",
     hi: "सहायता प्रकार: महिला एवं परिवार",
+  },
+  housing: {
+    en: "Support type: Housing",
+    hi: "सहायता प्रकार: आवास",
+  },
+  livelihood_loans: {
+    en: "Support type: Livelihood, skills & loans",
+    hi: "सहायता प्रकार: आजीविका, कौशल एवं ऋण",
+  },
+  disability: {
+    en: "Support type: Disability support",
+    hi: "सहायता प्रकार: दिव्यांग सहायता",
+  },
+};
+
+export const TRUST_TIER_COPY = {
+  benchmarked: {
+    en: "Benchmarked",
+    hi: "परीक्षित",
+  },
+  reviewed: {
+    en: "Reviewed",
+    hi: "समीक्षित",
   },
 };
 

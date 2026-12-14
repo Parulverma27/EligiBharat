@@ -5,7 +5,7 @@
   "scope_state": null,
   "url": "https://www.myscheme.gov.in/schemes/kvps",
   "model": "myscheme-verified-batch3",
-  "group": "pension",
+  "group": "livelihood_loans",
   "rules": {
     "min_age": 10,
     "max_age": null,

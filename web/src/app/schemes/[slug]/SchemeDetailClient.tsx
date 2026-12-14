@@ -56,6 +56,24 @@ const GROUP_LABELS: Record<
     pillBg: "bg-[#FCE7F3]",
     pillText: "text-[#831843]",
   },
+  housing: {
+    en: "Housing",
+    hi: "आवास",
+    pillBg: "bg-[#FEF3C7]",
+    pillText: "text-[#78350F]",
+  },
+  livelihood_loans: {
+    en: "Livelihood & Loans",
+    hi: "आजीविका एवं ऋण",
+    pillBg: "bg-[#E0E7FF]",
+    pillText: "text-[#3730A3]",
+  },
+  disability: {
+    en: "Disability",
+    hi: "दिव्यांग सहायता",
+    pillBg: "bg-[#CCFBF1]",
+    pillText: "text-[#115E59]",
+  },
 };
 
 const STATUS_STYLE: Record<
@@ -85,9 +103,15 @@ const STATUS_STYLE: Record<
 
 export interface SchemeDetailClientProps {
   scheme: SchemeRecord;
+  benefits?: string;
+  documents?: string;
 }
 
-export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
+export function SchemeDetailClient({
+  scheme,
+  benefits,
+  documents,
+}: SchemeDetailClientProps) {
   const { language, setLanguage, profile } = useSession();
 
   const ruleItems = useMemo(() => getSchemeRuleItems(scheme), [scheme]);
@@ -242,7 +266,43 @@ export function SchemeDetailClient({ scheme }: SchemeDetailClientProps) {
           )}
         </section>
 
-        {/* 4. Your result / आपका नतीजा */}
+        {/* 4. Official Benefits & Documents from MyScheme CSV */}
+        {(benefits || documents) && (
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {benefits && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="font-serif text-lg font-extrabold text-[#0F2749]">
+                  {language === "hi"
+                    ? "मुख्य लाभ (MyScheme से)"
+                    : "Benefits (from MyScheme)"}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+                  {benefits}
+                </p>
+              </div>
+            )}
+            {documents && (
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 className="font-serif text-lg font-extrabold text-[#0F2749]">
+                  {language === "hi"
+                    ? "आवश्यक दस्तावेज़ (MyScheme से)"
+                    : "Documents usually asked for"}
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-700">
+                  {documents}
+                </p>
+              </div>
+            )}
+          </section>
+        )}
+
+        <p className="text-right text-xs font-medium text-slate-500">
+          {language === "hi"
+            ? "नियम अंतिम जाँच: दिसंबर 2026 (स्रोत: myscheme.gov.in)"
+            : "Rules last checked: Dec 2026 (source: myscheme.gov.in)"}
+        </p>
+
+        {/* 5. Your result / आपका नतीजा */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="font-serif text-xl font-extrabold text-[#0F2749]">
             {language === "hi" ? "आपका नतीजा" : "Your result"}

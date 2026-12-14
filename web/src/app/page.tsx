@@ -17,6 +17,14 @@ import { useSession } from "@/components/SessionProvider";
 import { WorkspaceTabs, type WorkspaceTab } from "@/components/WorkspaceTabs";
 import { evaluateAllSchemes, pickNextQuestion } from "@/lib/checker";
 import { SCHEMES_DATA } from "@/lib/schemesData";
+import type { CheckerEvaluation, EligibilityStatus } from "@/types/scheme";
+
+const STATUS_RANK: Record<EligibilityStatus, number> = {
+  eligible: 0,
+  possibly_eligible: 1,
+  need_more_info: 2,
+  not_eligible: 3,
+};
 
 export default function HomePage() {
   const {
@@ -25,6 +33,11 @@ export default function HomePage() {
     setLanguage,
     profile,
     setProfile,
+    familyMembers,
+    activeMemberId,
+    selectMember,
+    addFamilyMember,
+    removeFamilyMember,
     resetProfile,
     clearMyData,
   } = useSession();
@@ -44,14 +57,83 @@ export default function HomePage() {
     setActiveTab(isEmpty ? "profile" : "results");
   }, [hydrated, profile.age, profile.state, profile.annual_income_inr]);
 
-  const { counts, results } = useMemo(
-    () => evaluateAllSchemes(profile),
-    [profile]
-  );
+  // Evaluate active member (for next-question hint) and all family members (Option B Family Mode)
+  const activeEval = useMemo(() => evaluateAllSchemes(profile), [profile]);
+
+  const { counts, results, matchedMembersBySlug, anyMemberHasCore } = useMemo(() => {
+    const memberHasCore = (m: (typeof familyMembers)[number]) =>
+      m.profile.age !== null &&
+      Boolean(m.profile.state) &&
+      m.profile.annual_income_inr !== null;
+
+    if (familyMembers.length <= 1) {
+      return {
+        counts: activeEval.counts,
+        results: activeEval.results,
+        matchedMembersBySlug: {} as Record<string, string[]>,
+        anyMemberHasCore: familyMembers.some(memberHasCore),
+      };
+    }
+
+    // Combine across all household members: pick best status per scheme & track who qualifies
+    const perMember = familyMembers.map((m) => ({
+      member: m,
+      eval: evaluateAllSchemes(m.profile),
+      hasCore: memberHasCore(m),
+    }));
+
+    const bestBySlug = new Map<string, CheckerEvaluation>();
+    const matchedMap: Record<string, string[]> = {};
+
+    for (const { member, eval: ev, hasCore } of perMember) {
+      const label =
+        member.profile.age !== null
+          ? `${member.label} (${member.profile.age}y)`
+          : member.label;
+
+      for (const r of ev.results) {
+        if (
+          hasCore &&
+          (r.status === "eligible" || r.status === "possibly_eligible")
+        ) {
+          if (!matchedMap[r.slug]) matchedMap[r.slug] = [];
+          matchedMap[r.slug]!.push(label);
+        }
+
+        const existing = bestBySlug.get(r.slug);
+        if (!existing || STATUS_RANK[r.status] < STATUS_RANK[existing.status]) {
+          bestBySlug.set(r.slug, r);
+        }
+      }
+    }
+
+    const mergedResults = Array.from(bestBySlug.values()).sort((a, b) => {
+      const diff = STATUS_RANK[a.status] - STATUS_RANK[b.status];
+      return diff !== 0 ? diff : a.scheme.localeCompare(b.scheme);
+    });
+
+    const mergedCounts = {
+      eligible: mergedResults.filter((r) => r.status === "eligible").length,
+      possibly_eligible: mergedResults.filter(
+        (r) => r.status === "possibly_eligible"
+      ).length,
+      need_more_info: mergedResults.filter((r) => r.status === "need_more_info")
+        .length,
+      not_eligible: mergedResults.filter((r) => r.status === "not_eligible")
+        .length,
+    };
+
+    return {
+      counts: mergedCounts,
+      results: mergedResults,
+      matchedMembersBySlug: matchedMap,
+      anyMemberHasCore: perMember.some((p) => p.hasCore),
+    };
+  }, [familyMembers, activeEval]);
 
   const nextQuestion = useMemo(
-    () => pickNextQuestion(results, [], language),
-    [results, language]
+    () => pickNextQuestion(activeEval.results, [], language),
+    [activeEval.results, language]
   );
 
   return (
@@ -109,6 +191,11 @@ export default function HomePage() {
                 onReset={resetProfile}
                 onClearMyData={clearMyData}
                 nextQuestionText={nextQuestion.text}
+                familyMembers={familyMembers}
+                activeMemberId={activeMemberId}
+                onSelectMember={selectMember}
+                onAddMember={addFamilyMember}
+                onRemoveMember={removeFamilyMember}
               />
             </div>
 
@@ -135,6 +222,8 @@ export default function HomePage() {
               counts={counts}
               language={language}
               profile={profile}
+              hasAnyCoreProfile={anyMemberHasCore}
+              matchedMembersBySlug={matchedMembersBySlug}
               statusFilter={statusFilter}
               groupFilter={groupFilter}
               onStatusFilterChange={setStatusFilter}

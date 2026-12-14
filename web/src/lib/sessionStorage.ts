@@ -3,6 +3,15 @@ import type { Language, UserProfile } from "@/types/scheme";
 
 export const SESSION_STORAGE_KEY = "eligibharat.v1";
 
+export type FamilyRelation = "self" | "spouse" | "child" | "parent";
+
+export interface FamilyMember {
+  id: string;
+  relation: FamilyRelation;
+  label: string;
+  profile: UserProfile;
+}
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
@@ -20,6 +29,8 @@ export interface StoredSession {
   language: Language;
   profile: UserProfile;
   chat: StoredChatState;
+  familyMembers?: FamilyMember[];
+  activeMemberId?: string;
 }
 
 export const EMPTY_CHAT_STATE: StoredChatState = {
@@ -29,8 +40,28 @@ export const EMPTY_CHAT_STATE: StoredChatState = {
   nextQuestion: null,
 };
 
+export function createDefaultSelfMember(profile?: UserProfile): FamilyMember {
+  return {
+    id: "self",
+    relation: "self",
+    label: "Myself",
+    profile: profile
+      ? { ...EMPTY_PROFILE, ...profile, categories: [...profile.categories] }
+      : { ...EMPTY_PROFILE, categories: [] },
+  };
+}
+
 function isValidLanguage(value: unknown): value is Language {
   return value === "en" || value === "hi";
+}
+
+function isValidRelation(value: unknown): value is FamilyRelation {
+  return (
+    value === "self" ||
+    value === "spouse" ||
+    value === "child" ||
+    value === "parent"
+  );
 }
 
 function isValidChatMessage(value: unknown): value is ChatMessage {
@@ -53,6 +84,31 @@ function sanitizeProfile(value: unknown): UserProfile {
     ...raw,
     categories: Array.isArray(raw.categories) ? raw.categories : [],
   };
+}
+
+function sanitizeFamilyMembers(
+  value: unknown,
+  fallbackProfile: UserProfile
+): FamilyMember[] {
+  if (!Array.isArray(value) || value.length === 0) {
+    return [createDefaultSelfMember(fallbackProfile)];
+  }
+  const members: FamilyMember[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object") continue;
+    const raw = item as Record<string, unknown>;
+    if (typeof raw.id !== "string" || !isValidRelation(raw.relation)) continue;
+    members.push({
+      id: raw.id,
+      relation: raw.relation,
+      label: typeof raw.label === "string" && raw.label.trim() ? raw.label : "Member",
+      profile: sanitizeProfile(raw.profile),
+    });
+  }
+  if (!members.some((m) => m.id === "self")) {
+    members.unshift(createDefaultSelfMember(fallbackProfile));
+  }
+  return members.slice(0, 6);
 }
 
 function sanitizeChat(value: unknown): StoredChatState {
@@ -93,10 +149,20 @@ export function readSession(): StoredSession | null {
     if (!parsed || typeof parsed !== "object") return null;
 
     const record = parsed as Record<string, unknown>;
+    const profile = sanitizeProfile(record.profile);
+    const familyMembers = sanitizeFamilyMembers(record.familyMembers, profile);
+    const activeMemberId =
+      typeof record.activeMemberId === "string" &&
+      familyMembers.some((m) => m.id === record.activeMemberId)
+        ? record.activeMemberId
+        : "self";
+
     return {
       language: isValidLanguage(record.language) ? record.language : "en",
-      profile: sanitizeProfile(record.profile),
+      profile,
       chat: sanitizeChat(record.chat),
+      familyMembers,
+      activeMemberId,
     };
   } catch {
     return null;

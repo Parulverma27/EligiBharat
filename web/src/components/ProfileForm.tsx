@@ -4,13 +4,23 @@ import React from "react";
 import {
   Briefcase,
   GraduationCap,
+  Plus,
   RotateCcw,
   Tractor,
   Trash2,
   User,
+  Users,
+  X,
 } from "lucide-react";
 import { EMPTY_PROFILE, INDIAN_STATES } from "@/lib/checker";
-import type { Category, Gender, Language, UserProfile } from "@/types/scheme";
+import type { FamilyMember, FamilyRelation } from "@/lib/sessionStorage";
+import type {
+  Category,
+  Gender,
+  Language,
+  MaritalStatus,
+  UserProfile,
+} from "@/types/scheme";
 
 export interface ProfileFormProps {
   profile: UserProfile;
@@ -19,9 +29,60 @@ export interface ProfileFormProps {
   onReset: () => void;
   onClearMyData?: () => void;
   nextQuestionText?: string | null;
+  familyMembers?: FamilyMember[];
+  activeMemberId?: string;
+  onSelectMember?: (id: string) => void;
+  onAddMember?: (relation: Exclude<FamilyRelation, "self">) => void;
+  onRemoveMember?: (id: string) => void;
 }
 
 const CATEGORIES: Category[] = ["General", "OBC", "SC", "ST", "EWS", "Minority"];
+
+const STATE_LABELS_HI: Record<string, string> = {
+  "Andhra Pradesh": "आंध्र प्रदेश",
+  "Arunachal Pradesh": "अरुणाचल प्रदेश",
+  Assam: "असम",
+  Bihar: "बिहार",
+  Chhattisgarh: "छत्तीसगढ़",
+  Goa: "गोवा",
+  Gujarat: "गुजरात",
+  Haryana: "हरियाणा",
+  "Himachal Pradesh": "हिमाचल प्रदेश",
+  Jharkhand: "झारखंड",
+  Karnataka: "कर्नाटक",
+  Kerala: "केरल",
+  "Madhya Pradesh": "मध्य प्रदेश",
+  Maharashtra: "महाराष्ट्र",
+  Manipur: "मणिपुर",
+  Meghalaya: "मेघालय",
+  Mizoram: "मिज़ोरम",
+  Nagaland: "नागालैंड",
+  Odisha: "ओडिशा",
+  Punjab: "पंजाब",
+  Rajasthan: "राजस्थान",
+  Sikkim: "सिक्किम",
+  "Tamil Nadu": "तमिलनाडु",
+  Telangana: "तेलंगाना",
+  Tripura: "त्रिपुरा",
+  "Uttar Pradesh": "उत्तर प्रदेश",
+  Uttarakhand: "उत्तराखंड",
+  "West Bengal": "पश्चिम बंगाल",
+  Delhi: "दिल्ली",
+  "Jammu and Kashmir": "जम्मू और कश्मीर",
+  Ladakh: "लद्दाख",
+  Chandigarh: "चंडीगढ़",
+  Puducherry: "पुडुचेरी",
+  "Andaman and Nicobar Islands": "अंडमान और निकोबार द्वीप समूह",
+  "Dadra and Nagar Haveli and Daman and Diu": "दादरा और नगर हवेली एवं दमन और दीव",
+  Lakshadweep: "लक्षद्वीप",
+};
+
+const RELATION_HI: Record<FamilyRelation, string> = {
+  self: "स्वयं",
+  spouse: "जीवनसाथी",
+  child: "बच्चा",
+  parent: "माता-पिता",
+};
 
 const SAMPLE_PERSONAS: Array<{
   labelEn: string;
@@ -114,7 +175,7 @@ function SegmentedBoolean({
     <div>
       <span className="block text-xs font-bold text-[#0F2749]">{label}</span>
       <div
-        className="mt-1 grid grid-cols-3 rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-[11px] font-bold"
+        className="mt-1 grid grid-cols-3 rounded-lg border border-slate-300 bg-slate-50 p-0.5 text-xs font-bold"
         role="group"
         aria-label={label}
       >
@@ -124,6 +185,7 @@ function SegmentedBoolean({
             <button
               key={String(opt.val)}
               type="button"
+              aria-pressed={active}
               onClick={() => onChange(opt.val)}
               className={`rounded-md py-1.5 transition ${
                 active
@@ -147,6 +209,11 @@ export function ProfileForm({
   onReset,
   onClearMyData,
   nextQuestionText,
+  familyMembers,
+  activeMemberId,
+  onSelectMember,
+  onAddMember,
+  onRemoveMember,
 }: ProfileFormProps) {
   const filledCount = [
     profile.age !== null,
@@ -184,6 +251,15 @@ export function ProfileForm({
     return null;
   };
 
+  const getMemberLabel = (m: FamilyMember) => {
+    if (language === "hi") {
+      const base = RELATION_HI[m.relation];
+      const numMatch = m.label.match(/\d+$/);
+      return numMatch ? `${base} ${numMatch[0]}` : base;
+    }
+    return m.label;
+  };
+
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       {/* 1. Card Header */}
@@ -219,6 +295,104 @@ export function ProfileForm({
         </div>
       </div>
 
+      {/* 1b. Family Mode Bar (Option B: check Myself + Child + Spouse + Parent together) */}
+      {familyMembers && onSelectMember && onAddMember && (
+        <div className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50/80 p-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F2749]">
+              <Users className="h-3.5 w-3.5 text-[#132F5B]" />
+              <span>
+                {language === "hi"
+                  ? "परिवार के सदस्य (एक साथ जाँचें):"
+                  : "Family Mode (check household):"}
+              </span>
+            </span>
+
+            {familyMembers.length < 6 && (
+              <div className="flex flex-wrap items-center gap-1">
+                {(["child", "spouse", "parent"] as const).map((rel) => (
+                  <button
+                    key={rel}
+                    type="button"
+                    onClick={() => onAddMember(rel)}
+                    className="inline-flex items-center gap-0.5 rounded-full border border-[#132F5B]/30 bg-white px-2 py-0.5 text-[11px] font-bold text-[#132F5B] hover:bg-[#132F5B] hover:text-white transition"
+                  >
+                    <Plus className="h-3 w-3" />
+                    <span>
+                      {language === "hi"
+                        ? RELATION_HI[rel]
+                        : rel === "child"
+                          ? "Child"
+                          : rel === "spouse"
+                            ? "Spouse"
+                            : "Parent"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {familyMembers.map((m) => {
+              const active = m.id === activeMemberId;
+              const ageSuffix =
+                m.profile.age !== null
+                  ? language === "hi"
+                    ? ` (${m.profile.age} वर्ष)`
+                    : ` (${m.profile.age}y)`
+                  : "";
+              return (
+                <div
+                  key={m.id}
+                  className={`inline-flex items-center rounded-full border text-xs font-bold transition ${
+                    active
+                      ? "border-[#132F5B] bg-[#132F5B] text-white shadow-sm"
+                      : "border-slate-300 bg-white text-[#0F2749] hover:border-[#132F5B]/60"
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => onSelectMember(m.id)}
+                    className="px-3 py-1"
+                  >
+                    {getMemberLabel(m)}
+                    {ageSuffix}
+                  </button>
+                  {m.id !== "self" && onRemoveMember && (
+                    <button
+                      type="button"
+                      aria-label={
+                        language === "hi"
+                          ? `${getMemberLabel(m)} हटाएं`
+                          : `Remove ${m.label}`
+                      }
+                      onClick={() => onRemoveMember(m.id)}
+                      className={`mr-1 rounded-full p-0.5 ${
+                        active
+                          ? "text-white/80 hover:bg-white/20 hover:text-white"
+                          : "text-slate-400 hover:bg-slate-100 hover:text-rose-600"
+                      }`}
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {familyMembers.length > 1 && (
+            <p className="mt-1.5 text-[11px] font-medium text-slate-600">
+              {language === "hi"
+                ? "परिणाम आपके पूरे परिवार के लिए जाँचे जा रहे हैं (बच्चों की योजनाएं जैसे सुकन्या/लाडली बच्चे की उम्र से जाँची जाती हैं)।"
+                : "Results check all family members together — child schemes (Sukanya, BBBP, Ladli) use the child's age."}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* 2. Compact 1-Row Sample Personas Strip */}
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <span className="text-[11px] font-bold text-slate-500">
@@ -236,7 +410,7 @@ export function ProfileForm({
         ))}
       </div>
 
-      {/* 3. Direct Form Fields — All 8 Profile Fields Clearly Visible */}
+      {/* 3. Direct Form Fields — All Core & Optional Fields Clearly Visible */}
       <div className="mt-3 space-y-3 text-xs">
         {/* Row 1 & 2: Core 4 Fields */}
         <div className="grid grid-cols-2 gap-2.5">
@@ -325,7 +499,9 @@ export function ProfileForm({
               </option>
               {INDIAN_STATES.map((st) => (
                 <option key={st} value={st}>
-                  {st}
+                  {language === "hi" && STATE_LABELS_HI[st]
+                    ? `${STATE_LABELS_HI[st]} (${st})`
+                    : st}
                 </option>
               ))}
             </select>
@@ -359,52 +535,119 @@ export function ProfileForm({
           </div>
         </div>
 
-        {/* Row 3: Occupation Dropdown (with matching icon) */}
-        <div>
-          <label
-            htmlFor="profile-occupation"
-            className="flex items-center gap-1.5 font-bold text-[#0F2749]"
-          >
-            <span>{language === "hi" ? "व्यवसाय / स्थिति" : "Occupation"}</span>
-            {renderOccupationIcon()}
-          </label>
-          <select
-            id="profile-occupation"
-            value={profile.occupation ?? ""}
-            onChange={(e) => {
-              const occ = e.target.value || null;
-              onChange({
-                ...profile,
-                occupation: occ,
-                is_student: occ === "student" ? true : false,
-              });
-            }}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#132F5B] focus:outline-none"
-          >
-            <option value="">
-              {language === "hi" ? "नहीं बताया" : "Not set"}
-            </option>
-            <option value="student">
-              {language === "hi" ? "छात्र / छात्रा" : "Student"}
-            </option>
-            <option value="farmer">
-              {language === "hi" ? "किसान" : "Farmer / Cultivator"}
-            </option>
-            <option value="worker">
-              {language === "hi" ? "श्रमिक / मज़दूर" : "Worker / Labourer"}
-            </option>
-            <option value="self-employed shop owner">
-              {language === "hi"
-                ? "दुकानदार / व्यापारी"
-                : "Shop Owner / Trader"}
-            </option>
-            <option value="unemployed">
-              {language === "hi"
-                ? "बेरोजगार / गृहिणी"
-                : "Unemployed / Homemaker"}
-            </option>
-          </select>
+        {/* Row 3: Occupation + Marital Status */}
+        <div className="grid grid-cols-2 gap-2.5">
+          <div>
+            <label
+              htmlFor="profile-occupation"
+              className="flex items-center gap-1.5 font-bold text-[#0F2749]"
+            >
+              <span>{language === "hi" ? "व्यवसाय" : "Occupation"}</span>
+              {renderOccupationIcon()}
+            </label>
+            <select
+              id="profile-occupation"
+              value={profile.occupation ?? ""}
+              onChange={(e) => {
+                const occ = e.target.value || null;
+                onChange({
+                  ...profile,
+                  occupation: occ,
+                  is_student: occ === "student" ? true : false,
+                });
+              }}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#132F5B] focus:outline-none"
+            >
+              <option value="">
+                {language === "hi" ? "नहीं बताया" : "Not set"}
+              </option>
+              <option value="student">
+                {language === "hi" ? "छात्र / छात्रा" : "Student"}
+              </option>
+              <option value="farmer">
+                {language === "hi" ? "किसान" : "Farmer"}
+              </option>
+              <option value="worker">
+                {language === "hi" ? "श्रमिक / मज़दूर" : "Worker"}
+              </option>
+              <option value="self-employed shop owner">
+                {language === "hi" ? "दुकानदार / व्यापारी" : "Shop Owner / Trader"}
+              </option>
+              <option value="unemployed">
+                {language === "hi" ? "बेरोजगार / गृहिणी" : "Unemployed / Homemaker"}
+              </option>
+            </select>
+          </div>
+
+          <div>
+            <label
+              htmlFor="profile-marital"
+              className="block font-bold text-[#0F2749]"
+            >
+              {language === "hi" ? "वैवाहिक स्थिति" : "Marital status"}
+            </label>
+            <select
+              id="profile-marital"
+              value={profile.marital_status ?? ""}
+              onChange={(e) =>
+                onChange({
+                  ...profile,
+                  marital_status: (e.target.value || null) as MaritalStatus | null,
+                })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#132F5B] focus:outline-none"
+            >
+              <option value="">
+                {language === "hi" ? "नहीं बताया" : "Not set"}
+              </option>
+              <option value="single">
+                {language === "hi" ? "अविवाहित" : "Single"}
+              </option>
+              <option value="married">
+                {language === "hi" ? "विवाहित" : "Married"}
+              </option>
+              <option value="widow">
+                {language === "hi" ? "विधवा" : "Widow"}
+              </option>
+              <option value="divorced">
+                {language === "hi" ? "तलाकशुदा" : "Divorced"}
+              </option>
+              <option value="separated">
+                {language === "hi" ? "अलग रह रहीं" : "Separated"}
+              </option>
+            </select>
+          </div>
         </div>
+
+        {/* Conditional Farmer Land Input */}
+        {profile.occupation === "farmer" && (
+          <div>
+            <label
+              htmlFor="profile-land"
+              className="block font-bold text-[#0F2749]"
+            >
+              {language === "hi"
+                ? "खेती की भूमि (हेक्टेयर में, वैकल्पिक)"
+                : "Farm landholding (hectares, optional)"}
+            </label>
+            <input
+              id="profile-land"
+              type="number"
+              min={0}
+              step={0.5}
+              value={profile.land_hectares ?? ""}
+              placeholder={language === "hi" ? "जैसे 1.5" : "e.g. 1.5"}
+              onChange={(e) =>
+                onChange({
+                  ...profile,
+                  land_hectares:
+                    e.target.value === "" ? null : parseFloat(e.target.value),
+                })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-[#132F5B] focus:outline-none"
+            />
+          </div>
+        )}
 
         {/* Row 4: Social Category Direct Chips */}
         <div>
@@ -418,8 +661,9 @@ export function ProfileForm({
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => toggleCategory(cat)}
-                  className={`rounded-lg border px-2 py-1.5 text-[11px] font-bold transition ${
+                  className={`rounded-lg border px-2 py-1.5 text-xs font-bold transition ${
                     active
                       ? "border-[#132F5B] bg-[#132F5B] text-white shadow-sm"
                       : "border-slate-300 bg-slate-50 text-slate-700 hover:border-[#132F5B]/50 hover:bg-white"
@@ -451,11 +695,43 @@ export function ProfileForm({
             onChange={(next) => onChange({ ...profile, is_disabled: next })}
           />
         </div>
+
+        {/* Conditional Disability % Input */}
+        {profile.is_disabled === true && (
+          <div>
+            <label
+              htmlFor="profile-disability-pct"
+              className="block font-bold text-[#0F2749]"
+            >
+              {language === "hi"
+                ? "दिव्यांगता प्रतिशत (%, वैकल्पिक)"
+                : "Disability percentage (%, optional)"}
+            </label>
+            <input
+              id="profile-disability-pct"
+              type="number"
+              min={0}
+              max={100}
+              value={profile.disability_percent ?? ""}
+              placeholder={language === "hi" ? "जैसे 40" : "e.g. 40"}
+              onChange={(e) =>
+                onChange({
+                  ...profile,
+                  disability_percent:
+                    e.target.value === ""
+                      ? null
+                      : parseInt(e.target.value, 10),
+                })
+              }
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-[#132F5B] focus:outline-none"
+            />
+          </div>
+        )}
       </div>
 
       {/* 4. Profile Completeness Meter (X of 8) & Synced Next Question */}
       <div className="mt-3.5 space-y-1.5 border-t border-slate-100 pt-2.5">
-        <div className="flex items-center justify-between text-[11px] font-bold text-[#0F2749]">
+        <div className="flex items-center justify-between text-xs font-bold text-[#0F2749]">
           <span>
             {language === "hi"
               ? `प्रोफ़ाइल ${filledCount}/8`
@@ -481,7 +757,7 @@ export function ProfileForm({
           />
         </div>
         {nextQuestionText && (
-          <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-[11.5px] leading-snug text-[#0F2749]">
+          <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-xs leading-snug text-[#0F2749]">
             <span className="font-extrabold">
               {language === "hi" ? "अब यह बताएं: " : "Answer this next: "}
             </span>

@@ -1,0 +1,207 @@
+{
+  "summary": {
+    "rules_dir": "data\\rules",
+    "split_filter": "all",
+    "overall": {
+      "total": 100,
+      "correct": 100,
+      "accuracy": 1.0,
+      "wilson_95_ci": [
+        0.963,
+        1.0
+      ],
+      "tp_eligible": 50,
+      "tn_not_eligible": 50,
+      "false_not_eligible_count": 0,
+      "false_not_eligible_rate": 0.0,
+      "false_eligible_count": 0,
+      "false_eligible_with_caveats": 0,
+      "possibly_eligible_on_true_eligible": 0,
+      "possibly_eligible_on_true_not_eligible": 0,
+      "need_more_info_count": 0,
+      "precision_eligible": 1.0,
+      "recall_eligible": 1.0,
+      "f1_eligible": 1.0
+    },
+    "by_split": {
+      "test": {
+        "total": 100,
+        "correct": 100,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.963,
+          1.0
+        ],
+        "tp_eligible": 50,
+        "tn_not_eligible": 50,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      }
+    },
+    "by_group": {
+      "disability": {
+        "total": 10,
+        "correct": 10,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.7225,
+          1.0
+        ],
+        "tp_eligible": 5,
+        "tn_not_eligible": 5,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "farmer": {
+        "total": 8,
+        "correct": 8,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.6756,
+          1.0
+        ],
+        "tp_eligible": 4,
+        "tn_not_eligible": 4,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "housing": {
+        "total": 2,
+        "correct": 2,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.3424,
+          1.0
+        ],
+        "tp_eligible": 1,
+        "tn_not_eligible": 1,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "livelihood_loans": {
+        "total": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.7575,
+          1.0
+        ],
+        "tp_eligible": 6,
+        "tn_not_eligible": 6,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "pension": {
+        "total": 10,
+        "correct": 10,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.7225,
+          1.0
+        ],
+        "tp_eligible": 5,
+        "tn_not_eligible": 5,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "scholarship": {
+        "total": 36,
+        "correct": 36,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.9036,
+          1.0
+        ],
+        "tp_eligible": 18,
+        "tn_not_eligible": 18,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      },
+      "women_family": {
+        "total": 22,
+        "correct": 22,
+        "accuracy": 1.0,
+        "wilson_95_ci": [
+          0.8513,
+          1.0
+        ],
+        "tp_eligible": 11,
+        "tn_not_eligible": 11,
+        "false_not_eligible_count": 0,
+        "false_not_eligible_rate": 0.0,
+        "false_eligible_count": 0,
+        "false_eligible_with_caveats": 0,
+        "possibly_eligible_on_true_eligible": 0,
+        "possibly_eligible_on_true_not_eligible": 0,
+        "need_more_info_count": 0,
+        "precision_eligible": 1.0,
+        "recall_eligible": 1.0,
+        "f1_eligible": 1.0
+      }
+    },
+    "extraction_review": {
+      "yes": 12,
+      "partly": 12,
+      "no": 6,
+      "unlabeled": 0
+    },
+    "error_count": 0
+  },
+  "errors": []
+}

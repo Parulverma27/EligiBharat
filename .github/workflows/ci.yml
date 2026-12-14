@@ -24,15 +24,17 @@ jobs:
       - name: Install Python test dependencies
         run: pip install pydantic pytest ollama pandas
 
-      - name: Run checker, score, and parity fixture freshness tests
+      - name: Run checker, score, sync, and parity fixture freshness tests
         run: |
+          python scripts/sync_schemes_to_web.py --check
           python tests/test_checker.py
           python tests/test_score.py
           python tests/test_web_fixtures.py
 
-      - name: Score frozen 90-case benchmark and assert 100% with 0 FN
+      - name: Score frozen 90-case benchmark and Batches 2-4 (100 cases)
         run: |
           python evaluation/score.py --rules-dir data/rules --split all --tag ci
+          python evaluation/score.py --cases evaluation/cases_batch2_4.csv --rules-dir data/rules --split all --tag ci-batch2-4
           python - <<'PY'
           import json
           from pathlib import Path
@@ -45,7 +47,13 @@ jobs:
           assert overall["false_not_eligible_count"] == 0, (
               f"Expected 0 false 'not_eligible', got {overall['false_not_eligible_count']}"
           )
-          print("CI PASS: 100.0% (90/90) with 0 false 'not_eligible'")
+          print("CI PASS (Frozen): 100.0% (90/90) with 0 false 'not_eligible'")
+
+          b24 = json.loads(Path("evaluation/results/ci-batch2-4_all.json").read_text(encoding="utf-8"))["summary"]["overall"]
+          assert b24["total"] == 100, f"Expected 100 batch cases, got {b24['total']}"
+          assert b24["correct"] == 100, f"Expected 100/100, got {b24['correct']}/{b24['total']}"
+          assert b24["false_not_eligible_count"] == 0
+          print("CI PASS (Batches 2-4): 100.0% (100/100) with 0 false 'not_eligible'")
           PY
 
   web-test:

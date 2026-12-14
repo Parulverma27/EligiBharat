@@ -87,6 +87,36 @@ const SECTIONS: Array<{
       "बेटियों की बचत, मातृत्व सहायता, महिला आर्थिक मदद और स्वच्छ LPG गैस कनेक्शन।",
     badgeClass: "bg-[#FCE7F3] text-[#831843]",
   },
+  {
+    group: "livelihood_loans",
+    titleEn: "Livelihood, Skills & Loans",
+    titleHi: "आजीविका, कौशल एवं ऋण",
+    descEn:
+      "Collateral-free business loans, artisan toolkits, street vendor credit, and rural youth skill training.",
+    descHi:
+      "बिना गारंटी व्यवसाय ऋण, कारीगर टूलकिट, स्ट्रीट वेंडर क्रेडिट और ग्रामीण युवा कौशल प्रशिक्षण।",
+    badgeClass: "bg-[#E0E7FF] text-[#3730A3]",
+  },
+  {
+    group: "disability",
+    titleEn: "Disability Support",
+    titleHi: "दिव्यांग सहायता योजनाएं",
+    descEn:
+      "State and central monthly pensions for persons with 40% or above certified disability.",
+    descHi:
+      "40% या अधिक प्रमाणित दिव्यांगता वाले नागरिकों के लिए राज्य और केंद्र की मासिक पेंशन।",
+    badgeClass: "bg-[#CCFBF1] text-[#115E59]",
+  },
+  {
+    group: "housing",
+    titleEn: "Housing",
+    titleHi: "आवास योजनाएं",
+    descEn:
+      "Affordable urban housing assistance for families without a pucca house.",
+    descHi:
+      "पक्का घर न होने वाले शहरी परिवारों के लिए किफायती आवास सहायता।",
+    badgeClass: "bg-[#FEF3C7] text-[#78350F]",
+  },
 ];
 
 export default function SchemesDirectoryClient() {
@@ -94,6 +124,7 @@ export default function SchemesDirectoryClient() {
   const [activeTab, setActiveTab] = useState<"verified" | "catalog">("verified");
   const [query, setQuery] = useState("");
   const [catalogState, setCatalogState] = useState("all");
+  const [catalogTag, setCatalogTag] = useState("all");
   const [page, setPage] = useState(1);
   const [catalogLoading, setCatalogLoading] = useState(false);
   const [catalogData, setCatalogData] = useState<CatalogResponse | null>(null);
@@ -110,6 +141,7 @@ export default function SchemesDirectoryClient() {
         const params = new URLSearchParams({
           q: query.trim(),
           state: catalogState,
+          tag: catalogTag,
           page: String(page),
           limit: "24",
         });
@@ -128,7 +160,7 @@ export default function SchemesDirectoryClient() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [activeTab, query, catalogState, page]);
+  }, [activeTab, query, catalogState, catalogTag, page]);
 
   const totalCatalog = catalogData?.totalCatalogCount ?? 2066;
   const totalPages = catalogData
@@ -238,30 +270,62 @@ export default function SchemesDirectoryClient() {
             </div>
 
             {activeTab === "catalog" && (
-              <select
-                aria-label={language === "hi" ? "राज्य चुनें" : "Filter by state"}
-                value={catalogState}
-                onChange={(e) => {
-                  setCatalogState(e.target.value);
-                  setPage(1);
-                }}
-                className="rounded-xl border border-white/25 bg-[#0F2749] px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-400"
-              >
-                <option value="all">
-                  {language === "hi"
-                    ? "सभी राज्य एवं केंद्र"
-                    : "All States & Central"}
-                </option>
-                {(catalogData?.states ?? ["Central"]).map((st) => (
-                  <option key={st} value={st}>
-                    {st === "Central"
-                      ? language === "hi"
-                        ? "केंद्र सरकार (संपूर्ण भारत)"
-                        : "Central Government (All India)"
-                      : st}
+              <>
+                <select
+                  aria-label={language === "hi" ? "राज्य चुनें" : "Filter by state"}
+                  value={catalogState}
+                  onChange={(e) => {
+                    setCatalogState(e.target.value);
+                    setPage(1);
+                  }}
+                  className="rounded-xl border border-white/25 bg-[#0F2749] px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-400"
+                >
+                  <option value="all">
+                    {language === "hi"
+                      ? "सभी राज्य एवं केंद्र"
+                      : "All States & Central"}
                   </option>
-                ))}
-              </select>
+                  {(catalogData?.states ?? ["Central"]).map((st) => (
+                    <option key={st} value={st}>
+                      {st === "Central"
+                        ? language === "hi"
+                          ? "केंद्र सरकार (संपूर्ण भारत)"
+                          : "Central Government (All India)"
+                        : st}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label={language === "hi" ? "विषय चुनें" : "Filter by topic"}
+                  value={catalogTag}
+                  onChange={(e) => {
+                    setCatalogTag(e.target.value);
+                    setPage(1);
+                  }}
+                  className="rounded-xl border border-white/25 bg-[#0F2749] px-3.5 py-2.5 text-sm font-semibold text-white outline-none focus:border-amber-400"
+                >
+                  <option value="all">
+                    {language === "hi" ? "सभी विषय" : "All Topics"}
+                  </option>
+                  {[
+                    ["scholarship", "Scholarship / छात्रवृत्ति"],
+                    ["pension", "Pension / पेंशन"],
+                    ["agriculture", "Agriculture & Farmers / कृषि"],
+                    ["women", "Women & Child / महिला एवं बाल"],
+                    ["health", "Health / स्वास्थ्य"],
+                    ["housing", "Housing / आवास"],
+                    ["education", "Education / शिक्षा"],
+                    ["loan", "Loans & Business / ऋण एवं व्यवसाय"],
+                    ["disability", "Disability / दिव्यांग"],
+                    ["skill", "Skills & Employment / कौशल"],
+                  ].map(([val, label]) => (
+                    <option key={val} value={val}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </>
             )}
 
             <Link
@@ -454,16 +518,16 @@ export default function SchemesDirectoryClient() {
                         </div>
 
                         <h3 className="mt-2.5 font-serif text-base font-extrabold leading-snug text-[#0F2749]">
-                          {item.verified ? (
-                            <Link
-                              href={`/schemes/${item.slug}`}
-                              className="hover:underline"
-                            >
-                              {item.name}
-                            </Link>
-                          ) : (
-                            item.name
-                          )}
+                          <Link
+                            href={
+                              item.verified
+                                ? `/schemes/${item.slug}`
+                                : `/directory/${item.slug}`
+                            }
+                            className="hover:underline"
+                          >
+                            {item.name}
+                          </Link>
                         </h3>
 
                         {item.summary && (
@@ -487,11 +551,15 @@ export default function SchemesDirectoryClient() {
                             <ArrowRight className="h-3.5 w-3.5" />
                           </Link>
                         ) : (
-                          <span className="text-[11px] font-medium text-slate-500">
-                            {language === "hi"
-                              ? "आधिकारिक पेज पर जाँचें"
-                              : "Verify on official page"}
-                          </span>
+                          <Link
+                            href={`/directory/${item.slug}`}
+                            className="inline-flex items-center gap-1 text-xs font-bold text-slate-600 hover:text-[#132F5B] hover:underline"
+                          >
+                            <span>
+                              {language === "hi" ? "विवरण देखें" : "View summary"}
+                            </span>
+                            <ArrowRight className="h-3.5 w-3.5" />
+                          </Link>
                         )}
 
                         <a

@@ -36,7 +36,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "agr4fmsscf",
@@ -74,7 +75,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "permanent residents of other states"
       ]
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "aicte-ssss",
@@ -112,7 +114,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "recipients of any other Central/State/AICTE scholarship"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "amsmhsslc",
@@ -150,7 +153,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "tribal student of Meghalaya who passed HSSLC Examination (Science stream) with 60% or above marks"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "apy",
@@ -181,7 +185,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "income tax payer"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "bbbp",
@@ -216,7 +221,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "NRI citizens"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cbssc-msy",
@@ -249,7 +255,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "woman belonging to notified economically and socially backward targeted groups"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmenspy",
@@ -289,7 +296,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "pensioner of State Undertaking"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmkry",
@@ -330,7 +338,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "non-farmers or individuals not actively engaged in agricultural activities"
       ]
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmkvy",
@@ -363,7 +372,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Chhattisgarh BPL family (up to two daughters aged 18+); widows, orphans, and destitute girls included"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmlby",
@@ -406,7 +416,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "any family member is an income taxpayer",
         "any family member is a regular/contract government employee or retired government pensioner"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmnsy",
@@ -439,7 +450,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "permanent resident adolescent girl or woman of Bihar (rural or urban)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmossm",
@@ -477,7 +489,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "only one child per family is eligible"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "cmsasps",
@@ -486,7 +499,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": "Rajasthan",
     "url": "https://www.myscheme.gov.in/schemes/cmsasps",
     "model": "myscheme-verified-batch4",
-    "group": "pension",
+    "group": "disability",
     "rules": {
       "min_age": null,
       "max_age": null,
@@ -508,7 +521,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "resident of Rajasthan of any age with 40% or above certified disability"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "csspostmsossi",
@@ -549,7 +563,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Commercial Pilot Licence (CPL) courses",
         "second course at the same educational stage"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "csspremsobcsi",
@@ -587,7 +602,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "studying a recognized pre-matric course with at least 60% attendance in previous year"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "csss-cus",
@@ -626,7 +642,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "correspondence, distance mode, or diploma courses",
         "already availing any other scholarship or fee waiver scheme"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dacsspostmsebcs",
@@ -668,7 +685,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Commercial Pilot Licence (CPL) courses",
         "second course at the same educational stage"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "daps",
@@ -677,7 +695,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": "Tamil Nadu",
     "url": "https://www.myscheme.gov.in/schemes/daps",
     "model": "myscheme-verified-batch4",
-    "group": "pension",
+    "group": "disability",
     "rules": {
       "min_age": 18,
       "max_age": null,
@@ -700,7 +718,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "not employed in government or government-affiliated organizations"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dddps-assam",
@@ -709,7 +728,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": "Assam",
     "url": "https://www.myscheme.gov.in/schemes/dddps-assam",
     "model": "myscheme-verified-batch4",
-    "group": "pension",
+    "group": "disability",
     "rules": {
       "min_age": null,
       "max_age": null,
@@ -731,7 +750,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "resident of Assam with 40% or above Disability Certificate and own bank account"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "ddugku",
@@ -740,7 +760,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/ddugku",
     "model": "myscheme-verified-batch3",
-    "group": "pension",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": 15,
       "max_age": 35,
@@ -762,7 +782,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "rural youth from poor households (upper age limit 45 years for women, PwDs, PVTGs, and transgender persons)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "des-sdspdpgc",
@@ -799,7 +820,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "already receiving financial assistance under another Central/State scholarship"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dls",
@@ -833,7 +855,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "limited to two surviving girls per family; school-going girls must attend a recognized Delhi school"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dpmsc",
@@ -871,7 +894,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "native of Rajasthan belonging to notified special backward classes (Banjara, Gadia-Lohar, Gurjar, Raika, Gadariya)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dpswdwp",
@@ -907,7 +931,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dpwb",
@@ -916,7 +941,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": "West Bengal",
     "url": "https://www.myscheme.gov.in/schemes/dpwb",
     "model": "myscheme-verified-batch4",
-    "group": "pension",
+    "group": "disability",
     "rules": {
       "min_age": null,
       "max_age": null,
@@ -940,7 +965,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "individuals engaged in begging as a profession"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "dpyup",
@@ -949,7 +975,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": "Uttar Pradesh",
     "url": "https://www.myscheme.gov.in/schemes/dpyup",
     "model": "myscheme-verified-batch4",
-    "group": "pension",
+    "group": "disability",
     "rules": {
       "min_age": 18,
       "max_age": null,
@@ -973,7 +999,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "already receiving old age, widow, or another social security pension"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "famdpwog",
@@ -1006,7 +1033,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "resident of Delhi for at least 5 years; assistance for marriage of up to two daughters of poor widows or orphan girls"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "gpmsup",
@@ -1046,7 +1074,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "beneficiary is not a resident of Uttar Pradesh"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "hmneh",
@@ -1079,7 +1108,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "permanent resident of Meghalaya engaged in agriculture with at least 200 sq.m. owned or leased land"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "igndps",
@@ -1112,7 +1142,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "ignoaps-sikkim",
@@ -1145,7 +1176,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "receiving pension from Central/State Government or local statutory body"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "ignoapstn",
@@ -1176,7 +1208,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "destitute senior citizen resident of Tamil Nadu living Below Poverty Line (BPL)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "ignwps",
@@ -1210,7 +1243,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "above poverty line"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "iu-sss-ner",
@@ -1249,7 +1283,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Open University courses or management quota admission",
         "already availing another undergraduate scholarship"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "jsy",
@@ -1282,7 +1317,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "pregnant woman aged 19+ from BPL household in Mizoram (up to two live births)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "kcc",
@@ -1317,7 +1353,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "other_conditions": [],
       "exclusions": []
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "kpy",
@@ -1353,7 +1390,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "permanent resident of Uttarakhand"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "kvps",
@@ -1362,7 +1400,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/kvps",
     "model": "myscheme-verified-batch3",
-    "group": "pension",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": 10,
       "max_age": null,
@@ -1384,7 +1422,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "resident Indian individual (or parent/guardian on behalf of a minor aged 10+) investing at least ₹1,000"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "lbs",
@@ -1417,7 +1456,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "girl child born on or after 1 April 2015 to resident family of Jammu & Kashmir"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "lly",
@@ -1451,7 +1491,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "registered at local Anganwadi centre; family planning adopted for 2 or fewer children"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "lssas",
@@ -1484,7 +1525,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "income/sales tax assessees as specified in state rules"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "mcm-min",
@@ -1526,7 +1568,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "any other scheme for this purpose"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "msssgc",
@@ -1567,7 +1610,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "mvspy",
@@ -1598,7 +1642,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "nmmss",
@@ -1637,7 +1682,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "students in Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, residential schools, or private schools"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "nps-tsep",
@@ -1676,7 +1722,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Enrolled under Pradhan Mantri Kisan Maandhan Yojana"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "nsap-ignoaps",
@@ -1707,7 +1754,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "citizen of India living Below Poverty Line (BPL)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "oap",
@@ -1741,7 +1789,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "government employees"
       ]
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "oapsp",
@@ -1773,7 +1822,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "pension"
+    "group": "pension",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "obcpms",
@@ -1812,7 +1862,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "untouchable occupations"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pkvy",
@@ -1845,7 +1896,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "farmer or farming group adopting cluster-based organic farming (maximum 2 hectares landholding)"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pm-kisan",
@@ -1884,7 +1936,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "Professionals like Doctors, Engineers, Lawyers, Chartered Accountants, and Architects registered with Professional bodies and carrying out profession by undertaking practices."
       ]
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pm-kusum",
@@ -1917,7 +1970,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "individual farmer, group of farmers, FPO, or cooperative installing solar agricultural pumps or solar plants"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pm-svanidhi",
@@ -1926,7 +1980,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
     "model": "myscheme-verified-batch3",
-    "group": "pension",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": null,
       "max_age": null,
@@ -1951,7 +2005,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "urban street vendor possessing Certificate of Vending / Identity Card or Letter of Recommendation from ULB"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pm-yasasvipmsobcebcdnts",
@@ -1992,7 +2047,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "studying a second course at the same educational stage (e.g., B.Sc. after B.A.)"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pm-yasasvitcceobcebcdnts",
@@ -2029,7 +2085,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "OBC, EBC, or DNT student pursuing full-time studies beyond Class 12 in a notified top-class institution"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmay-u",
@@ -2038,7 +2095,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/pmay-u",
     "model": "myscheme-verified-batch3",
-    "group": "women_family",
+    "group": "housing",
     "rules": {
       "min_age": null,
       "max_age": null,
@@ -2061,7 +2118,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "family does not own a pucca house anywhere in India"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmfby",
@@ -2110,7 +2168,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "other preventable risks"
       ]
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmjjby",
@@ -2141,7 +2200,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "holds an individual bank or post office savings account with auto-debit consent"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmksypdmc",
@@ -2174,7 +2234,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "farmer adopting BIS-marked micro-irrigation systems (drip/sprinkler); subsidy capped at 5 hectares"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmmvy",
@@ -2223,7 +2284,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "beneficiary in regular employment with the Central Government or State Government or Public Sector Undertaking or those who are in receipt of similar benefits under any law for the time being in force"
       ]
     },
-    "group": "women_family"
+    "group": "women_family",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmmy",
@@ -2232,7 +2294,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/pmmy",
     "model": "myscheme-verified-batch3",
-    "group": "pension",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": 18,
       "max_age": null,
@@ -2256,7 +2318,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "defaulter to any bank or financial institution"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmsby",
@@ -2287,7 +2350,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "holds an individual bank account and gives consent for auto-debit enrollment"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmsfss",
@@ -2329,7 +2393,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "government employees"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmuy",
@@ -2367,7 +2432,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "male member"
       ]
     },
-    "group": "women_family"
+    "group": "women_family",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmv",
@@ -2376,7 +2442,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/pmv",
     "model": "myscheme-verified-batch3",
-    "group": "pension",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": 18,
       "max_age": null,
@@ -2403,7 +2469,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "person in government service and their family members"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pmyasasvipmsobcebcdnts",
@@ -2441,7 +2508,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "OBC, EBC, or DNT student studying full-time in Class 9 or Class 10 in a government school"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "post-dis",
@@ -2483,7 +2551,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "has to repeat a class"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pre-sc",
@@ -2519,7 +2588,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "false statements"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "pre-st",
@@ -2554,7 +2624,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "presm",
@@ -2597,7 +2668,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "obtaining a scholarship by false statement"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "psgs-deg",
@@ -2639,7 +2711,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "gap period between qualifying examination and admission session more than two years"
       ]
     },
-    "group": "scholarship"
+    "group": "scholarship",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "rgkny",
@@ -2672,7 +2745,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "other_conditions": [],
       "exclusions": []
     },
-    "group": "farmer"
+    "group": "farmer",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "sak-deg",
@@ -2711,7 +2785,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "gap period of more than two years after qualifying exam",
         "failing or dropping out in a subsequent year"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "sak-dip",
@@ -2751,7 +2826,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "gap of more than two years after qualifying exam",
         "failing or dropping out"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "ssy",
@@ -2787,7 +2863,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "group": "women_family"
+    "group": "women_family",
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "sui",
@@ -2796,7 +2873,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "scope_state": null,
     "url": "https://www.myscheme.gov.in/schemes/sui",
     "model": "myscheme-verified-batch3",
-    "group": "women_family",
+    "group": "livelihood_loans",
     "rules": {
       "min_age": 18,
       "max_age": null,
@@ -2820,7 +2897,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "defaulter to any bank or financial institution"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "tce-sc",
@@ -2859,7 +2937,8 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "more than 2 siblings in the same family"
       ]
-    }
+    },
+    "verification_tier": "benchmarked"
   },
   {
     "slug": "tmtsbg-pme",
@@ -2898,6 +2977,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "scored at least 60% aggregate marks in the preceding board/university examination"
       ],
       "exclusions": []
-    }
+    },
+    "verification_tier": "benchmarked"
   }
 ];

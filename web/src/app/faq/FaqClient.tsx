@@ -75,8 +75,8 @@ const FAQ_ITEMS: FaqItem[] = [
     category: "citizen",
     qEn: "How many schemes are on this site?",
     qHi: "इस वेबसाइट पर कितनी योजनाएं हैं?",
-    aEn: "This site currently checks 30 verified schemes across pensions, scholarships, farmer support, and women & family schemes. India has many more schemes — you can browse all of them on myscheme.gov.in.",
-    aHi: "यह साइट अभी पेंशन, छात्रवृत्ति, किसान सहायता और महिला एवं परिवार की 30 जाँची हुई योजनाओं की जाँच करती है। भारत में और भी कई योजनाएं हैं जिन्हें आप myscheme.gov.in पर देख सकते हैं।",
+    aEn: `This site checks ${SCHEMES_DATA.length} rule-verified schemes instantly across scholarships, pensions, farmers, women & family, housing, livelihood/loans, and disability — plus lets you search all 2,066 official MyScheme schemes in the directory.`,
+    aHi: `यह साइट अभी ${SCHEMES_DATA.length} सत्यापित योजनाओं की तुरंत पात्रता जाँच करती है (छात्रवृत्ति, पेंशन, किसान, महिला एवं परिवार, आवास, आजीविका/ऋण और दिव्यांग सहायता) और डायरेक्टरी में सभी 2,066 आधिकारिक MyScheme योजनाएं खोजने की सुविधा देती है।`,
   },
   {
     category: "citizen",

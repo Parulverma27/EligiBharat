@@ -3,7 +3,15 @@ export type Category = "SC" | "ST" | "OBC" | "General" | "EWS" | "Minority";
 export type EducationStage = "school" | "pre_matric" | "post_matric" | "higher_education";
 export type MaritalStatus = "single" | "married" | "widow" | "divorced" | "separated" | "deserted";
 export type EligibilityStatus = "eligible" | "possibly_eligible" | "need_more_info" | "not_eligible";
-export type SchemeGroup = "pension" | "scholarship" | "farmer" | "women_family";
+export type SchemeGroup =
+  | "pension"
+  | "scholarship"
+  | "farmer"
+  | "women_family"
+  | "housing"
+  | "livelihood_loans"
+  | "disability";
+export type VerificationTier = "benchmarked" | "reviewed";
 export type Language = "en" | "hi";
 
 export interface SchemeRules {
@@ -35,6 +43,7 @@ export interface SchemeRecord {
   url: string;
   model: string;
   group: SchemeGroup;
+  verification_tier?: VerificationTier;
   rules: SchemeRules;
 }
 

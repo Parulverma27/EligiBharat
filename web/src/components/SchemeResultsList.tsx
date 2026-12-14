@@ -17,6 +17,8 @@ export interface SchemeResultsListProps {
   counts: StatusCounts;
   language: Language;
   profile?: UserProfile;
+  hasAnyCoreProfile?: boolean;
+  matchedMembersBySlug?: Record<string, string[]>;
   statusFilter?: StatusFilter;
   groupFilter?: GroupFilter;
   onStatusFilterChange?: (status: StatusFilter) => void;
@@ -27,6 +29,8 @@ export function SchemeResultsList({
   counts,
   language,
   profile,
+  hasAnyCoreProfile,
+  matchedMembersBySlug,
   statusFilter = "all",
   groupFilter = "all",
   onStatusFilterChange,
@@ -37,11 +41,14 @@ export function SchemeResultsList({
     "matches" | "browse" | null
   >(null);
 
-  const hasCoreFields = profile
-    ? profile.age !== null &&
-      Boolean(profile.state) &&
-      profile.annual_income_inr !== null
-    : false;
+  const hasCoreFields =
+    hasAnyCoreProfile !== undefined
+      ? hasAnyCoreProfile
+      : profile
+        ? profile.age !== null &&
+          Boolean(profile.state) &&
+          profile.annual_income_inr !== null
+        : false;
 
   // When the user completes age, state, and income, switch automatically to My matches.
   useEffect(() => {
@@ -277,6 +284,7 @@ export function SchemeResultsList({
               evaluation={ev}
               language={language}
               browseOnly={!hasCoreFields}
+              matchedMembers={matchedMembersBySlug?.[ev.slug]}
             />
           ))
         )}

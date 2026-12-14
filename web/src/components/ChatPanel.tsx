@@ -2,7 +2,13 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { MessageCircleMore, Send, Trash2 } from "lucide-react";
+import {
+  MessageCircleMore,
+  Send,
+  ThumbsDown,
+  ThumbsUp,
+  Trash2,
+} from "lucide-react";
 import { useSession } from "@/components/SessionProvider";
 import {
   getQuickRepliesForField,
@@ -144,6 +150,9 @@ export function ChatPanel({
   const [nextQuestionField, setNextQuestionField] = useState<string | null>(
     null
   );
+  const [feedbackById, setFeedbackById] = useState<
+    Record<string, "up" | "down">
+  >({});
   const threadRef = useRef<HTMLDivElement | null>(null);
 
   const { messages, askedFields, turnCount, nextQuestion } = chat;
@@ -278,10 +287,14 @@ export function ChatPanel({
         {messages.length > 0 ? (
           <div
             ref={threadRef}
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions"
             className="no-scrollbar min-h-[160px] max-h-[280px] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2.5 text-xs shadow-inner"
           >
             {messages.map((m) => {
               const isUser = m.role === "user";
+              const fb = feedbackById[m.id];
               return (
                 <div
                   key={m.id}
@@ -291,7 +304,7 @@ export function ChatPanel({
                       : "mr-2 border border-slate-200 bg-slate-50 text-slate-800"
                   }`}
                 >
-                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wide opacity-70">
+                  <div className="mb-1 text-[11px] font-bold uppercase tracking-wide opacity-70">
                     {isUser
                       ? language === "hi"
                         ? "आप"
@@ -299,6 +312,67 @@ export function ChatPanel({
                       : "EligiBharat"}
                   </div>
                   {renderMessageContent(m.content, isUser)}
+                  {!isUser && (
+                    <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-1.5 text-[11px] text-slate-500">
+                      <span>
+                        {language === "hi" ? "क्या यह मददगार था?" : "Helpful?"}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={language === "hi" ? "हाँ, मददगार" : "Helpful"}
+                        aria-pressed={fb === "up"}
+                        onClick={() =>
+                          setFeedbackById((prev) => ({ ...prev, [m.id]: "up" }))
+                        }
+                        className={`rounded p-0.5 transition ${
+                          fb === "up"
+                            ? "text-emerald-700"
+                            : "hover:text-emerald-700"
+                        }`}
+                      >
+                        <ThumbsUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={
+                          language === "hi" ? "नहीं, सुधार चाहिए" : "Not helpful"
+                        }
+                        aria-pressed={fb === "down"}
+                        onClick={() =>
+                          setFeedbackById((prev) => ({
+                            ...prev,
+                            [m.id]: "down",
+                          }))
+                        }
+                        className={`rounded p-0.5 transition ${
+                          fb === "down" ? "text-rose-700" : "hover:text-rose-700"
+                        }`}
+                      >
+                        <ThumbsDown className="h-3.5 w-3.5" />
+                      </button>
+                      {fb === "up" && (
+                        <span className="font-semibold text-emerald-700">
+                          {language === "hi" ? "धन्यवाद!" : "Thanks!"}
+                        </span>
+                      )}
+                      {fb === "down" && (
+                        <a
+                          href={`https://github.com/Parulverma27/EligiBharat/issues/new?title=${encodeURIComponent(
+                            "[Chat feedback] Unhelpful reply"
+                          )}&body=${encodeURIComponent(
+                            `Reply shown:\n${m.content.slice(0, 400)}\n\nWhat went wrong:\n`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-rose-700 underline"
+                        >
+                          {language === "hi"
+                            ? "समस्या रिपोर्ट करें"
+                            : "Report issue"}
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               );
             })}

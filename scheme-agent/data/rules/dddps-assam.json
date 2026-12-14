@@ -5,7 +5,7 @@
   "scope_state": "Assam",
   "url": "https://www.myscheme.gov.in/schemes/dddps-assam",
   "model": "myscheme-verified-batch4",
-  "group": "pension",
+  "group": "disability",
   "rules": {
     "min_age": null,
     "max_age": null,

@@ -9,6 +9,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { BROWSE_COPY, STATUS_COPY, t } from "@/lib/copy";
+import { SCHEMES_DATA } from "@/lib/schemesData";
 import type {
   EligibilityStatus,
   Language,
@@ -109,6 +110,11 @@ export function EligibilitySummary({
     },
   ];
 
+  const groupCounts = SCHEMES_DATA.reduce<Record<string, number>>((acc, s) => {
+    acc[s.group] = (acc[s.group] ?? 0) + 1;
+    return acc;
+  }, {});
+
   const categoryPills: Array<{
     id: GroupFilter;
     labelEn: string;
@@ -119,17 +125,40 @@ export function EligibilitySummary({
       labelEn: `All (${totalSchemes})`,
       labelHi: `सभी (${totalSchemes})`,
     },
-    { id: "pension", labelEn: "Pensions (10)", labelHi: "पेंशन (10)" },
     {
       id: "scholarship",
-      labelEn: "Scholarships (10)",
-      labelHi: "छात्रवृत्ति (10)",
+      labelEn: `Scholarships (${groupCounts.scholarship ?? 0})`,
+      labelHi: `छात्रवृत्ति (${groupCounts.scholarship ?? 0})`,
     },
-    { id: "farmer", labelEn: "Farmers (7)", labelHi: "किसान (7)" },
+    {
+      id: "pension",
+      labelEn: `Pensions (${groupCounts.pension ?? 0})`,
+      labelHi: `पेंशन (${groupCounts.pension ?? 0})`,
+    },
     {
       id: "women_family",
-      labelEn: "Women & Family (3)",
-      labelHi: "महिला एवं परिवार (3)",
+      labelEn: `Women & Family (${groupCounts.women_family ?? 0})`,
+      labelHi: `महिला एवं परिवार (${groupCounts.women_family ?? 0})`,
+    },
+    {
+      id: "farmer",
+      labelEn: `Farmers (${groupCounts.farmer ?? 0})`,
+      labelHi: `किसान (${groupCounts.farmer ?? 0})`,
+    },
+    {
+      id: "livelihood_loans",
+      labelEn: `Livelihood & Loans (${groupCounts.livelihood_loans ?? 0})`,
+      labelHi: `आजीविका एवं ऋण (${groupCounts.livelihood_loans ?? 0})`,
+    },
+    {
+      id: "disability",
+      labelEn: `Disability (${groupCounts.disability ?? 0})`,
+      labelHi: `दिव्यांग सहायता (${groupCounts.disability ?? 0})`,
+    },
+    {
+      id: "housing",
+      labelEn: `Housing (${groupCounts.housing ?? 0})`,
+      labelHi: `आवास (${groupCounts.housing ?? 0})`,
     },
   ];
 

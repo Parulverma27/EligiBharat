@@ -1,7 +1,6 @@
 """Small shared helpers: cleaning, chunking, embedding."""
 import re
 import pandas as pd
-import ollama
 import config
 
 
@@ -44,5 +43,7 @@ def split_text(text: str, size: int = config.CHUNK_CHARS, overlap: int = config.
 
 def embed_texts(texts):
     """Embed a list of strings with the local Ollama embedding model."""
+    import ollama
+
     resp = ollama.embed(model=config.EMBED_MODEL, input=list(texts))
     return resp["embeddings"]

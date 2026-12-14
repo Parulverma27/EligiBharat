@@ -653,6 +653,13 @@ export function runSmartChatTurn(
         language === "hi"
           ? "महिला एवं परिवार योजनाएं"
           : "Women & family schemes",
+      housing: language === "hi" ? "आवास योजनाएं" : "Housing schemes",
+      livelihood_loans:
+        language === "hi"
+          ? "आजीविका और ऋण योजनाएं"
+          : "Livelihood & loan schemes",
+      disability:
+        language === "hi" ? "दिव्यांग सहायता योजनाएं" : "Disability schemes",
     }[requestedGroup];
 
     if (groupCandidates.length > 0) {
@@ -691,8 +698,8 @@ export function runSmartChatTurn(
     } else {
       lines.push(
         language === "hi"
-          ? `इस प्रोफ़ाइल के लिए अभी कोई ${groupTitle} मेल नहीं खाती। दाईं ओर सभी 30 योजनाएं देखें या वर्ग/आय बदलें।`
-          : `No ${groupTitle.toLowerCase()} match these exact details yet. Try Browse all 30 on the right or adjust state/category/income.`
+          ? `इस प्रोफ़ाइल के लिए अभी कोई ${groupTitle} मेल नहीं खाती। दाईं ओर सभी ${SCHEMES_DATA.length} योजनाएं देखें या वर्ग/आय बदलें।`
+          : `No ${groupTitle.toLowerCase()} match these exact details yet. Try Browse all ${SCHEMES_DATA.length} on the right or adjust state/category/income.`
       );
     }
   }
@@ -718,8 +725,8 @@ export function runSmartChatTurn(
       }
       lines.push(
         language === "hi"
-          ? `सभी 30 योजनाएं जांचने के लिए अभी ${missingCore.join(", ")} बताएं।`
-          : `To check all 30 schemes, please share your ${missingCore.join(", ")}.`
+          ? `सभी ${SCHEMES_DATA.length} योजनाएं जांचने के लिए अभी ${missingCore.join(", ")} बताएं।`
+          : `To check all ${SCHEMES_DATA.length} schemes, please share your ${missingCore.join(", ")}.`
       );
     } else if (matched.length > 0) {
       lines.push(
@@ -747,8 +754,8 @@ export function runSmartChatTurn(
     } else {
       lines.push(
         language === "hi"
-          ? "इन 30 योजनाओं में से अभी कोई मेल नहीं खाती। दाईं ओर सभी 30 देखें आज़माएं, या आय/राज्य बदलें।"
-          : "None of the 30 schemes match right now. Try Browse all 30 on the right, or update your income or state."
+          ? `इन ${SCHEMES_DATA.length} योजनाओं में से अभी कोई मेल नहीं खाती। दाईं ओर सभी ${SCHEMES_DATA.length} देखें आज़माएं, या आय/राज्य बदलें।`
+          : `None of the ${SCHEMES_DATA.length} schemes match right now. Try Browse all ${SCHEMES_DATA.length} on the right, or update your income or state.`
       );
     }
   }

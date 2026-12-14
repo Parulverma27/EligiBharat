@@ -210,6 +210,118 @@ export const SCHEME_EXPLANATIONS: Record<string, BiText> = {
     en: "A Meghalaya horticulture support scheme for permanent-resident farmers engaged in agriculture with at least 200 sq.m. of owned or leased land.",
     hi: "यह मेघालय के स्थायी निवासी किसानों के लिए बागवानी सहायता योजना है जिनके पास कम से कम 200 वर्ग मीटर अपनी या पट्टे की भूमि है।",
   },
+  "cbssc-msy": {
+    en: "A central micro-finance scheme for women aged 18–55 from notified economically and socially backward groups to start or expand small self-employment activities.",
+    hi: "यह अधिसूचित पिछड़े वर्गों की 18–55 वर्ष की महिलाओं को छोटा व्यवसाय या स्व-रोज़गार शुरू करने के लिए कम ब्याज ऋण सहायता देती है।",
+  },
+  "aicte-ssss": {
+    en: "An AICTE scholarship supporting orphans, students who lost parents to COVID-19, or wards of martyred Armed Forces/CAPF personnel studying in AICTE-approved colleges.",
+    hi: "यह अनाथ, कोविड-19 में माता-पिता खोने वाले या शहीद सैनिकों के बच्चों को AICTE मान्यता प्राप्त कॉलेजों में पढ़ाई के लिए छात्रवृत्ति देती है।",
+  },
+  "sak-dip": {
+    en: "An AICTE central scholarship for specially-abled (Divyangjan) students with at least 40% disability admitted to a technical diploma course in an AICTE-approved institute.",
+    hi: "यह कम से कम 40% दिव्यांग छात्रों को AICTE मान्यता प्राप्त संस्थानों में डिप्लोमा कोर्स की पढ़ाई के लिए केंद्र सरकार की छात्रवृत्ति है।",
+  },
+  csspostmsossi: {
+    en: "A centrally sponsored post-matric scholarship helping OBC students from eligible families pursue recognized courses after Class 10 or 12 across India.",
+    hi: "यह पात्र OBC परिवारों के छात्रों को 10वीं या 12वीं के बाद मान्यता प्राप्त कॉलेज या व्यावसायिक पढ़ाई में मदद करने वाली केंद्रीय छात्रवृत्ति है।",
+  },
+  csspremsobcsi: {
+    en: "A centrally sponsored pre-matric scholarship supporting OBC school students from low-income families with regular school attendance.",
+    hi: "यह कम आय वाले OBC परिवारों के स्कूली छात्रों को नियमित पढ़ाई जारी रखने में मदद करने वाली पूर्व-मैट्रिक छात्रवृत्ति है।",
+  },
+  dacsspostmsebcs: {
+    en: "A central post-matric scholarship for General/Economically Backward Class (EBC) students studying recognized post-secondary courses in government institutions.",
+    hi: "यह सरकारी संस्थानों में 10वीं/12वीं के बाद पढ़ाई करने वाले सामान्य/आर्थिक रूप से पिछड़े (EBC) छात्रों के लिए केंद्र सरकार की छात्रवृत्ति है।",
+  },
+  "pm-yasasvitcceobcebcdnts": {
+    en: "A central scholarship under PM-YASASVI for OBC, EBC, and DNT students pursuing full-time college courses beyond Class 12 at notified top-class institutions.",
+    hi: "यह 12वीं के बाद अधिसूचित शीर्ष कॉलेजों में पढ़ाई करने वाले OBC, EBC और DNT छात्रों के लिए PM-YASASVI छात्रवृत्ति है।",
+  },
+  pmyasasvipmsobcebcdnts: {
+    en: "A central pre-matric scholarship under PM-YASASVI for OBC, EBC, and DNT students studying full-time in Classes 9 and 10 at government schools.",
+    hi: "यह सरकारी स्कूलों में कक्षा 9 और 10 में पढ़ने वाले OBC, EBC और DNT छात्रों के लिए PM-YASASVI पूर्व-मैट्रिक छात्रवृत्ति है।",
+  },
+  ddugku: {
+    en: "A central rural skill-development and placement programme for poor rural youth (aged 15–35, up to 45 for women, PwDs, and special groups) to gain job-ready training.",
+    hi: "यह ग्रामीण गरीब युवाओं (15–35 वर्ष; महिलाओं व दिव्यांगों के लिए 45 वर्ष तक) को रोज़गार-आधारित कौशल प्रशिक्षण देने की केंद्रीय योजना है।",
+  },
+  kvps: {
+    en: "A Government of India post-office savings certificate scheme open to resident Indians (and minors aged 10+ via guardians) for safe long-term savings.",
+    hi: "यह भारत सरकार की डाकघर बचत प्रमाण-पत्र योजना है जिसमें निवासी भारतीय (और 10+ आयु के नाबालिग) सुरक्षित दीर्घकालिक बचत कर सकते हैं।",
+  },
+  amsmhsslc: {
+    en: "A Meghalaya state merit award recognizing Khasi, Jaintia, Garo, Koch, and Hajong tribal students who score 60% or above in the HSSLC Science examination.",
+    hi: "यह मेघालय की HSSLC विज्ञान परीक्षा में 60% या अधिक अंक लाने वाले आदिवासी छात्रों के लिए राज्य सरकार का मेधावी पुरस्कार है।",
+  },
+  ignoapstn: {
+    en: "A Tamil Nadu social security pension providing monthly assistance to destitute senior citizens aged 60+ from Below Poverty Line (BPL) households.",
+    hi: "यह तमिलनाडु के गरीबी रेखा से नीचे (BPL) परिवारों के 60+ आयु के निराश्रित वरिष्ठ नागरिकों के लिए मासिक वृद्धावस्था पेंशन योजना है।",
+  },
+  daps: {
+    en: "A Tamil Nadu monthly pension scheme supporting residents aged 18+ with 40% or above certified disability who are not in government service.",
+    hi: "यह तमिलनाडु के 18+ आयु के कम से कम 40% दिव्यांग निवासियों के लिए राज्य सरकार की मासिक पेंशन योजना है।",
+  },
+  lssas: {
+    en: "A Haryana social security allowance providing monthly support to eligible parents aged 45+ who have only girl child(ren).",
+    hi: "यह हरियाणा के 45+ आयु के उन पात्र माता-पिता को मासिक सहायता देती है जिनकी केवल बेटियाँ हैं।",
+  },
+  lly: {
+    en: "A Madhya Pradesh flagship welfare scheme supporting the education and future milestones of girl children born to non-taxpaying native families.",
+    hi: "यह मध्य प्रदेश के गैर-करदाता मूल निवासी परिवारों की बेटियों की पढ़ाई और उज्ज्वल भविष्य के लिए राज्य की प्रमुख योजना है।",
+  },
+  lbs: {
+    en: "A Jammu & Kashmir state financial support scheme helping low-income resident families save for their daughter's education and future.",
+    hi: "यह जम्मू और कश्मीर के कम आय वाले निवासी परिवारों को बेटी की शिक्षा और भविष्य के लिए बचत सहायता देने की योजना है।",
+  },
+  "dddps-assam": {
+    en: "An Assam state monthly pension scheme for residents with 40% or above certified disability across all age groups.",
+    hi: "यह असम के सभी आयु वर्ग के 40% या अधिक प्रमाणित दिव्यांग निवासियों के लिए राज्य सरकार की मासिक पेंशन योजना है।",
+  },
+  dpwb: {
+    en: "A West Bengal state disability pension for residents with 40% or above certified disability who are medically declared unable to do physical work.",
+    hi: "यह पश्चिम बंगाल के 40% या अधिक दिव्यांग निवासियों के लिए राज्य सरकार की मासिक पेंशन योजना है।",
+  },
+  dpyup: {
+    en: "An Uttar Pradesh state monthly pension for permanent residents aged 18+ with at least 40% certified disability who do not receive another social security pension.",
+    hi: "यह उत्तर प्रदेश के 18+ आयु के कम से कम 40% दिव्यांग स्थायी निवासियों के लिए राज्य की मासिक पेंशन योजना है।",
+  },
+  cmsasps: {
+    en: "A Rajasthan state pension providing regular monthly financial support to specially-abled residents of any age with 40% or above certified disability.",
+    hi: "यह राजस्थान के किसी भी उम्र के 40% या अधिक प्रमाणित दिव्यांग निवासियों को नियमित मासिक पेंशन सहायता देती है।",
+  },
+  cmkvy: {
+    en: "A Chhattisgarh state assistance scheme helping Below Poverty Line (BPL) families, widows, and orphans with marriage expenses for up to two adult daughters.",
+    hi: "यह छत्तीसगढ़ के BPL परिवारों, विधवाओं और अनाथ बेटियों के विवाह खर्च में मदद करने की राज्य सरकार की योजना है।",
+  },
+  cmnsy: {
+    en: "A Bihar state empowerment programme supporting rural and urban adolescent girls and women across Bihar with social and economic assistance.",
+    hi: "यह बिहार की ग्रामीण और शहरी किशोरियों व महिलाओं के सामाजिक और आर्थिक सशक्तिकरण के लिए राज्य सरकार की योजना है।",
+  },
+  cmossm: {
+    en: "A Telangana state scholarship helping eligible minority students up to age 35 pursue higher education abroad (one student per family).",
+    hi: "यह तेलंगाना के 35 वर्ष तक के पात्र अल्पसंख्यक छात्रों को विदेश में उच्च शिक्षा प्राप्त करने में मदद करने की छात्रवृत्ति है।",
+  },
+  "des-sdspdpgc": {
+    en: "A Kerala state scholarship supporting differently-abled permanent residents pursuing Degree or PG courses via open university or distance education in Kerala.",
+    hi: "यह केरल के दिव्यांग स्थायी निवासियों को ओपन यूनिवर्सिटी या दूरस्थ शिक्षा से डिग्री/पीजी पढ़ाई के लिए छात्रवृत्ति देती है।",
+  },
+  "ignoaps-sikkim": {
+    en: "A Sikkim state old-age pension for BPL senior citizens aged 60+ who are not receiving another government or statutory pension.",
+    hi: "यह सिक्किम के 60+ आयु के BPL वरिष्ठ नागरिकों के लिए मासिक वृद्धावस्था पेंशन योजना है।",
+  },
+  dpmsc: {
+    en: "A Rajasthan pre-matric school scholarship for students from notified special backward communities (Banjara, Gadia-Lohar, Gurjar, Raika, Gadariya).",
+    hi: "यह राजस्थान के अधिसूचित विशेष पिछड़े वर्गों के स्कूली छात्रों के लिए पूर्व-मैट्रिक छात्रवृत्ति योजना है।",
+  },
+  famdpwog: {
+    en: "A Delhi government financial assistance scheme helping poor widows and orphan girls who have lived in Delhi for at least 5 years with marriage expenses.",
+    hi: "यह दिल्ली में कम से कम 5 वर्षों से रह रही गरीब विधवाओं की बेटियों और अनाथ लड़कियों के विवाह के लिए आर्थिक सहायता योजना है।",
+  },
+  jsy: {
+    en: "A Mizoram safe-motherhood incentive scheme supporting pregnant women aged 19+ from BPL households for institutional delivery (up to two live births).",
+    hi: "यह मिज़ोरम के BPL परिवारों की 19+ आयु की गर्भवती महिलाओं को सुरक्षित प्रसव के लिए आर्थिक सहायता देने की योजना है।",
+  },
 };
 
 export function getSchemeExplanation(scheme: SchemeRecord): BiText {

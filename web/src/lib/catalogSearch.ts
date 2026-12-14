@@ -65,6 +65,7 @@ const STOP_WORDS = new Set([
 export interface CatalogSearchOptions {
   q?: string;
   state?: string;
+  tag?: string;
   verifiedOnly?: boolean;
   page?: number;
   limit?: number;
@@ -80,6 +81,10 @@ export interface CatalogSearchResult {
   items: CatalogItem[];
 }
 
+export function getCatalogItemBySlug(slug: string): CatalogItem | null {
+  return CATALOG.find((i) => i.slug === slug) ?? null;
+}
+
 export function getCatalogStats() {
   return {
     totalCatalogCount: CATALOG.length,
@@ -91,6 +96,7 @@ export function getCatalogStats() {
 export function searchCatalog(options: CatalogSearchOptions): CatalogSearchResult {
   const q = (options.q ?? "").trim().toLowerCase();
   const state = (options.state ?? "all").trim();
+  const tag = (options.tag ?? "all").trim().toLowerCase();
   const verifiedOnly = Boolean(options.verifiedOnly);
   const page = Math.max(1, options.page ?? 1);
   const limit = Math.min(60, Math.max(1, options.limit ?? 24));
@@ -106,6 +112,10 @@ export function searchCatalog(options: CatalogSearchOptions): CatalogSearchResul
     if (verifiedOnly && !item.verified) continue;
     if (state !== "all" && item.state.toLowerCase() !== state.toLowerCase()) {
       continue;
+    }
+    if (tag !== "all") {
+      const hay = `${item.name} ${item.tags.join(" ")} ${item.summary}`.toLowerCase();
+      if (!hay.includes(tag)) continue;
     }
 
     if (tokens.length === 0) {

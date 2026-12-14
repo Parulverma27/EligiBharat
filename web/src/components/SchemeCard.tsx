@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -18,8 +19,10 @@ import {
   BROWSE_COPY,
   GROUP_SUPPORT_COPY,
   STATUS_COPY,
+  TRUST_TIER_COPY,
   t,
 } from "@/lib/copy";
+import { SCHEMES_DATA } from "@/lib/schemesData";
 import type {
   CheckerEvaluation,
   EligibilityStatus,
@@ -31,6 +34,7 @@ export interface SchemeCardProps {
   evaluation: CheckerEvaluation;
   language: Language;
   browseOnly?: boolean;
+  matchedMembers?: string[];
 }
 
 const STATUS_STYLE: Record<
@@ -83,129 +87,150 @@ const GROUP_META: Record<
     hi: "पेंशन",
     pillBg: "bg-[#E6E6FA]",
     pillText: "text-[#312E81]",
-    photoUrl: "/images/scheme-senior-pension.jpg",
+    photoUrl: "/images/scheme-senior-pension.webp",
   },
   scholarship: {
     en: "Scholarship",
     hi: "छात्रवृत्ति",
     pillBg: "bg-[#DBEAFE]",
     pillText: "text-[#1E3A8A]",
-    photoUrl: "/images/scheme-school-scholarship.jpg",
+    photoUrl: "/images/scheme-school-scholarship.webp",
   },
   farmer: {
     en: "Farmer",
     hi: "किसान",
     pillBg: "bg-[#DCFCE7]",
     pillText: "text-[#14532D]",
-    photoUrl: "/images/scheme-farmer-crop.jpg",
+    photoUrl: "/images/scheme-farmer-crop.webp",
   },
   women_family: {
     en: "Women & Family",
     hi: "महिला एवं परिवार",
     pillBg: "bg-[#FCE7F3]",
     pillText: "text-[#831843]",
-    photoUrl: "/images/scheme-women-family.jpg",
+    photoUrl: "/images/scheme-women-family.webp",
+  },
+  housing: {
+    en: "Housing",
+    hi: "आवास",
+    pillBg: "bg-[#FEF3C7]",
+    pillText: "text-[#78350F]",
+    photoUrl: "/images/scheme-women-family.webp",
+  },
+  livelihood_loans: {
+    en: "Livelihood & Loans",
+    hi: "आजीविका एवं ऋण",
+    pillBg: "bg-[#E0E7FF]",
+    pillText: "text-[#3730A3]",
+    photoUrl: "/images/scheme-worker-pension.webp",
+  },
+  disability: {
+    en: "Disability",
+    hi: "दिव्यांग सहायता",
+    pillBg: "bg-[#CCFBF1]",
+    pillText: "text-[#115E59]",
+    photoUrl: "/images/scheme-worker-pension.webp",
   },
 };
 
 const SCHEME_PHOTO_BY_SLUG: Record<string, string> = {
   // Widow pensions
-  cmenspy: "/images/scheme-widow-pension.jpg",
-  dpswdwp: "/images/scheme-widow-pension.jpg",
-  ignwps: "/images/scheme-widow-pension.jpg",
+  cmenspy: "/images/scheme-widow-pension.webp",
+  dpswdwp: "/images/scheme-widow-pension.webp",
+  ignwps: "/images/scheme-widow-pension.webp",
   // Worker, trader, and contributory pensions
-  apy: "/images/scheme-worker-pension.jpg",
-  "nps-tsep": "/images/scheme-worker-pension.jpg",
-  igndps: "/images/scheme-worker-pension.jpg",
+  apy: "/images/scheme-worker-pension.webp",
+  "nps-tsep": "/images/scheme-worker-pension.webp",
+  igndps: "/images/scheme-worker-pension.webp",
   // Senior & farmer pensions
-  oap: "/images/scheme-senior-pension.jpg",
-  oapsp: "/images/scheme-senior-pension.jpg",
-  mvspy: "/images/scheme-senior-pension.jpg",
-  kpy: "/images/scheme-senior-pension.jpg",
+  oap: "/images/scheme-senior-pension.webp",
+  oapsp: "/images/scheme-senior-pension.webp",
+  mvspy: "/images/scheme-senior-pension.webp",
+  kpy: "/images/scheme-senior-pension.webp",
   // Farm mechanization
-  agr3fmsstf: "/images/scheme-farmer-tractor.jpg",
-  agr4fmsscf: "/images/scheme-farmer-tractor.jpg",
+  agr3fmsstf: "/images/scheme-farmer-tractor.webp",
+  agr4fmsscf: "/images/scheme-farmer-tractor.webp",
   // Crop, credit, and farmer income support
-  "pm-kisan": "/images/scheme-farmer-crop.jpg",
-  pmfby: "/images/scheme-farmer-crop.jpg",
-  rgkny: "/images/scheme-farmer-crop.jpg",
-  kcc: "/images/scheme-farmer-crop.jpg",
-  cmkry: "/images/scheme-farmer-crop.jpg",
+  "pm-kisan": "/images/scheme-farmer-crop.webp",
+  pmfby: "/images/scheme-farmer-crop.webp",
+  rgkny: "/images/scheme-farmer-crop.webp",
+  kcc: "/images/scheme-farmer-crop.webp",
+  cmkry: "/images/scheme-farmer-crop.webp",
   // Higher-education & post-matric scholarships
-  "mcm-min": "/images/scheme-college-scholarship.jpg",
-  pmsfss: "/images/scheme-college-scholarship.jpg",
-  "post-dis": "/images/scheme-college-scholarship.jpg",
-  "psgs-deg": "/images/scheme-college-scholarship.jpg",
-  "csss-cus": "/images/scheme-college-scholarship.jpg",
-  "iu-sss-ner": "/images/scheme-college-scholarship.jpg",
-  "pm-yasasvipmsobcebcdnts": "/images/scheme-college-scholarship.jpg",
-  "sak-deg": "/images/scheme-college-scholarship.jpg",
-  "aicte-ssss": "/images/scheme-college-scholarship.jpg",
-  "sak-dip": "/images/scheme-college-scholarship.jpg",
-  csspostmsossi: "/images/scheme-college-scholarship.jpg",
-  dacsspostmsebcs: "/images/scheme-college-scholarship.jpg",
-  "pm-yasasvitcceobcebcdnts": "/images/scheme-college-scholarship.jpg",
-  "tce-sc": "/images/scheme-college-scholarship.jpg",
-  "tmtsbg-pme": "/images/scheme-college-scholarship.jpg",
-  amsmhsslc: "/images/scheme-college-scholarship.jpg",
-  cmossm: "/images/scheme-college-scholarship.jpg",
-  "des-sdspdpgc": "/images/scheme-college-scholarship.jpg",
+  "mcm-min": "/images/scheme-college-scholarship.webp",
+  pmsfss: "/images/scheme-college-scholarship.webp",
+  "post-dis": "/images/scheme-college-scholarship.webp",
+  "psgs-deg": "/images/scheme-college-scholarship.webp",
+  "csss-cus": "/images/scheme-college-scholarship.webp",
+  "iu-sss-ner": "/images/scheme-college-scholarship.webp",
+  "pm-yasasvipmsobcebcdnts": "/images/scheme-college-scholarship.webp",
+  "sak-deg": "/images/scheme-college-scholarship.webp",
+  "aicte-ssss": "/images/scheme-college-scholarship.webp",
+  "sak-dip": "/images/scheme-college-scholarship.webp",
+  csspostmsossi: "/images/scheme-college-scholarship.webp",
+  dacsspostmsebcs: "/images/scheme-college-scholarship.webp",
+  "pm-yasasvitcceobcebcdnts": "/images/scheme-college-scholarship.webp",
+  "tce-sc": "/images/scheme-college-scholarship.webp",
+  "tmtsbg-pme": "/images/scheme-college-scholarship.webp",
+  amsmhsslc: "/images/scheme-college-scholarship.webp",
+  cmossm: "/images/scheme-college-scholarship.webp",
+  "des-sdspdpgc": "/images/scheme-college-scholarship.webp",
   // School & pre-matric scholarships
-  gpmsup: "/images/scheme-school-scholarship.jpg",
-  obcpms: "/images/scheme-school-scholarship.jpg",
-  "pre-sc": "/images/scheme-school-scholarship.jpg",
-  "pre-st": "/images/scheme-school-scholarship.jpg",
-  presm: "/images/scheme-school-scholarship.jpg",
-  msssgc: "/images/scheme-school-scholarship.jpg",
-  nmmss: "/images/scheme-school-scholarship.jpg",
-  csspremsobcsi: "/images/scheme-school-scholarship.jpg",
-  pmyasasvipmsobcebcdnts: "/images/scheme-school-scholarship.jpg",
-  dpmsc: "/images/scheme-school-scholarship.jpg",
+  gpmsup: "/images/scheme-school-scholarship.webp",
+  obcpms: "/images/scheme-school-scholarship.webp",
+  "pre-sc": "/images/scheme-school-scholarship.webp",
+  "pre-st": "/images/scheme-school-scholarship.webp",
+  presm: "/images/scheme-school-scholarship.webp",
+  msssgc: "/images/scheme-school-scholarship.webp",
+  nmmss: "/images/scheme-school-scholarship.webp",
+  csspremsobcsi: "/images/scheme-school-scholarship.webp",
+  pmyasasvipmsobcebcdnts: "/images/scheme-school-scholarship.webp",
+  dpmsc: "/images/scheme-school-scholarship.webp",
   // Senior, disability & worker pensions
-  "nsap-ignoaps": "/images/scheme-senior-pension.jpg",
-  ignoapstn: "/images/scheme-senior-pension.jpg",
-  "ignoaps-sikkim": "/images/scheme-senior-pension.jpg",
-  pmsby: "/images/scheme-worker-pension.jpg",
-  pmjjby: "/images/scheme-worker-pension.jpg",
-  pmv: "/images/scheme-worker-pension.jpg",
-  "pm-svanidhi": "/images/scheme-worker-pension.jpg",
-  pmmy: "/images/scheme-worker-pension.jpg",
-  ddugku: "/images/scheme-worker-pension.jpg",
-  kvps: "/images/scheme-worker-pension.jpg",
-  daps: "/images/scheme-worker-pension.jpg",
-  "dddps-assam": "/images/scheme-worker-pension.jpg",
-  dpwb: "/images/scheme-worker-pension.jpg",
-  dpyup: "/images/scheme-worker-pension.jpg",
-  cmsasps: "/images/scheme-worker-pension.jpg",
+  "nsap-ignoaps": "/images/scheme-senior-pension.webp",
+  ignoapstn: "/images/scheme-senior-pension.webp",
+  "ignoaps-sikkim": "/images/scheme-senior-pension.webp",
+  pmsby: "/images/scheme-worker-pension.webp",
+  pmjjby: "/images/scheme-worker-pension.webp",
+  pmv: "/images/scheme-worker-pension.webp",
+  "pm-svanidhi": "/images/scheme-worker-pension.webp",
+  pmmy: "/images/scheme-worker-pension.webp",
+  ddugku: "/images/scheme-worker-pension.webp",
+  kvps: "/images/scheme-worker-pension.webp",
+  daps: "/images/scheme-worker-pension.webp",
+  "dddps-assam": "/images/scheme-worker-pension.webp",
+  dpwb: "/images/scheme-worker-pension.webp",
+  dpyup: "/images/scheme-worker-pension.webp",
+  cmsasps: "/images/scheme-worker-pension.webp",
   // Farmers
-  "pm-kusum": "/images/scheme-farmer-tractor.jpg",
-  pmksypdmc: "/images/scheme-farmer-crop.jpg",
-  pkvy: "/images/scheme-farmer-crop.jpg",
-  hmneh: "/images/scheme-farmer-crop.jpg",
+  "pm-kusum": "/images/scheme-farmer-tractor.webp",
+  pmksypdmc: "/images/scheme-farmer-crop.webp",
+  pkvy: "/images/scheme-farmer-crop.webp",
+  hmneh: "/images/scheme-farmer-crop.webp",
   // Women & family welfare
-  pmmvy: "/images/scheme-women-family.jpg",
-  pmuy: "/images/scheme-women-family.jpg",
-  ssy: "/images/scheme-women-family.jpg",
-  cmlby: "/images/scheme-women-family.jpg",
-  dls: "/images/scheme-women-family.jpg",
-  "pmay-u": "/images/scheme-women-family.jpg",
-  sui: "/images/scheme-women-family.jpg",
-  bbbp: "/images/scheme-women-family.jpg",
-  "cbssc-msy": "/images/scheme-women-family.jpg",
-  lssas: "/images/scheme-women-family.jpg",
-  lly: "/images/scheme-women-family.jpg",
-  lbs: "/images/scheme-women-family.jpg",
-  cmkvy: "/images/scheme-women-family.jpg",
-  cmnsy: "/images/scheme-women-family.jpg",
-  famdpwog: "/images/scheme-women-family.jpg",
-  jsy: "/images/scheme-women-family.jpg",
+  pmmvy: "/images/scheme-women-family.webp",
+  pmuy: "/images/scheme-women-family.webp",
+  ssy: "/images/scheme-women-family.webp",
+  cmlby: "/images/scheme-women-family.webp",
+  dls: "/images/scheme-women-family.webp",
+  "pmay-u": "/images/scheme-women-family.webp",
+  sui: "/images/scheme-women-family.webp",
+  bbbp: "/images/scheme-women-family.webp",
+  "cbssc-msy": "/images/scheme-women-family.webp",
+  lssas: "/images/scheme-women-family.webp",
+  lly: "/images/scheme-women-family.webp",
+  lbs: "/images/scheme-women-family.webp",
+  cmkvy: "/images/scheme-women-family.webp",
+  cmnsy: "/images/scheme-women-family.webp",
+  famdpwog: "/images/scheme-women-family.webp",
+  jsy: "/images/scheme-women-family.webp",
 };
 
 function getSchemePhotoUrl(slug: string, group: SchemeGroup): string {
   return (
     SCHEME_PHOTO_BY_SLUG[slug] ??
     GROUP_META[group]?.photoUrl ??
-    "/images/scheme-senior-pension.jpg"
+    "/images/scheme-senior-pension.webp"
   );
 }
 
@@ -213,11 +238,14 @@ export function SchemeCard({
   evaluation,
   language,
   browseOnly = false,
+  matchedMembers,
 }: SchemeCardProps) {
   const [showDetails, setShowDetails] = useState(false);
   const cfg = STATUS_STYLE[evaluation.status];
   const statusCopy = STATUS_COPY[evaluation.status];
   const grp = GROUP_META[evaluation.group] ?? GROUP_META.pension;
+  const schemeMeta = SCHEMES_DATA.find((s) => s.slug === evaluation.slug);
+  const tier = schemeMeta?.verification_tier ?? "reviewed";
 
   // Format readable bilingual criteria bullets + support type (no invented amounts)
   const r = evaluation.rules;
@@ -303,6 +331,24 @@ export function SchemeCard({
                   : "Central Government"}
             </span>
           </span>
+          <span
+            title={
+              tier === "benchmarked"
+                ? language === "hi"
+                  ? "लेबल किए गए परीक्षण केसेस पर जाँची गई योजना"
+                  : "Evaluated on labeled test cases"
+                : language === "hi"
+                  ? "आधिकारिक पाठ से समीक्षित नियम"
+                  : "Rules reviewed from official text"
+            }
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
+              tier === "benchmarked"
+                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                : "border-slate-200 bg-white text-slate-600"
+            }`}
+          >
+            {t(TRUST_TIER_COPY[tier], language)}
+          </span>
         </div>
 
         {browseOnly ? (
@@ -340,10 +386,11 @@ export function SchemeCard({
       {/* 2. Card Body: Real Cropped Photograph + Title/Bullets + Right Callout Box */}
       <div className="mt-2.5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-1 items-center gap-3">
-          <img
+          <Image
             src={getSchemePhotoUrl(evaluation.slug, evaluation.group)}
             alt={evaluation.scheme}
-            loading="lazy"
+            width={80}
+            height={80}
             className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 object-cover shadow-sm"
           />
 
@@ -351,6 +398,16 @@ export function SchemeCard({
             <h3 className="font-serif text-[15px] font-extrabold leading-snug text-[#0F2749]">
               {evaluation.scheme}
             </h3>
+
+            {matchedMembers && matchedMembers.length > 0 && (
+              <div className="mt-1 inline-flex flex-wrap items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-900">
+                <span>
+                  {language === "hi"
+                    ? `पात्र सदस्य: ${matchedMembers.join(", ")}`
+                    : `For: ${matchedMembers.join(", ")}`}
+                </span>
+              </div>
+            )}
 
             <ul className="mt-1.5 space-y-1 text-xs text-slate-800">
               {bullets.slice(0, 4).map((text, idx) => (
@@ -370,9 +427,15 @@ export function SchemeCard({
           </div>
         ) : (
           <div
-            className={`sm:w-44 shrink-0 rounded-xl border ${cfg.calloutBg} px-3 py-2.5 text-center text-xs font-bold leading-snug ${cfg.calloutText}`}
+            className={`sm:w-52 shrink-0 rounded-xl border ${cfg.calloutBg} px-3 py-2.5 text-center text-xs font-bold leading-snug ${cfg.calloutText}`}
           >
             <p>{t(statusCopy.meaning, language)}</p>
+            {evaluation.status === "possibly_eligible" &&
+              evaluation.caveats.length > 0 && (
+                <p className="mt-1 text-[11px] font-medium leading-tight opacity-90 line-clamp-2">
+                  {evaluation.caveats[0]}
+                </p>
+              )}
             {evaluation.missing.length > 0 && (
               <p className="mt-0.5 text-[11px] font-medium opacity-90">
                 ({evaluation.missing.slice(0, 2).join(", ")})
@@ -403,15 +466,30 @@ export function SchemeCard({
             <ArrowRight className="h-3.5 w-3.5" />
           </button>
 
-          <Link
-            href={`/schemes/${evaluation.slug}`}
-            className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-[#132F5B] hover:underline"
-          >
-            <span>
-              {language === "hi" ? "योजना पेज खोलें" : "Open scheme page"}
-            </span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          <div className="flex items-center gap-3">
+            <a
+              href={`https://github.com/Parulverma27/EligiBharat/issues/new?title=${encodeURIComponent(
+                `[Rule feedback] ${evaluation.slug}`
+              )}&body=${encodeURIComponent(
+                `Scheme: ${evaluation.scheme} (${evaluation.slug})\nStatus shown: ${evaluation.status}\n\nWhat looks wrong:\n`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="print-hide text-[11px] font-semibold text-slate-500 hover:text-rose-700 hover:underline"
+            >
+              {language === "hi" ? "गलत परिणाम बताएं" : "Report issue"}
+            </a>
+
+            <Link
+              href={`/schemes/${evaluation.slug}`}
+              className="inline-flex items-center gap-1 text-xs font-bold text-slate-700 hover:text-[#132F5B] hover:underline"
+            >
+              <span>
+                {language === "hi" ? "योजना पेज खोलें" : "Open scheme page"}
+              </span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
         </div>
 
         <a

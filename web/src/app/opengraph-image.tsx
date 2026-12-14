@@ -82,8 +82,8 @@ export default function OpenGraphImage() {
         {/* Bottom Feature Pills */}
         <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
           {[
-            "30 Verified Schemes",
-            "Deterministic Rule Engine",
+            "80 Verified Schemes",
+            "2,066 Official Directory",
             "English & Hindi",
             "Source Linked to myscheme.gov.in",
           ].map((label) => (

@@ -17,7 +17,31 @@ DEFAULT_RULES_DIR = SCHEME_AGENT_ROOT / "data" / "rules"
 DEFAULT_EVAL_SCHEMES = SCHEME_AGENT_ROOT / "eval_schemes.txt"
 DEFAULT_WEB_OUT = REPO_ROOT / "web" / "src" / "lib" / "schemesData.ts"
 
-VALID_GROUPS = {"pension", "scholarship", "farmer", "women_family"}
+VALID_GROUPS = {
+    "pension",
+    "scholarship",
+    "farmer",
+    "women_family",
+    "housing",
+    "livelihood_loans",
+    "disability",
+}
+
+
+def load_benchmarked_slugs() -> set[str]:
+    """Slugs evaluated in evaluation/cases.csv or evaluation/cases_batch*.csv."""
+    import csv
+
+    eval_dir = SCHEME_AGENT_ROOT / "evaluation"
+    slugs: set[str] = set()
+    for csv_path in sorted(eval_dir.glob("cases*.csv")):
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                slug = (row.get("slug") or "").strip()
+                if slug:
+                    slugs.add(slug)
+    return slugs
 
 
 def parse_groups_from_eval_list(eval_schemes_path: Path) -> dict[str, str]:
@@ -72,12 +96,16 @@ def build_schemes_ts(
     eval_schemes_path: Path = DEFAULT_EVAL_SCHEMES,
 ) -> tuple[str, int]:
     eval_groups = parse_groups_from_eval_list(eval_schemes_path)
+    benchmarked = load_benchmarked_slugs()
     records: list[dict] = []
 
     for rule_file in sorted(rules_dir.glob("*.json"), key=lambda p: p.stem):
         rec = json.loads(rule_file.read_text(encoding="utf-8"))
         out_rec = dict(rec)
         out_rec["group"] = infer_group(rec, eval_groups)
+        out_rec["verification_tier"] = (
+            "benchmarked" if out_rec.get("slug") in benchmarked else "reviewed"
+        )
         records.append(out_rec)
 
     payload = json.dumps(records, indent=2, ensure_ascii=False)

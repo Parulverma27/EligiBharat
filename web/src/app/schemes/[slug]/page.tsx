@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SchemeDetailClient } from "@/app/schemes/[slug]/SchemeDetailClient";
+import rawExtras from "@/data/schemeExtras.json";
 import { getSchemeSummarySentence } from "@/lib/schemeCopy";
 import { SCHEMES_DATA } from "@/lib/schemesData";
+
+const SCHEME_EXTRAS = rawExtras as Record<
+  string,
+  { benefits?: string; documents?: string }
+>;
 
 export function generateStaticParams(): Array<{ slug: string }> {
   return SCHEMES_DATA.map((s) => ({ slug: s.slug }));
@@ -34,5 +40,12 @@ export default async function SchemeDetailPage({
   if (!scheme) {
     notFound();
   }
-  return <SchemeDetailClient scheme={scheme} />;
+  const extra = SCHEME_EXTRAS[scheme.slug];
+  return (
+    <SchemeDetailClient
+      scheme={scheme}
+      benefits={extra?.benefits}
+      documents={extra?.documents}
+    />
+  );
 }

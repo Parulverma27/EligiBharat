@@ -18,7 +18,6 @@ import json
 import re
 import time
 
-import ollama
 import pandas as pd
 
 import config
@@ -176,6 +175,8 @@ def validate_and_repair_rules(rules: SchemeRules, scheme_name: str, source_text:
 
 
 def extract_one(text: str) -> SchemeRules:
+    import ollama
+
     resp = ollama.chat(
         model=config.LLM_MODEL,
         messages=[
