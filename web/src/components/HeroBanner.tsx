@@ -18,7 +18,7 @@ export function HeroBanner({ language }: HeroBannerProps) {
   return (
     <section
       id="top"
-      className="relative flex min-h-[410px] sm:min-h-[440px] lg:min-h-[470px] w-full items-center overflow-hidden border-b border-slate-200/80 bg-gradient-to-r from-[#EEF4FA] via-[#F4F6F9] to-[#8EB4D9]"
+      className="relative flex min-h-[460px] sm:min-h-[520px] lg:min-h-[calc(100vh-142px)] w-full items-center overflow-hidden border-b border-slate-200/80 bg-gradient-to-r from-[#EEF4FA] via-[#F4F6F9] to-[#8EB4D9]"
     >
       {/* Right-Side Parliament Photograph with CSS Alpha Mask (Zero Vertical Seam, Cropped Corner Leaves & Enhanced Vibrancy) */}
       <div
