@@ -73,7 +73,7 @@ export default function HomePage() {
       {/* 3. Full-Width Status Bar + Two-Column Interactive Workspace */}
       <main
         id="workspace"
-        className="relative z-20 mx-auto w-full max-w-[1200px] flex-1 px-4 pt-6 pb-8 sm:px-6 print:mt-0 print:max-w-none print:px-0 print:pt-0"
+        className="relative z-20 mx-auto w-full max-w-[1440px] flex-1 px-4 pt-6 pb-8 sm:px-6 print:mt-0 print:max-w-none print:px-0 print:pt-0"
       >
         {/* Full-Width Horizontal Status & Category Bar */}
         <div className="print-hide mb-5">
