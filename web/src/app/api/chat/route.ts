@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { EMPTY_PROFILE, runConversationalTurn } from "@/lib/checker";
+import { runSmartChatTurn } from "@/lib/chatAssistant";
+import { EMPTY_PROFILE } from "@/lib/checker";
 import type { Language, UserProfile } from "@/types/scheme";
 
 export async function POST(request: Request) {
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     categories: body.profile?.categories ?? [],
   };
 
-  const response = runConversationalTurn(
+  const response = runSmartChatTurn(
     body.message ?? "",
     profile,
     body.asked_fields ?? [],

@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { MessageCircleMore, Send, Trash2 } from "lucide-react";
 import { useSession } from "@/components/SessionProvider";
-import { runConversationalTurn } from "@/lib/checker";
+import {
+  getQuickRepliesForField,
+  runSmartChatTurn,
+} from "@/lib/chatAssistant";
 import { CHAT_COPY, t } from "@/lib/copy";
 import type { ChatMessage } from "@/lib/sessionStorage";
 import type { Language, UserProfile } from "@/types/scheme";
@@ -49,6 +53,84 @@ const QUICK_PERSONA_CHIPS: Array<{
   },
 ];
 
+/**
+ * Safely renders **bold** text and [Label](url) internal/external links
+ * inside chat bubbles without raw Markdown asterisks or unclickable URLs.
+ */
+function renderFormattedLine(line: string, isUser: boolean): React.ReactNode[] {
+  const tokenRegex = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+  const tokens = line.split(tokenRegex);
+
+  return tokens.map((token, idx) => {
+    if (token.startsWith("**") && token.endsWith("**")) {
+      return (
+        <strong
+          key={idx}
+          className={isUser ? "font-bold text-white" : "font-bold text-[#0F2749]"}
+        >
+          {token.slice(2, -2)}
+        </strong>
+      );
+    }
+
+    const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch && linkMatch[1] && linkMatch[2]) {
+      const label = linkMatch[1];
+      const href = linkMatch[2];
+      if (href.startsWith("/")) {
+        return (
+          <Link
+            key={idx}
+            href={href}
+            className={
+              isUser
+                ? "font-semibold underline hover:opacity-90"
+                : "font-semibold text-[#132F5B] underline hover:text-[#EA580C]"
+            }
+          >
+            {label}
+          </Link>
+        );
+      }
+      return (
+        <a
+          key={idx}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={
+            isUser
+              ? "font-semibold underline hover:opacity-90"
+              : "font-semibold text-[#132F5B] underline hover:text-[#EA580C]"
+          }
+        >
+          {label}
+        </a>
+      );
+    }
+
+    return <React.Fragment key={idx}>{token}</React.Fragment>;
+  });
+}
+
+function renderMessageContent(content: string, isUser: boolean) {
+  const paragraphs = content.split("\n\n");
+  return (
+    <div className="space-y-1.5 leading-relaxed">
+      {paragraphs.map((para, pIdx) => {
+        const subLines = para.split("\n");
+        return (
+          <div key={pIdx} className="space-y-1">
+            {subLines.map((line, lIdx) => (
+              <p key={lIdx}>{renderFormattedLine(line, isUser)}</p>
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ChatPanel({
   profile,
   language,
@@ -59,8 +141,26 @@ export function ChatPanel({
     useSession();
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [nextQuestionField, setNextQuestionField] = useState<string | null>(
+    null
+  );
+  const threadRef = useRef<HTMLDivElement | null>(null);
 
   const { messages, askedFields, turnCount, nextQuestion } = chat;
+
+  const activeField =
+    nextQuestionField ??
+    (askedFields.length > 0 ? askedFields[askedFields.length - 1] ?? null : null);
+  const quickReplies = nextQuestion
+    ? getQuickRepliesForField(activeField, language)
+    : [];
+
+  // Auto-scroll to latest message
+  useEffect(() => {
+    if (threadRef.current) {
+      threadRef.current.scrollTop = threadRef.current.scrollHeight;
+    }
+  }, [messages.length, loading]);
 
   const sendMessage = async (text: string) => {
     const trimmed = text.trim();
@@ -100,11 +200,13 @@ export function ChatPanel({
         profile: UserProfile;
         asked_fields: string[];
         turn_count: number;
+        next_question_field: string | null;
         next_question_text: string | null;
       };
 
       onProfileUpdate(data.profile);
       onLanguageDetected(data.language);
+      setNextQuestionField(data.next_question_field ?? null);
       setChat((prev) => ({
         messages: [
           ...prev.messages,
@@ -115,7 +217,7 @@ export function ChatPanel({
         nextQuestion: data.next_question_text,
       }));
     } catch {
-      const fallback = runConversationalTurn(
+      const fallback = runSmartChatTurn(
         trimmed,
         profile,
         askedFields,
@@ -124,6 +226,7 @@ export function ChatPanel({
       );
       onProfileUpdate(fallback.profile);
       onLanguageDetected(fallback.language);
+      setNextQuestionField(fallback.next_question_field ?? null);
       setChat((prev) => ({
         messages: [
           ...prev.messages,
@@ -153,7 +256,10 @@ export function ChatPanel({
           {messages.length > 0 && (
             <button
               type="button"
-              onClick={clearChat}
+              onClick={() => {
+                setNextQuestionField(null);
+                clearChat();
+              }}
               className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white hover:bg-white/25 transition"
             >
               {language === "hi" ? "चैट साफ़ करें" : "Clear chat"}
@@ -168,28 +274,40 @@ export function ChatPanel({
 
       {/* 2. Compact Body */}
       <div className="p-3 space-y-2.5">
-        {/* Short Thread Area (grows only after messages exist) */}
+        {/* Scrollable Thread Area (grows only after messages exist) */}
         {messages.length > 0 ? (
-          <div className="no-scrollbar min-h-[140px] max-h-[220px] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2.5 text-xs shadow-inner">
-            {messages.map((m) => (
-              <div
-                key={m.id}
-                className={`rounded-xl p-2.5 whitespace-pre-wrap ${
-                  m.role === "user"
-                    ? "ml-6 bg-[#132F5B] text-white"
-                    : "mr-3 border border-slate-200 bg-slate-50 text-slate-800"
-                }`}
-              >
-                <div className="mb-0.5 text-[10px] font-bold uppercase opacity-75">
-                  {m.role === "user"
-                    ? language === "hi"
-                      ? "आप"
-                      : "You"
-                    : "EligiBharat"}
+          <div
+            ref={threadRef}
+            className="no-scrollbar min-h-[160px] max-h-[280px] space-y-2 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2.5 text-xs shadow-inner"
+          >
+            {messages.map((m) => {
+              const isUser = m.role === "user";
+              return (
+                <div
+                  key={m.id}
+                  className={`rounded-xl p-2.5 ${
+                    isUser
+                      ? "ml-8 bg-[#132F5B] text-white"
+                      : "mr-2 border border-slate-200 bg-slate-50 text-slate-800"
+                  }`}
+                >
+                  <div className="mb-1 text-[10px] font-bold uppercase tracking-wide opacity-70">
+                    {isUser
+                      ? language === "hi"
+                        ? "आप"
+                        : "You"
+                      : "EligiBharat"}
+                  </div>
+                  {renderMessageContent(m.content, isUser)}
                 </div>
-                {m.content}
+              );
+            })}
+
+            {loading && (
+              <div className="mr-8 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
+                {language === "hi" ? "जाँच रहा है..." : "Checking..."}
               </div>
-            ))}
+            )}
           </div>
         ) : (
           <div className="rounded-xl border border-amber-200/80 bg-[#FFF8EB] px-3 py-2 text-[11.5px] leading-snug text-slate-700">
@@ -215,13 +333,30 @@ export function ChatPanel({
           ))}
         </div>
 
-        {/* Follow-up Question Banner (when active) */}
+        {/* Follow-up Question Banner with One-Tap Quick Replies */}
         {nextQuestion && (
           <div className="rounded-xl border border-amber-300 bg-[#FFF6E0] px-3 py-2 text-[11.5px] text-[#0F2749]">
-            <span className="font-extrabold">
-              {language === "hi" ? "अगला सवाल: " : "Follow-up: "}
-            </span>
-            <span className="font-medium text-slate-800">{nextQuestion}</span>
+            <div>
+              <span className="font-extrabold">
+                {language === "hi" ? "अगला सवाल: " : "Follow-up: "}
+              </span>
+              <span className="font-medium text-slate-800">{nextQuestion}</span>
+            </div>
+            {quickReplies.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {quickReplies.map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    disabled={loading}
+                    onClick={() => void sendMessage(opt.value)}
+                    className="rounded-full border border-[#132F5B]/30 bg-white px-3 py-1 text-[11px] font-bold text-[#132F5B] shadow-sm hover:bg-[#132F5B] hover:text-white disabled:opacity-50 transition"
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -240,8 +375,8 @@ export function ChatPanel({
               onChange={(e) => setInput(e.target.value)}
               placeholder={
                 language === "hi"
-                  ? "अंग्रेज़ी या हिंदी में एक वाक्य लिखें..."
-                  : "Type one sentence in English or हिंदी..."
+                  ? "अंग्रेज़ी या हिंदी में पूछें (जैसे: \"PM-KISAN\" या \"मेरी उम्र 25 है\")..."
+                  : "Ask in English or हिंदी (e.g. \"PM-KISAN\" or \"I am 25, Delhi\")..."
               }
               className="w-full bg-transparent text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none"
             />
@@ -266,7 +401,10 @@ export function ChatPanel({
           </span>
           <button
             type="button"
-            onClick={clearMyData}
+            onClick={() => {
+              setNextQuestionField(null);
+              clearMyData();
+            }}
             className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-bold text-rose-700 hover:bg-rose-50 transition"
           >
             <Trash2 className="h-3.5 w-3.5" />
