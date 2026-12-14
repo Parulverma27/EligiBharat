@@ -135,23 +135,6 @@ export function ProfileForm({
     onChange({ ...profile, categories: next });
   };
 
-  const genderDisplay =
-    profile.gender === "male"
-      ? language === "hi"
-        ? "पुरुष"
-        : "Male"
-      : profile.gender === "female"
-        ? language === "hi"
-          ? "महिला"
-          : "Female"
-        : profile.gender === "transgender"
-          ? language === "hi"
-            ? "ट्रांसजेंडर"
-            : "Transgender"
-          : language === "hi"
-            ? "अनजान"
-            : "Ask";
-
   const occDisplay =
     profile.occupation === "farmer"
       ? language === "hi"
@@ -180,20 +163,20 @@ export function ProfileForm({
   const bplDisplay =
     profile.is_bpl === null
       ? language === "hi"
-        ? "BPL: अनजान"
+        ? "बीपीएल: पूछें"
         : "BPL: Ask"
       : profile.is_bpl
         ? language === "hi"
-          ? "BPL: हाँ"
+          ? "बीपीएल: हाँ"
           : "BPL: Yes"
         : language === "hi"
-          ? "BPL: नहीं"
+          ? "बीपीएल: नहीं"
           : "BPL: No";
 
   const disabilityDisplay =
     profile.is_disabled === null
       ? language === "hi"
-        ? "दिव्यांगता: अनजान"
+        ? "दिव्यांगता: पूछें"
         : "Disability: Ask"
       : profile.is_disabled
         ? language === "hi"
@@ -204,8 +187,8 @@ export function ProfileForm({
           : "Disability: No";
 
   return (
-    <section className="rounded-2xl border border-slate-200/90 bg-white p-4 shadow-md">
-      {/* 1. Card Header with Real Vector Icons */}
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      {/* 1. Card Header */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
         <div className="flex items-center gap-2">
           <User className="h-5 w-5 fill-[#0F2749] text-[#0F2749]" />
@@ -238,136 +221,195 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* 2. Avatar + 4 Metric Columns (Proportional Grid so Income ₹ 1,20,000 never truncates) */}
-      <div className="mt-3.5 flex items-center gap-3">
-        {/* Circular Avatar Silhouette */}
-        <button
-          type="button"
-          onClick={() => setShowEditor(!showEditor)}
-          title="Click to edit profile details"
-          className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-slate-200 text-[#475569] shadow-inner hover:ring-2 hover:ring-[#132F5B]/40 transition"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            className="h-11 w-11 fill-current"
-            aria-hidden="true"
+      {/* 2. Core Inputs Directly on the Face of the Card */}
+      <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs">
+        <div>
+          <label
+            htmlFor="profile-age"
+            className="block font-bold text-[#0F2749]"
           >
-            <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z" />
-          </svg>
-        </button>
+            {language === "hi" ? "आयु (वर्ष)" : "Age (years)"}
+          </label>
+          <input
+            id="profile-age"
+            type="number"
+            min={0}
+            max={110}
+            value={profile.age ?? ""}
+            placeholder={language === "hi" ? "जैसे 32" : "e.g. 32"}
+            onChange={(e) =>
+              onChange({
+                ...profile,
+                age:
+                  e.target.value === ""
+                    ? null
+                    : parseInt(e.target.value, 10),
+              })
+            }
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-[#132F5B] focus:outline-none"
+          />
+        </div>
 
-        {/* 4 Metric Columns + Attribute Pills */}
-        <div className="flex-1 min-w-0 space-y-3">
-          <div className="grid grid-cols-12 divide-x divide-slate-200 text-left">
-            <div className="col-span-2 pr-1">
-              <span className="block text-[11px] font-medium text-slate-500">
-                {language === "hi" ? "आयु" : "Age"}
-              </span>
-              <span className="mt-0.5 block text-[15px] font-extrabold text-[#0F2749]">
-                {profile.age !== null ? profile.age : "--"}
-              </span>
-            </div>
+        <div>
+          <label
+            htmlFor="profile-gender"
+            className="block font-bold text-[#0F2749]"
+          >
+            {language === "hi" ? "लिंग" : "Gender"}
+          </label>
+          <select
+            id="profile-gender"
+            value={profile.gender ?? ""}
+            onChange={(e) =>
+              onChange({
+                ...profile,
+                gender: (e.target.value || null) as Gender | null,
+              })
+            }
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#132F5B] focus:outline-none"
+          >
+            <option value="">
+              {language === "hi" ? "नहीं बताया" : "Not set"}
+            </option>
+            <option value="male">
+              {language === "hi" ? "पुरुष" : "Male"}
+            </option>
+            <option value="female">
+              {language === "hi" ? "महिला" : "Female"}
+            </option>
+            <option value="transgender">
+              {language === "hi" ? "ट्रांसजेंडर" : "Transgender"}
+            </option>
+          </select>
+        </div>
 
-            <div className="col-span-3 px-2">
-              <span className="block text-[11px] font-medium text-slate-500">
-                {language === "hi" ? "लिंग" : "Gender"}
-              </span>
-              <span className="mt-0.5 block text-[15px] font-extrabold text-[#0F2749]">
-                {genderDisplay}
-              </span>
-            </div>
+        <div>
+          <label
+            htmlFor="profile-state"
+            className="block font-bold text-[#0F2749]"
+          >
+            {language === "hi"
+              ? "राज्य या केंद्र शासित प्रदेश"
+              : "State or UT"}
+          </label>
+          <select
+            id="profile-state"
+            value={profile.state ?? ""}
+            onChange={(e) =>
+              onChange({
+                ...profile,
+                state: e.target.value || null,
+              })
+            }
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#132F5B] focus:outline-none"
+          >
+            <option value="">
+              {language === "hi" ? "नहीं बताया" : "Not set"}
+            </option>
+            {INDIAN_STATES.map((st) => (
+              <option key={st} value={st}>
+                {st}
+              </option>
+            ))}
+          </select>
+        </div>
 
-            <div className="col-span-3 px-2">
-              <span className="block text-[11px] font-medium text-slate-500">
-                {language === "hi" ? "राज्य" : "State"}
-              </span>
-              <span className="mt-0.5 block text-[15px] font-extrabold text-[#0F2749] truncate">
-                {profile.state ?? (language === "hi" ? "अनजान" : "Ask")}
-              </span>
-            </div>
-
-            <div className="col-span-4 pl-2">
-              <span className="block text-[11px] font-medium text-slate-500">
-                {language === "hi" ? "आय" : "Income"}
-              </span>
-              <span className="mt-0.5 block text-[15px] font-extrabold text-[#0F2749] whitespace-nowrap">
-                {profile.annual_income_inr !== null
-                  ? `₹ ${profile.annual_income_inr.toLocaleString("en-IN")}`
-                  : "--"}
-              </span>
-            </div>
-          </div>
-
-          {/* 3. Four Attribute Pill Badges in a Balanced 2x2 Grid */}
-          <div className="grid grid-cols-2 gap-1.5">
-            <button
-              type="button"
-              onClick={() => setShowEditor(true)}
-              className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
-            >
-              {profile.categories.length > 0
-                ? profile.categories.join(", ")
-                : language === "hi"
-                  ? "वर्ग"
-                  : "Category"}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setShowEditor(true)}
-              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
-            >
-              <Tractor className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
-              <span className="truncate">{occDisplay}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                onChange({
-                  ...profile,
-                  is_bpl:
-                    profile.is_bpl === null
-                      ? true
-                      : profile.is_bpl
-                        ? false
-                        : null,
-                })
-              }
-              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
-            >
-              <Check className="h-3.5 w-3.5 shrink-0 stroke-[3] text-amber-500" />
-              <span className="truncate">{bplDisplay}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                onChange({
-                  ...profile,
-                  is_disabled:
-                    profile.is_disabled === null
-                      ? true
-                      : profile.is_disabled
-                        ? false
-                        : null,
-                })
-              }
-              className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] shadow-sm hover:bg-slate-100 truncate"
-            >
-              <Accessibility className="h-3.5 w-3.5 shrink-0 text-blue-600" />
-              <span className="truncate">{disabilityDisplay}</span>
-            </button>
-          </div>
+        <div>
+          <label
+            htmlFor="profile-income"
+            className="block font-bold text-[#0F2749]"
+          >
+            {language === "hi" ? "वार्षिक आय (₹)" : "Annual income (₹)"}
+          </label>
+          <input
+            id="profile-income"
+            type="number"
+            min={0}
+            step={5000}
+            value={profile.annual_income_inr ?? ""}
+            placeholder={language === "hi" ? "जैसे 120000" : "e.g. 120000"}
+            onChange={(e) =>
+              onChange({
+                ...profile,
+                annual_income_inr:
+                  e.target.value === ""
+                    ? null
+                    : parseInt(e.target.value, 10),
+              })
+            }
+            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:border-[#132F5B] focus:outline-none"
+          />
         </div>
       </div>
 
-      {/* 2b. Profile Completeness Meter (X of 8) & Answer This Next Hint */}
+      {/* 3. Quick Attribute Toggle Pills in a Balanced 2x2 Grid */}
+      <div className="mt-3 grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          onClick={() => setShowEditor(true)}
+          className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] hover:bg-slate-100 truncate"
+        >
+          {profile.categories.length > 0
+            ? profile.categories.join(", ")
+            : language === "hi"
+              ? "वर्ग चुनें"
+              : "Category"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setShowEditor(true)}
+          className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] hover:bg-slate-100 truncate"
+        >
+          <Tractor className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+          <span className="truncate">{occDisplay}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            onChange({
+              ...profile,
+              is_bpl:
+                profile.is_bpl === null
+                  ? true
+                  : profile.is_bpl
+                    ? false
+                    : null,
+            })
+          }
+          className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] hover:bg-slate-100 truncate"
+        >
+          <Check className="h-3.5 w-3.5 shrink-0 stroke-[3] text-amber-500" />
+          <span className="truncate">{bplDisplay}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() =>
+            onChange({
+              ...profile,
+              is_disabled:
+                profile.is_disabled === null
+                  ? true
+                  : profile.is_disabled
+                    ? false
+                    : null,
+            })
+          }
+          className="inline-flex items-center justify-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-[#0F2749] hover:bg-slate-100 truncate"
+        >
+          <Accessibility className="h-3.5 w-3.5 shrink-0 text-blue-600" />
+          <span className="truncate">{disabilityDisplay}</span>
+        </button>
+      </div>
+
+      {/* 4. Profile Completeness Meter (X of 8) & Answer This Next Hint */}
       <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5">
         <div className="flex items-center justify-between text-[11px] font-bold text-[#0F2749]">
           <span>
             {language === "hi"
-              ? `प्रोफ़ाइल: 8 में से ${filledCount}`
+              ? `प्रोफ़ाइल ${filledCount}/8`
               : `Profile ${filledCount} of 8`}
           </span>
           <span className="text-slate-500">{meterPercent}%</span>
@@ -392,7 +434,7 @@ export function ProfileForm({
         {nextQuestionText && (
           <div className="rounded-xl border border-amber-200 bg-[#FFF8EB] px-3 py-2 text-[11.5px] leading-snug text-[#0F2749]">
             <span className="font-extrabold">
-              {language === "hi" ? "अगला उत्तर दें: " : "Answer this next: "}
+              {language === "hi" ? "अब यह बताएं: " : "Answer this next: "}
             </span>
             <span className="font-medium text-slate-800">
               {nextQuestionText}
@@ -401,7 +443,7 @@ export function ProfileForm({
         )}
       </div>
 
-      {/* 3b. Sample Personas in a Clean 2x2 Grid */}
+      {/* 5. Sample Personas in a Clean 2x2 Grid */}
       <div className="mt-2.5 border-t border-slate-100 pt-2.5">
         <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
           {language === "hi"
@@ -414,7 +456,7 @@ export function ProfileForm({
               key={idx}
               type="button"
               onClick={() => onChange(p.profile)}
-              className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50/90 px-2.5 py-1.5 text-left shadow-sm hover:border-[#132F5B] hover:bg-blue-50/60 transition"
+              className="flex flex-col items-start rounded-xl border border-slate-200 bg-slate-50/90 px-2.5 py-1.5 text-left hover:border-[#132F5B] hover:bg-blue-50/60 transition"
             >
               <span className="text-[11.5px] font-bold leading-tight text-[#0F2749]">
                 {language === "hi" ? p.titleHi : p.titleEn}
@@ -427,7 +469,7 @@ export function ProfileForm({
         </div>
       </div>
 
-      {/* 4. "More Details v" Toggle Button */}
+      {/* 6. "More Details v" Toggle Button (Collapsed by Default) */}
       <div className="mt-3 border-t border-slate-100 pt-2 text-center">
         <button
           type="button"
@@ -440,8 +482,8 @@ export function ProfileForm({
                 ? "विवरण छुपाएं"
                 : "Hide Details"
               : language === "hi"
-                ? "अधिक विवरण"
-                : "More Details"}
+                ? "अधिक विवरण (व्यवसाय और वर्ग)"
+                : "More Details (Occupation & Category)"}
           </span>
           {showEditor ? (
             <ChevronUp className="h-3.5 w-3.5" />
@@ -451,181 +493,76 @@ export function ProfileForm({
         </button>
       </div>
 
-      {/* 5. Expandable Inline Editor Drawer */}
+      {/* 7. Expandable Drawer for Extra Fields */}
       {showEditor && (
         <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 text-xs">
-          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            <div>
-              <label
-                htmlFor="profile-age"
-                className="block font-semibold text-slate-700"
-              >
-                {language === "hi" ? "आयु" : "Age"}
-              </label>
-              <input
-                id="profile-age"
-                type="number"
-                min={0}
-                max={110}
-                value={profile.age ?? ""}
-                placeholder="32"
-                onChange={(e) =>
-                  onChange({
-                    ...profile,
-                    age:
-                      e.target.value === ""
-                        ? null
-                        : parseInt(e.target.value, 10),
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-gender"
-                className="block font-semibold text-slate-700"
-              >
-                {language === "hi" ? "लिंग" : "Gender"}
-              </label>
-              <select
-                id="profile-gender"
-                value={profile.gender ?? ""}
-                onChange={(e) =>
-                  onChange({
-                    ...profile,
-                    gender: (e.target.value || null) as Gender | null,
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
-              >
-                <option value="">
-                  {language === "hi" ? "अनजान" : "Unknown"}
-                </option>
-                <option value="male">
-                  {language === "hi" ? "पुरुष" : "Male"}
-                </option>
-                <option value="female">
-                  {language === "hi" ? "महिला" : "Female"}
-                </option>
-                <option value="transgender">
-                  {language === "hi" ? "ट्रांसजेंडर" : "Transgender"}
-                </option>
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-state"
-                className="block font-semibold text-slate-700"
-              >
-                {language === "hi" ? "राज्य" : "State"}
-              </label>
-              <select
-                id="profile-state"
-                value={profile.state ?? ""}
-                onChange={(e) =>
-                  onChange({
-                    ...profile,
-                    state: e.target.value || null,
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
-              >
-                <option value="">
-                  {language === "hi" ? "अनजान" : "Unknown"}
-                </option>
-                {INDIAN_STATES.map((st) => (
-                  <option key={st} value={st}>
-                    {st}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="profile-income"
-                className="block font-semibold text-slate-700"
-              >
-                {language === "hi" ? "वार्षिक आय (₹)" : "Income (₹)"}
-              </label>
-              <input
-                id="profile-income"
-                type="number"
-                min={0}
-                step={5000}
-                value={profile.annual_income_inr ?? ""}
-                placeholder="120000"
-                onChange={(e) =>
-                  onChange({
-                    ...profile,
-                    annual_income_inr:
-                      e.target.value === ""
-                        ? null
-                        : parseInt(e.target.value, 10),
-                  })
-                }
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
-              />
-            </div>
+          <div>
+            <label
+              htmlFor="profile-occupation"
+              className="block font-semibold text-slate-700"
+            >
+              {language === "hi" ? "व्यवसाय" : "Occupation"}
+            </label>
+            <select
+              id="profile-occupation"
+              value={profile.occupation ?? ""}
+              onChange={(e) => {
+                const occ = e.target.value || null;
+                onChange({
+                  ...profile,
+                  occupation: occ,
+                  is_student: occ === "student" ? true : profile.is_student,
+                });
+              }}
+              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-slate-900"
+            >
+              <option value="">
+                {language === "hi" ? "नहीं बताया" : "Not set"}
+              </option>
+              <option value="farmer">
+                {language === "hi" ? "किसान" : "Farmer / Cultivator"}
+              </option>
+              <option value="student">
+                {language === "hi" ? "छात्र / छात्रा" : "Student"}
+              </option>
+              <option value="worker">
+                {language === "hi" ? "श्रमिक / मज़दूर" : "Worker / Labourer"}
+              </option>
+              <option value="self-employed shop owner">
+                {language === "hi"
+                  ? "दुकानदार / व्यापारी"
+                  : "Shop Owner / Trader (Vyapari)"}
+              </option>
+              <option value="unemployed">
+                {language === "hi"
+                  ? "बेरोजगार / गृहिणी"
+                  : "Unemployed / Homemaker"}
+              </option>
+            </select>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="profile-occupation"
-                className="block font-semibold text-slate-700"
-              >
-                {language === "hi" ? "व्यवसाय" : "Occupation"}
-              </label>
-              <select
-                id="profile-occupation"
-                value={profile.occupation ?? ""}
-                onChange={(e) => {
-                  const occ = e.target.value || null;
-                  onChange({
-                    ...profile,
-                    occupation: occ,
-                    is_student: occ === "student" ? true : profile.is_student,
-                  });
-                }}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-slate-900"
-              >
-                <option value="">Unknown</option>
-                <option value="farmer">Farmer / Cultivator</option>
-                <option value="student">Student</option>
-                <option value="worker">Worker / Labourer</option>
-                <option value="self-employed shop owner">
-                  Shop Owner / Trader (Vyapari)
-                </option>
-                <option value="unemployed">Unemployed / Homemaker</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block font-semibold text-slate-700">
-                Social Categories
-              </label>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {CATEGORIES.map((cat) => {
-                  const active = profile.categories.includes(cat);
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      onClick={() => toggleCategory(cat)}
-                      className={`rounded-md border px-2 py-1 text-[11px] font-bold transition ${active
+          <div>
+            <span className="block font-semibold text-slate-700">
+              {language === "hi" ? "सामाजिक वर्ग" : "Social Categories"}
+            </span>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {CATEGORIES.map((cat) => {
+                const active = profile.categories.includes(cat);
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => toggleCategory(cat)}
+                    className={`rounded-md border px-2.5 py-1 text-[11px] font-bold transition ${
+                      active
                         ? "border-[#132F5B] bg-[#132F5B] text-white"
-                        : "border-slate-300 bg-white text-slate-700"
-                        }`}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
+                        : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

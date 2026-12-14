@@ -82,7 +82,7 @@ export function SchemeResultsList({
   const matchTotal = counts.eligible + counts.possibly_eligible;
 
   return (
-    <section className="flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-[#EDF4FC] shadow-md">
+    <section className="flex min-h-[640px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#EDF4FC] shadow-sm">
       {/* 1. Deep Navy Header Bar */}
       <div className="flex items-center justify-between bg-[#132F5B] px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
@@ -242,13 +242,20 @@ export function SchemeResultsList({
       </div>
 
       {/* 3. Scrollable List of Scheme Result Cards (Always Browseable!) */}
-      <div className="results-scroll-list no-scrollbar max-h-[540px] space-y-3 overflow-y-auto p-3.5 pt-2">
+      <div className="results-scroll-list no-scrollbar max-h-[640px] flex-1 space-y-3 overflow-y-auto p-3.5 pt-2">
         {filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center text-xs text-slate-600">
-            <p className="font-bold text-[#0F2749]">
-              {language === "hi"
-                ? "इस फ़िल्टर में कोई योजना नहीं मिली।"
-                : "No schemes match this view or filter."}
+          <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-xs text-slate-600">
+            <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-[#132F5B]">
+              <Scale className="h-6 w-6" />
+            </div>
+            <p className="max-w-sm text-sm font-bold text-[#0F2749]">
+              {effectiveMode === "matches" && hasCoreFields && matchTotal === 0
+                ? language === "hi"
+                  ? "इन 30 में कोई योजना नहीं मिली। सभी 30 देखें, या आय या राज्य बदलें।"
+                  : "None of the 30 schemes match this profile. Try Browse all 30, or change income or state."
+                : language === "hi"
+                  ? "इस फ़िल्टर में कोई योजना नहीं मिली।"
+                  : "No schemes match this view or filter."}
             </p>
             {effectiveMode === "matches" && hasCoreFields && (
               <button
@@ -257,7 +264,7 @@ export function SchemeResultsList({
                   setUserPickedMode("browse");
                   onStatusFilterChange?.("all");
                 }}
-                className="mt-3 rounded-full bg-[#132F5B] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#0F2749] transition"
+                className="mt-4 rounded-full bg-[#132F5B] px-4 py-2 text-xs font-bold text-white hover:bg-[#0F2749] transition"
               >
                 {t(BROWSE_COPY.browseAll, language)}
               </button>

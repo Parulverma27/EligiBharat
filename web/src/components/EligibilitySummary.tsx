@@ -29,6 +29,25 @@ export interface EligibilitySummaryProps {
   onSelectGroup: (group: GroupFilter) => void;
 }
 
+const SHORT_GLOSSARY: Record<EligibilityStatus, { en: string; hi: string }> = {
+  eligible: {
+    en: "rules we check match",
+    hi: "जाँचे गए नियम पूरे",
+  },
+  possibly_eligible: {
+    en: "main rules match, check extra rules",
+    hi: "मुख्य नियम पूरे, और शर्तें जाँचें",
+  },
+  need_more_info: {
+    en: "fill missing info, no guessing",
+    hi: "खाली जानकारी भरें",
+  },
+  not_eligible: {
+    en: "at least one rule differs",
+    hi: "कम से कम एक नियम नहीं मिला",
+  },
+};
+
 export function EligibilitySummary({
   counts,
   totalSchemes,
@@ -56,9 +75,7 @@ export function EligibilitySummary({
       dot: "bg-emerald-700",
       activeRing: "ring-2 ring-emerald-700",
       titleColor: "text-emerald-950",
-      icon: (
-        <CheckCircle2 className="h-7 w-7 fill-emerald-700 text-white" />
-      ),
+      icon: <CheckCircle2 className="h-4 w-4 shrink-0 fill-emerald-700 text-white" />,
     },
     {
       id: "possibly_eligible",
@@ -68,7 +85,7 @@ export function EligibilitySummary({
       dot: "bg-amber-500",
       activeRing: "ring-2 ring-amber-600",
       titleColor: "text-amber-950",
-      icon: <AlertCircle className="h-7 w-7 fill-amber-500 text-white" />,
+      icon: <AlertCircle className="h-4 w-4 shrink-0 fill-amber-500 text-white" />,
     },
     {
       id: "need_more_info",
@@ -78,7 +95,7 @@ export function EligibilitySummary({
       dot: "bg-blue-600",
       activeRing: "ring-2 ring-blue-600",
       titleColor: "text-blue-950",
-      icon: <HelpCircle className="h-7 w-7 fill-blue-600 text-white" />,
+      icon: <HelpCircle className="h-4 w-4 shrink-0 fill-blue-600 text-white" />,
     },
     {
       id: "not_eligible",
@@ -88,7 +105,7 @@ export function EligibilitySummary({
       dot: "bg-rose-600",
       activeRing: "ring-2 ring-rose-600",
       titleColor: "text-rose-950",
-      icon: <XCircle className="h-7 w-7 fill-rose-600 text-white" />,
+      icon: <XCircle className="h-4 w-4 shrink-0 fill-rose-600 text-white" />,
     },
   ];
 
@@ -117,105 +134,99 @@ export function EligibilitySummary({
   ];
 
   return (
-    <section className="rounded-2xl border border-amber-200/80 bg-[#FFF8EB] p-4 shadow-md">
-      {/* 1. Header with Real Vector BarChart Icon */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <BarChart3 className="h-5 w-5 text-amber-600" />
-          <h2 className="font-serif text-[17px] font-bold text-[#0F2749]">
+    <section className="rounded-2xl border border-slate-200 bg-[#FFF8EB] px-4 py-3 shadow-sm">
+      {/* Row 1: Title + 4 Count Tiles in One Row on md+ */}
+      <div className="flex flex-col gap-2.5 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2 shrink-0">
+          <BarChart3 className="h-4 w-4 text-amber-600" />
+          <h2 className="font-serif text-base font-extrabold text-[#0F2749]">
             {language === "hi" ? "पात्रता सारांश" : "Eligibility Summary"}
           </h2>
+          {selectedStatus !== "all" && (
+            <button
+              type="button"
+              onClick={() => onSelectStatus("all")}
+              className="ml-1 text-[11px] font-bold text-[#132F5B] underline"
+            >
+              {language === "hi" ? "सभी दिखाएं" : "Show All"}
+            </button>
+          )}
         </div>
 
-        {selectedStatus !== "all" && (
-          <button
-            type="button"
-            onClick={() => onSelectStatus("all")}
-            className="text-[11px] font-semibold text-[#132F5B] underline"
-          >
-            {language === "hi" ? "सभी दिखाएं" : "Show All"}
-          </button>
-        )}
-      </div>
-
-      {/* 2. Four Colored Counter Tiles */}
-      <div className="mt-3.5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {statusTiles.map((tile) => {
-          const active = selectedStatus === tile.id;
-          return (
-            <button
-              key={tile.id}
-              type="button"
-              onClick={() => onSelectStatus(active ? "all" : tile.id)}
-              className={`flex flex-col items-center justify-center rounded-xl border ${tile.border} ${tile.bg} px-2 py-3 text-center shadow-sm transition hover:scale-[1.02] ${
-                active ? tile.activeRing : ""
-              }`}
-            >
-              {tile.icon}
-              <span
-                className={`mt-1.5 text-[11px] font-extrabold leading-tight ${tile.titleColor}`}
-              >
-                {t(STATUS_COPY[tile.id].label, language)}
-              </span>
-              <span
-                className={`mt-1 text-2xl font-black tracking-tight ${tile.titleColor}`}
-              >
-                {tile.count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 2b. Plain-Language Colour Glossary */}
-      <div className="mt-3 rounded-xl border border-amber-200/80 bg-white/80 p-2.5 text-[11px] text-slate-700">
-        <p className="font-extrabold text-[#0F2749]">
-          {t(BROWSE_COPY.glossaryTitle, language)}
-        </p>
-        <ul className="mt-1.5 space-y-1">
-          {statusTiles.map((tile) => (
-            <li key={tile.id} className="flex items-start gap-2 leading-snug">
-              <span
-                className={`mt-1 h-2 w-2 shrink-0 rounded-full ${tile.dot}`}
-                aria-hidden="true"
-              />
-              <span>
-                <strong className="text-[#0F2749]">
-                  {t(STATUS_COPY[tile.id].label, language)}:
-                </strong>{" "}
-                {t(STATUS_COPY[tile.id].meaning, language)}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* 3. Filter by Category Pill Bar */}
-      <div className="mt-4 border-t border-amber-200/70 pt-3">
-        <p className="text-xs font-extrabold text-[#0F2749]">
-          {language === "hi"
-            ? "श्रेणी के अनुसार फ़िल्टर करें:"
-            : "Filter by Category:"}
-        </p>
-        <div className="mt-2 flex flex-wrap gap-1.5">
-          {categoryPills.map((cat) => {
-            const active = selectedGroup === cat.id;
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 md:flex md:flex-wrap md:items-center">
+          {statusTiles.map((tile) => {
+            const active = selectedStatus === tile.id;
             return (
               <button
-                key={cat.id}
+                key={tile.id}
                 type="button"
-                onClick={() => onSelectGroup(cat.id)}
-                className={`rounded-full px-3 py-1.5 text-[11.5px] font-bold transition shadow-sm ${
-                  active
-                    ? "bg-[#132F5B] text-white"
-                    : "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+                onClick={() => onSelectStatus(active ? "all" : tile.id)}
+                className={`inline-flex items-center justify-between gap-2 rounded-xl border ${tile.border} ${tile.bg} px-3 py-1.5 text-left shadow-sm transition hover:brightness-[0.98] ${
+                  active ? tile.activeRing : ""
                 }`}
               >
-                {language === "hi" ? cat.labelHi : cat.labelEn}
+                <span className="inline-flex items-center gap-1.5 min-w-0">
+                  {tile.icon}
+                  <span
+                    className={`text-[11.5px] font-extrabold leading-tight truncate ${tile.titleColor}`}
+                  >
+                    {t(STATUS_COPY[tile.id].label, language)}
+                  </span>
+                </span>
+                <span
+                  className={`text-base font-black tracking-tight ${tile.titleColor}`}
+                >
+                  {tile.count}
+                </span>
               </button>
             );
           })}
         </div>
+      </div>
+
+      {/* Row 2: Single Wrapping Row Colour Glossary */}
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-700">
+        <span className="font-extrabold text-[#0F2749]">
+          {t(BROWSE_COPY.glossaryTitle, language)}:
+        </span>
+        {statusTiles.map((tile) => (
+          <span key={tile.id} className="inline-flex items-center gap-1.5">
+            <span
+              className={`h-2 w-2 shrink-0 rounded-full ${tile.dot}`}
+              aria-hidden="true"
+            />
+            <span>
+              <strong className="text-[#0F2749]">
+                {t(STATUS_COPY[tile.id].label, language)}
+              </strong>{" "}
+              — {t(SHORT_GLOSSARY[tile.id], language)}
+            </span>
+          </span>
+        ))}
+      </div>
+
+      {/* Row 3: Single Wrapping Row Category Filter Pills */}
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-amber-200/70 pt-2">
+        <span className="mr-1 text-[11px] font-extrabold text-[#0F2749]">
+          {language === "hi" ? "श्रेणी:" : "Category:"}
+        </span>
+        {categoryPills.map((cat) => {
+          const active = selectedGroup === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              onClick={() => onSelectGroup(cat.id)}
+              className={`rounded-full px-3 py-1 text-[11.5px] font-bold transition shadow-sm ${
+                active
+                  ? "bg-[#132F5B] text-white"
+                  : "border border-slate-200 bg-white text-slate-800 hover:bg-slate-50"
+              }`}
+            >
+              {language === "hi" ? cat.labelHi : cat.labelEn}
+            </button>
+          );
+        })}
       </div>
     </section>
   );

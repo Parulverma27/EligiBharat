@@ -4,7 +4,7 @@ import React from "react";
 import { MessageCircleMore, Scale, User } from "lucide-react";
 import type { Language } from "@/types/scheme";
 
-export type WorkspaceTab = "ask" | "profile" | "results";
+export type WorkspaceTab = "profile" | "results" | "ask";
 
 export interface WorkspaceTabsProps {
   activeTab: WorkspaceTab;
@@ -27,12 +27,6 @@ export function WorkspaceTabs({
     badge?: number;
   }> = [
     {
-      id: "ask",
-      labelEn: "Ask",
-      labelHi: "पूछें",
-      icon: MessageCircleMore,
-    },
-    {
       id: "profile",
       labelEn: "Profile",
       labelHi: "प्रोफ़ाइल",
@@ -44,6 +38,12 @@ export function WorkspaceTabs({
       labelHi: "परिणाम",
       icon: Scale,
       badge: matchCount,
+    },
+    {
+      id: "ask",
+      labelEn: "Ask",
+      labelHi: "पूछें",
+      icon: MessageCircleMore,
     },
   ];
 
@@ -73,8 +73,13 @@ export function WorkspaceTabs({
           >
             <Icon className="h-4 w-4 shrink-0" />
             <span>{language === "hi" ? tab.labelHi : tab.labelEn}</span>
-            {typeof tab.badge === "number" && (
+            {typeof tab.badge === "number" && tab.badge > 0 && (
               <span
+                aria-label={
+                  language === "hi"
+                    ? `${tab.badge} मेल खाती योजनाएं`
+                    : `${tab.badge} matching schemes`
+                }
                 className={`inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ${
                   isActive
                     ? "bg-amber-400 text-[#0F2749]"

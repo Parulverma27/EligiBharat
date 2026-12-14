@@ -77,14 +77,15 @@ export function Navbar({
         {language === "hi" ? "चेकर पर जाएँ" : "Skip to checker"}
       </a>
 
-      {/* 1. Taller Top Deep Navy Disclaimer & Trust Strip */}
-      <div className="bg-[#0F2749] text-white px-6 py-3 text-xs sm:text-[13.5px]">
+      {/* 1. Crisp Single-Line Top Deep Navy Disclaimer & Trust Strip */}
+      <div className="bg-[#0F2749] text-white px-6 py-2.5 text-xs sm:text-[13px]">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Info className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 fill-white text-[#0F2749]" />
+          <div className="flex items-center gap-2">
+            <Info className="h-4 w-4 shrink-0 fill-white text-[#0F2749]" />
+            {/* Contrast note: amber-400 (#FBBF24) on #0F2749 is ~8.8:1 WCAG AAA */}
             {language === "hi" ? (
               <span>
-                <strong>EligiBharat</strong> एक ओपन-सोर्स छात्र परियोजना है, कोई आधिकारिक सरकारी पोर्टल नहीं। विवरण{" "}
+                छात्र परियोजना, सरकारी साइट नहीं।{" "}
                 <a
                   href="https://www.myscheme.gov.in"
                   target="_blank"
@@ -93,11 +94,11 @@ export function Navbar({
                 >
                   myscheme.gov.in
                 </a>{" "}
-                पर सत्यापित करें। प्रोफ़ाइल इसी ब्राउज़र में रहती है जब तक आप &ldquo;मेरा डेटा मिटाएं&rdquo; न चुनें (टैब बंद करने से नहीं मिटती; चैट डेटाबेस में सहेजी नहीं जाती)।
+                पर जाँचें। प्रोफ़ाइल &ldquo;मेरा डेटा मिटाएं&rdquo; तक इस ब्राउज़र में रहती है।
               </span>
             ) : (
               <span>
-                <strong>EligiBharat</strong> is an open-source student project, NOT an official government portal. Verify on{" "}
+                Student project, not a government site. Verify on{" "}
                 <a
                   href="https://www.myscheme.gov.in"
                   target="_blank"
@@ -106,25 +107,21 @@ export function Navbar({
                 >
                   myscheme.gov.in
                 </a>
-                . Your profile stays in this browser until Clear my data (closing the tab does not erase it; chat requests are not written to a database).
+                . Profile stays in this browser until Clear my data.
               </span>
             )}
           </div>
 
-          <div className="hidden md:flex items-center gap-2.5 text-xs sm:text-[13px] font-medium text-slate-200">
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-            <span>{language === "hi" ? "100% लोकल" : "100% Local"}</span>
+          <div className="hidden lg:flex items-center gap-2 text-xs font-medium text-slate-200">
+            <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            <span>{language === "hi" ? "100% स्थानीय" : "100% Local"}</span>
+            <span className="text-slate-500">|</span>
+            <span>{language === "hi" ? "आधार नहीं" : "No Aadhaar"}</span>
             <span className="text-slate-500">|</span>
             <span>
               {language === "hi"
-                ? "नियम-आधारित इंजन"
-                : "Deterministic Rule Engine"}
-            </span>
-            <span className="text-slate-500">|</span>
-            <span>
-              {language === "hi"
-                ? `${totalSchemes} सत्यापित योजनाएं`
-                : `${totalSchemes} Verified Schemes`}
+                ? `${totalSchemes} योजनाएं`
+                : `${totalSchemes} schemes`}
             </span>
           </div>
         </div>

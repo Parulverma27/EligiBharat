@@ -280,9 +280,9 @@ export function SchemeCard({
         )}
       </div>
 
-      {/* 3. Footer Row: "View Details ->" & "Open scheme page" on Left, "Verify on myscheme.gov.in ↗" Navy CTA on Right */}
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2">
-        <div className="flex flex-wrap items-center gap-3">
+      {/* 3. Footer Row: Links + Full-Width Official Site CTA so nothing collides */}
+      <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
@@ -316,11 +316,14 @@ export function SchemeCard({
           href={evaluation.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#132F5B] px-3.5 py-1.5 text-xs font-bold text-white shadow-sm hover:bg-[#0F2749] transition"
+          className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#132F5B] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#0F2749] transition"
         >
-          <span>
+          <span className="sm:hidden">
+            {language === "hi" ? "आधिकारिक साइट" : "Official site"}
+          </span>
+          <span className="hidden sm:inline">
             {language === "hi"
-              ? "myscheme.gov.in पर सत्यापित करें"
+              ? "myscheme.gov.in पर जाँचें"
               : "Verify on myscheme.gov.in"}
           </span>
           <ArrowUpRight className="h-3.5 w-3.5" />
