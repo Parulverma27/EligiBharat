@@ -69,9 +69,9 @@ export function Footer({ language }: FooterProps) {
             <span>for India</span>
           </span>
           <img
-            src="/images/footer-emblem.png"
-            alt="Emblem"
-            className="h-7 w-auto object-contain"
+            src="/images/footer-emblem.svg"
+            alt="National Emblem of India"
+            className="h-9 w-auto object-contain brightness-0 invert opacity-90"
           />
         </div>
       </div>
