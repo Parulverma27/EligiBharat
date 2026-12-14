@@ -83,30 +83,79 @@ const GROUP_META: Record<
     hi: "पेंशन",
     pillBg: "bg-[#E6E6FA]",
     pillText: "text-[#312E81]",
-    photoUrl: "/images/scheme-pension.jpg",
+    photoUrl: "/images/scheme-senior-pension.jpg",
   },
   scholarship: {
     en: "Scholarship",
     hi: "छात्रवृत्ति",
     pillBg: "bg-[#DBEAFE]",
     pillText: "text-[#1E3A8A]",
-    photoUrl: "/images/scheme-scholarship.jpg",
+    photoUrl: "/images/scheme-school-scholarship.jpg",
   },
   farmer: {
     en: "Farmer",
     hi: "किसान",
     pillBg: "bg-[#DCFCE7]",
     pillText: "text-[#14532D]",
-    photoUrl: "/images/scheme-pension.jpg",
+    photoUrl: "/images/scheme-farmer-crop.jpg",
   },
   women_family: {
     en: "Women & Family",
     hi: "महिला एवं परिवार",
     pillBg: "bg-[#FCE7F3]",
     pillText: "text-[#831843]",
-    photoUrl: "/images/scheme-pension.jpg",
+    photoUrl: "/images/scheme-women-family.jpg",
   },
 };
+
+const SCHEME_PHOTO_BY_SLUG: Record<string, string> = {
+  // Widow pensions
+  cmenspy: "/images/scheme-widow-pension.jpg",
+  dpswdwp: "/images/scheme-widow-pension.jpg",
+  ignwps: "/images/scheme-widow-pension.jpg",
+  // Worker, trader, and contributory pensions
+  apy: "/images/scheme-worker-pension.jpg",
+  "nps-tsep": "/images/scheme-worker-pension.jpg",
+  igndps: "/images/scheme-worker-pension.jpg",
+  // Senior & farmer pensions
+  oap: "/images/scheme-senior-pension.jpg",
+  oapsp: "/images/scheme-senior-pension.jpg",
+  mvspy: "/images/scheme-senior-pension.jpg",
+  kpy: "/images/scheme-senior-pension.jpg",
+  // Farm mechanization
+  agr3fmsstf: "/images/scheme-farmer-tractor.jpg",
+  agr4fmsscf: "/images/scheme-farmer-tractor.jpg",
+  // Crop, credit, and farmer income support
+  "pm-kisan": "/images/scheme-farmer-crop.jpg",
+  pmfby: "/images/scheme-farmer-crop.jpg",
+  rgkny: "/images/scheme-farmer-crop.jpg",
+  kcc: "/images/scheme-farmer-crop.jpg",
+  cmkry: "/images/scheme-farmer-crop.jpg",
+  // Higher-education & post-matric scholarships
+  "mcm-min": "/images/scheme-college-scholarship.jpg",
+  pmsfss: "/images/scheme-college-scholarship.jpg",
+  "post-dis": "/images/scheme-college-scholarship.jpg",
+  "psgs-deg": "/images/scheme-college-scholarship.jpg",
+  // School & pre-matric scholarships
+  gpmsup: "/images/scheme-school-scholarship.jpg",
+  obcpms: "/images/scheme-school-scholarship.jpg",
+  "pre-sc": "/images/scheme-school-scholarship.jpg",
+  "pre-st": "/images/scheme-school-scholarship.jpg",
+  presm: "/images/scheme-school-scholarship.jpg",
+  msssgc: "/images/scheme-school-scholarship.jpg",
+  // Women & family welfare
+  pmmvy: "/images/scheme-women-family.jpg",
+  pmuy: "/images/scheme-women-family.jpg",
+  ssy: "/images/scheme-women-family.jpg",
+};
+
+function getSchemePhotoUrl(slug: string, group: SchemeGroup): string {
+  return (
+    SCHEME_PHOTO_BY_SLUG[slug] ??
+    GROUP_META[group]?.photoUrl ??
+    "/images/scheme-senior-pension.jpg"
+  );
+}
 
 export function SchemeCard({
   evaluation,
@@ -240,8 +289,9 @@ export function SchemeCard({
       <div className="mt-2.5 flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-1 items-center gap-3">
           <img
-            src={grp.photoUrl}
+            src={getSchemePhotoUrl(evaluation.slug, evaluation.group)}
             alt={evaluation.scheme}
+            loading="lazy"
             className="h-20 w-20 shrink-0 rounded-xl border border-slate-200 object-cover shadow-sm"
           />
 
