@@ -76,4 +76,21 @@ describe("chatAssistant", () => {
     const hiOpts = getQuickRepliesForField("is_disabled", "hi");
     expect(hiOpts.map((o) => o.label)).toEqual(["हाँ", "नहीं"]);
   });
+
+  it("answers post-12th scholarship query for younger brother cleanly without raw asterisks", () => {
+    const res = runSmartChatTurn(
+      "i am searching for scholarships for my younger brother after 12th tell me those",
+      EMPTY_PROFILE,
+      [],
+      0,
+      "en"
+    );
+    expect(res.profile.gender).toBe("male");
+    expect(res.profile.occupation).toBe("student");
+    expect(res.profile.education_stage).toBe("post_matric");
+    expect(res.reply).toContain("Post-Matric");
+    expect(res.reply).not.toContain("Single Girl Child");
+    expect(res.reply).not.toContain("Pragati");
+    expect(res.reply).not.toContain("**");
+  });
 });

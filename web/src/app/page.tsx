@@ -25,7 +25,6 @@ export default function HomePage() {
     setLanguage,
     profile,
     setProfile,
-    chat,
     resetProfile,
     clearMyData,
   } = useSession();
@@ -51,8 +50,8 @@ export default function HomePage() {
   );
 
   const nextQuestion = useMemo(
-    () => pickNextQuestion(results, chat.askedFields, language),
-    [results, chat.askedFields, language]
+    () => pickNextQuestion(results, [], language),
+    [results, language]
   );
 
   return (
