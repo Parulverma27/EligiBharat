@@ -59,6 +59,16 @@ const SCHEME_ALIASES: Record<string, string[]> = {
   rgkny: ["kisan nyay", "किसान न्याय"],
   kpy: ["kisan pension", "किसान पेंशन"],
   cmkry: ["krishi rinn", "कृषि ऋण"],
+  "csss-cus": ["central sector scholarship", "college scholarship", "csss"],
+  "iu-sss-ner": ["ishan uday", "north east scholarship", "ईशान उदय"],
+  "pm-yasasvipmsobcebcdnts": ["yasasvi", "pm yasasvi", "obc post matric", "यशस्वी"],
+  nmmss: ["nmmss", "means cum merit", "national means"],
+  "sak-deg": ["saksham", "सक्षम"],
+  "nsap-ignoaps": ["ignoaps", "indira gandhi old age", "national old age"],
+  pmsby: ["suraksha bima", "pmsby", "सुरक्षा बीमा"],
+  pmjjby: ["jeevan jyoti", "pmjjby", "जीवन ज्योति"],
+  cmlby: ["ladli behna", "लाड़ली बहना", "लाडली बहना"],
+  dls: ["delhi ladli", "दिल्ली लाडली"],
 };
 
 const PRE_MATRIC_SLUGS = new Set([
@@ -68,6 +78,7 @@ const PRE_MATRIC_SLUGS = new Set([
   "pre-st",
   "presm",
   "msssgc",
+  "nmmss",
 ]);
 
 const YES_PATTERN =

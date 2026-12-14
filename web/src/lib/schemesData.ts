@@ -189,6 +189,122 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "farmer"
   },
   {
+    "slug": "cmlby",
+    "scheme": "Chief Minister Ladli Behna Yojana",
+    "level": "State / UT Government",
+    "scope_state": "Madhya Pradesh",
+    "url": "https://www.myscheme.gov.in/schemes/cmlby",
+    "model": "myscheme-verified-batch2",
+    "group": "women_family",
+    "rules": {
+      "min_age": 23,
+      "max_age": 59,
+      "max_annual_income_inr": 250000,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [
+        "married",
+        "widow",
+        "divorced",
+        "separated",
+        "deserted"
+      ],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": true,
+      "excludes_income_tax_payer": true,
+      "other_conditions": [
+        "local resident of Madhya Pradesh",
+        "married, widowed, divorced, or abandoned woman"
+      ],
+      "exclusions": [
+        "any family member is an income taxpayer",
+        "any family member is a regular/contract government employee or retired government pensioner"
+      ]
+    }
+  },
+  {
+    "slug": "csss-cus",
+    "scheme": "Central Sector Scheme Of Scholarship For College And University Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/csss-cus",
+    "model": "myscheme-verified-batch2",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 450000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "above 80th percentile in Class 12 board examination",
+        "pursuing regular degree course at a recognized college or university"
+      ],
+      "exclusions": [
+        "correspondence, distance mode, or diploma courses",
+        "already availing any other scholarship or fee waiver scheme"
+      ]
+    }
+  },
+  {
+    "slug": "dls",
+    "scheme": "Delhi Ladli Scheme",
+    "level": "State / UT Government",
+    "scope_state": "Delhi",
+    "url": "https://www.myscheme.gov.in/schemes/dls",
+    "model": "myscheme-verified-batch2",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 100000,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "girl child born in Delhi with family resident in NCT of Delhi for at least 3 years",
+        "limited to two surviving girls per family; school-going girls must attend a recognized Delhi school"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "dpswdwp",
     "scheme": "Delhi Pension Scheme To Women In Distress (Widow Pension)",
     "level": "State / UT Government",
@@ -330,6 +446,45 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "pension"
+  },
+  {
+    "slug": "iu-sss-ner",
+    "scheme": "Ishan Uday Special Scholarship Scheme For North Eastern Region",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/iu-sss-ner",
+    "model": "myscheme-verified-batch2",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 450000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "domicile of North Eastern Region (NER) states",
+        "passed Class 12 and admitted to first year of a general, technical, or professional degree course"
+      ],
+      "exclusions": [
+        "Open University courses or management quota admission",
+        "already availing another undergraduate scholarship"
+      ]
+    }
   },
   {
     "slug": "kcc",
@@ -517,6 +672,45 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "pension"
   },
   {
+    "slug": "nmmss",
+    "scheme": "National Means-Cum-Merit Scholarship Scheme",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/nmmss",
+    "model": "myscheme-verified-batch2",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 350000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "pre_matric",
+        "school"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "regular student entering Class 9 in a government, government-aided, or local body school",
+        "minimum 55% marks in Class 7/8 (50% for SC/ST) and qualifies State MAT/SAT test"
+      ],
+      "exclusions": [
+        "students in Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, residential schools, or private schools"
+      ]
+    }
+  },
+  {
     "slug": "nps-tsep",
     "scheme": "National Pension Scheme For Traders And Self Employed Persons",
     "level": "Central Government",
@@ -554,6 +748,37 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "pension"
+  },
+  {
+    "slug": "nsap-ignoaps",
+    "scheme": "NSAP - Indira Gandhi National Old Age Pension Scheme",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+    "model": "myscheme-verified-batch2",
+    "group": "pension",
+    "rules": {
+      "min_age": 60,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": true,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "citizen of India living Below Poverty Line (BPL)"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "oap",
@@ -700,6 +925,47 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "farmer"
   },
   {
+    "slug": "pm-yasasvipmsobcebcdnts",
+    "scheme": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+    "model": "myscheme-verified-batch2",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "belongs to notified OBC, EBC, or DNT community of the domicile State/UT",
+        "studying a recognized post-matric or post-secondary course"
+      ],
+      "exclusions": [
+        "studying a second course at the same educational stage (e.g., B.Sc. after B.A.)"
+      ]
+    }
+  },
+  {
     "slug": "pmfby",
     "scheme": "Pradhan Mantri Fasal Bima Yojna",
     "level": "Central Government",
@@ -749,6 +1015,37 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "farmer"
   },
   {
+    "slug": "pmjjby",
+    "scheme": "Pradhan Mantri Jeevan Jyoti Bima Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmjjby",
+    "model": "myscheme-verified-batch2",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": 50,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "holds an individual bank or post office savings account with auto-debit consent"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "pmmvy",
     "scheme": "Pradhan Mantri Matru Vandana Yojana",
     "level": "Central Government",
@@ -796,6 +1093,37 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "women_family"
+  },
+  {
+    "slug": "pmsby",
+    "scheme": "Pradhan Mantri Suraksha Bima Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmsby",
+    "model": "myscheme-verified-batch2",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": 70,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "holds an individual bank account and gives consent for auto-debit enrollment"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "pmsfss",
@@ -1107,6 +1435,45 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": []
     },
     "group": "farmer"
+  },
+  {
+    "slug": "sak-deg",
+    "scheme": "AICTE - Saksham Scholarship Scheme For Specially-Abled Student (Degree)",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/sak-deg",
+    "model": "myscheme-verified-batch2",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 800000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "admitted to 1st year (or 2nd year lateral entry) of degree course in an AICTE-approved institution",
+        "certified disability of at least 40%"
+      ],
+      "exclusions": [
+        "gap period of more than two years after qualifying exam",
+        "failing or dropping out in a subsequent year"
+      ]
+    }
   },
   {
     "slug": "ssy",

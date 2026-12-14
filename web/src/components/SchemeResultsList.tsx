@@ -251,8 +251,8 @@ export function SchemeResultsList({
             <p className="max-w-sm text-sm font-bold text-[#0F2749]">
               {effectiveMode === "matches" && hasCoreFields && matchTotal === 0
                 ? language === "hi"
-                  ? "इन 30 में कोई योजना नहीं मिली। सभी 30 देखें, या आय या राज्य बदलें।"
-                  : "None of the 30 schemes match this profile. Try Browse all 30, or change income or state."
+                  ? `इन ${results.length} में कोई योजना नहीं मिली। सभी ${results.length} देखें, या आय या राज्य बदलें।`
+                  : `None of the ${results.length} schemes match this profile. Try Browse all ${results.length}, or change income or state.`
                 : language === "hi"
                   ? "इस फ़िल्टर में कोई योजना नहीं मिली।"
                   : "No schemes match this view or filter."}

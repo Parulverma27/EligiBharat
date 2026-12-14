@@ -136,6 +136,10 @@ const SCHEME_PHOTO_BY_SLUG: Record<string, string> = {
   pmsfss: "/images/scheme-college-scholarship.jpg",
   "post-dis": "/images/scheme-college-scholarship.jpg",
   "psgs-deg": "/images/scheme-college-scholarship.jpg",
+  "csss-cus": "/images/scheme-college-scholarship.jpg",
+  "iu-sss-ner": "/images/scheme-college-scholarship.jpg",
+  "pm-yasasvipmsobcebcdnts": "/images/scheme-college-scholarship.jpg",
+  "sak-deg": "/images/scheme-college-scholarship.jpg",
   // School & pre-matric scholarships
   gpmsup: "/images/scheme-school-scholarship.jpg",
   obcpms: "/images/scheme-school-scholarship.jpg",
@@ -143,10 +147,17 @@ const SCHEME_PHOTO_BY_SLUG: Record<string, string> = {
   "pre-st": "/images/scheme-school-scholarship.jpg",
   presm: "/images/scheme-school-scholarship.jpg",
   msssgc: "/images/scheme-school-scholarship.jpg",
+  nmmss: "/images/scheme-school-scholarship.jpg",
+  // Senior & social security pensions
+  "nsap-ignoaps": "/images/scheme-senior-pension.jpg",
+  pmsby: "/images/scheme-worker-pension.jpg",
+  pmjjby: "/images/scheme-worker-pension.jpg",
   // Women & family welfare
   pmmvy: "/images/scheme-women-family.jpg",
   pmuy: "/images/scheme-women-family.jpg",
   ssy: "/images/scheme-women-family.jpg",
+  cmlby: "/images/scheme-women-family.jpg",
+  dls: "/images/scheme-women-family.jpg",
 };
 
 function getSchemePhotoUrl(slug: string, group: SchemeGroup): string {

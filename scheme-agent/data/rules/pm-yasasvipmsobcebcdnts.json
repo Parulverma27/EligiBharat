@@ -1,0 +1,41 @@
+{
+  "slug": "pm-yasasvipmsobcebcdnts",
+  "scheme": "PM-YASASVI: Post-Matric Scholarship for OBC, EBC and DNT Students",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+  "model": "myscheme-verified-batch2",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": 250000,
+    "genders": [],
+    "social_categories": [
+      "OBC"
+    ],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "post_matric",
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "belongs to notified OBC, EBC, or DNT community of the domicile State/UT",
+      "studying a recognized post-matric or post-secondary course"
+    ],
+    "exclusions": [
+      "studying a second course at the same educational stage (e.g., B.Sc. after B.A.)"
+    ]
+  }
+}

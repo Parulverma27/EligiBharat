@@ -1,0 +1,39 @@
+{
+  "slug": "iu-sss-ner",
+  "scheme": "Ishan Uday Special Scholarship Scheme For North Eastern Region",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/iu-sss-ner",
+  "model": "myscheme-verified-batch2",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": 450000,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "domicile of North Eastern Region (NER) states",
+      "passed Class 12 and admitted to first year of a general, technical, or professional degree course"
+    ],
+    "exclusions": [
+      "Open University courses or management quota admission",
+      "already availing another undergraduate scholarship"
+    ]
+  }
+}

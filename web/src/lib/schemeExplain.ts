@@ -122,6 +122,46 @@ export const SCHEME_EXPLANATIONS: Record<string, BiText> = {
     en: "A central government long-term savings account scheme opened by parents or guardians for a young girl child. It helps families save regularly for a daughter's future education and milestones.",
     hi: "यह छोटी बच्चियों के लिए माता-पिता या अभिभावक द्वारा खोला जाने वाला केंद्र सरकार का दीर्घकालिक बचत खाता है। यह परिवारों को बेटी की आगे की पढ़ाई और भविष्य के लिए नियमित बचत करने में मदद करता है।",
   },
+  "csss-cus": {
+    en: "A central government scholarship for meritorious students who score above the 80th percentile in Class 12 and enroll in regular college or university degree courses. It supports students from eligible families across India.",
+    hi: "यह 12वीं में 80वें पर्सेंटाइल से ऊपर अंक लाने वाले और नियमित कॉलेज या विश्वविद्यालय डिग्री कोर्स में पढ़ने वाले मेधावी छात्रों के लिए केंद्र सरकार की छात्रवृत्ति है।",
+  },
+  "iu-sss-ner": {
+    en: "A central government special scholarship for students domiciled in North Eastern states (including Assam, Meghalaya, Manipur, Mizoram, Nagaland, Tripura, Arunachal Pradesh, and Sikkim) pursuing regular first-year degree courses.",
+    hi: "यह पूर्वोत्तर राज्यों (असम, मेघालय, मणिपुर, मिज़ोरम, नागालैंड, त्रिपुरा, अरुणाचल प्रदेश और सिक्किम) के मूल निवासी छात्रों के लिए विशेष कॉलेज छात्रवृत्ति है।",
+  },
+  "pm-yasasvipmsobcebcdnts": {
+    en: "A central government post-matric scholarship for OBC, EBC, and DNT students studying recognized courses after Class 10 or 12. It helps eligible low-income families cover higher-education costs.",
+    hi: "यह 10वीं या 12वीं के बाद मान्यता प्राप्त कोर्स पढ़ने वाले OBC, EBC और DNT छात्रों के लिए केंद्र सरकार की पोस्ट-मैट्रिक छात्रवृत्ति है।",
+  },
+  nmmss: {
+    en: "A central government merit-based school scholarship for students entering Class 9 in government, government-aided, or local body schools who qualify the State selection test.",
+    hi: "यह सरकारी, सहायता प्राप्त या स्थानीय निकाय के स्कूलों में कक्षा 9 में प्रवेश लेने वाले मेधावी छात्रों के लिए केंद्र सरकार की छात्रवृत्ति है जो राज्य चयन परीक्षा पास करते हैं।",
+  },
+  "sak-deg": {
+    en: "An AICTE central scholarship for specially-abled (Divyangjan) students with at least 40% disability admitted to a technical degree course in an AICTE-approved college.",
+    hi: "यह AICTE से मान्यता प्राप्त कॉलेजों में तकनीकी डिग्री कोर्स में दाखिला लेने वाले कम से कम 40% दिव्यांग छात्रों के लिए केंद्र सरकार की छात्रवृत्ति है।",
+  },
+  "nsap-ignoaps": {
+    en: "A central government social security pension for Indian senior citizens aged 60 or above who belong to Below Poverty Line (BPL) households.",
+    hi: "यह गरीबी रेखा से नीचे (BPL) परिवारों के 60 वर्ष या उससे अधिक उम्र के भारतीय वरिष्ठ नागरिकों के लिए केंद्र सरकार की वृद्धावस्था पेंशन योजना है।",
+  },
+  pmsby: {
+    en: "A central government low-cost accidental insurance cover for individual bank account holders aged 18 to 70, enrolled with auto-debit consent through participating banks.",
+    hi: "यह 18 से 70 वर्ष के बैंक खाताधारकों के लिए केंद्र सरकार की कम लागत वाली दुर्घटना बीमा योजना है, जिसे बैंक से ऑटो-डेबिट सहमति द्वारा लिया जा सकता है।",
+  },
+  pmjjby: {
+    en: "A central government renewable one-year term life cover for bank or post office account holders aged 18 to 50, providing financial protection to the family.",
+    hi: "यह 18 से 50 वर्ष के बैंक या डाकघर खाताधारकों के लिए केंद्र सरकार की वार्षिक जीवन बीमा योजना है, जो परिवार को आर्थिक सुरक्षा देती है।",
+  },
+  cmlby: {
+    en: "A Madhya Pradesh state financial assistance scheme for local married, widowed, divorced, or abandoned women aged 23 to 59 from eligible non-taxpaying families.",
+    hi: "यह मध्य प्रदेश की 23 से 59 वर्ष की पात्र विवाहित, विधवा, तलाकशुदा या परित्यक्ता महिलाओं के लिए राज्य सरकार की नियमित आर्थिक सहायता योजना है।",
+  },
+  dls: {
+    en: "A Delhi government financial support and savings scheme for girl children born in Delhi to eligible resident families, encouraging education and empowerment.",
+    hi: "यह दिल्ली में जन्मी पात्र निवासी परिवारों की बेटियों की शिक्षा और भविष्य को बढ़ावा देने के लिए दिल्ली सरकार की आर्थिक सहायता योजना है।",
+  },
 };
 
 export function getSchemeExplanation(scheme: SchemeRecord): BiText {

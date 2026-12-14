@@ -1,0 +1,43 @@
+{
+  "slug": "cmlby",
+  "scheme": "Chief Minister Ladli Behna Yojana",
+  "level": "State / UT Government",
+  "scope_state": "Madhya Pradesh",
+  "url": "https://www.myscheme.gov.in/schemes/cmlby",
+  "model": "myscheme-verified-batch2",
+  "group": "women_family",
+  "rules": {
+    "min_age": 23,
+    "max_age": 59,
+    "max_annual_income_inr": 250000,
+    "genders": [
+      "female"
+    ],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [
+      "married",
+      "widow",
+      "divorced",
+      "separated",
+      "deserted"
+    ],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": true,
+    "excludes_income_tax_payer": true,
+    "other_conditions": [
+      "local resident of Madhya Pradesh",
+      "married, widowed, divorced, or abandoned woman"
+    ],
+    "exclusions": [
+      "any family member is an income taxpayer",
+      "any family member is a regular/contract government employee or retired government pensioner"
+    ]
+  }
+}

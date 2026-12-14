@@ -1,0 +1,31 @@
+{
+  "slug": "nsap-ignoaps",
+  "scheme": "NSAP - Indira Gandhi National Old Age Pension Scheme",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+  "model": "myscheme-verified-batch2",
+  "group": "pension",
+  "rules": {
+    "min_age": 60,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": true,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "citizen of India living Below Poverty Line (BPL)"
+    ],
+    "exclusions": []
+  }
+}
