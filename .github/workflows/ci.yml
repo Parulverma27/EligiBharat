@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install Python test dependencies
-        run: pip install pydantic pytest
+        run: pip install pydantic pytest ollama pandas
 
       - name: Run checker, score, and parity fixture freshness tests
         run: |
