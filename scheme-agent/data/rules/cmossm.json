@@ -1,0 +1,38 @@
+{
+  "slug": "cmossm",
+  "scheme": "Chief Minister's Overseas Scholarship Scheme for Minorities - Telangana",
+  "level": "State / UT Government",
+  "scope_state": "Telangana",
+  "url": "https://www.myscheme.gov.in/schemes/cmossm",
+  "model": "myscheme-verified-batch4",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": 35,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [
+      "Minority"
+    ],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "resident of Telangana belonging to minority community pursuing higher studies abroad",
+      "only one child per family is eligible"
+    ],
+    "exclusions": []
+  }
+}

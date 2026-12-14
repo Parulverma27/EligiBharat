@@ -1,0 +1,38 @@
+{
+  "slug": "amsmhsslc",
+  "scheme": "Award For Meritorious Students Of Meghalaya In The HSSLC Examination (Science Stream)",
+  "level": "State / UT Government",
+  "scope_state": "Meghalaya",
+  "url": "https://www.myscheme.gov.in/schemes/amsmhsslc",
+  "model": "myscheme-verified-batch4",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [
+      "ST"
+    ],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "post_matric",
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "tribal student of Meghalaya who passed HSSLC Examination (Science stream) with 60% or above marks"
+    ],
+    "exclusions": []
+  }
+}

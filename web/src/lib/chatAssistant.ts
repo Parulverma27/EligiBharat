@@ -69,6 +69,15 @@ const SCHEME_ALIASES: Record<string, string[]> = {
   pmjjby: ["jeevan jyoti", "pmjjby", "जीवन ज्योति"],
   cmlby: ["ladli behna", "लाड़ली बहना", "लाडली बहना"],
   dls: ["delhi ladli", "दिल्ली लाडली"],
+  "pmay-u": ["pm awas", "awas yojana", "pmay", "आवास योजना"],
+  pmv: ["vishwakarma", "pm vishwakarma", "विश्वकर्मा"],
+  "pm-svanidhi": ["svanidhi", "street vendor", "स्वनिधि"],
+  pmmy: ["mudra", "mudra loan", "मुद्रा"],
+  sui: ["stand up india", "stand-up india", "स्टैंड अप इंडिया"],
+  bbbp: ["beti bachao", "बेटी बचाओ"],
+  "pm-kusum": ["kusum", "solar pump", "कुसुम"],
+  "tce-sc": ["top class sc", "top class education"],
+  "aicte-ssss": ["swanath", "स्वनाथ"],
 };
 
 const PRE_MATRIC_SLUGS = new Set([
@@ -79,6 +88,9 @@ const PRE_MATRIC_SLUGS = new Set([
   "presm",
   "msssgc",
   "nmmss",
+  "csspremsobcsi",
+  "pmyasasvipmsobcebcdnts",
+  "dpmsc",
 ]);
 
 const YES_PATTERN =

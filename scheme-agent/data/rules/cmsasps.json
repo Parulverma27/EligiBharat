@@ -1,0 +1,31 @@
+{
+  "slug": "cmsasps",
+  "scheme": "Chief Minister Specially Abled Samman Pension Scheme - Rajasthan",
+  "level": "State / UT Government",
+  "scope_state": "Rajasthan",
+  "url": "https://www.myscheme.gov.in/schemes/cmsasps",
+  "model": "myscheme-verified-batch4",
+  "group": "pension",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": true,
+    "min_disability_percent": 40,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "resident of Rajasthan of any age with 40% or above certified disability"
+    ],
+    "exclusions": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "hmneh",
+  "scheme": "Horticulture Mission for North Eastern Hill Scheme - Meghalaya",
+  "level": "State / UT Government",
+  "scope_state": "Meghalaya",
+  "url": "https://www.myscheme.gov.in/schemes/hmneh",
+  "model": "myscheme-verified-batch4",
+  "group": "farmer",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "farmer"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "permanent resident of Meghalaya engaged in agriculture with at least 200 sq.m. owned or leased land"
+    ],
+    "exclusions": []
+  }
+}

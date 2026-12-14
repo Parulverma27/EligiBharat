@@ -1,0 +1,33 @@
+{
+  "slug": "pmksypdmc",
+  "scheme": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/pmksypdmc",
+  "model": "myscheme-verified-batch3",
+  "group": "farmer",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "farmer"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": 5.0,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "farmer adopting BIS-marked micro-irrigation systems (drip/sprinkler); subsidy capped at 5 hectares"
+    ],
+    "exclusions": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "csspostmsossi",
+  "scheme": "Centrally Sponsored Scheme of Post-Matric Scholarship for OBC Students for studying in India",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/csspostmsossi",
+  "model": "myscheme-verified-batch3",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": 250000,
+    "genders": [],
+    "social_categories": [
+      "OBC"
+    ],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "post_matric",
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "Indian national belonging to notified OBC community pursuing recognized post-matric or post-secondary course"
+    ],
+    "exclusions": [
+      "Commercial Pilot Licence (CPL) courses",
+      "second course at the same educational stage"
+    ]
+  }
+}

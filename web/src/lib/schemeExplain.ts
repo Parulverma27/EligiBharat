@@ -162,6 +162,54 @@ export const SCHEME_EXPLANATIONS: Record<string, BiText> = {
     en: "A Delhi government financial support and savings scheme for girl children born in Delhi to eligible resident families, encouraging education and empowerment.",
     hi: "यह दिल्ली में जन्मी पात्र निवासी परिवारों की बेटियों की शिक्षा और भविष्य को बढ़ावा देने के लिए दिल्ली सरकार की आर्थिक सहायता योजना है।",
   },
+  "pmay-u": {
+    en: "A central housing mission for urban EWS, LIG, and MIG families who do not own a pucca house anywhere in India, helping them build or purchase an affordable home.",
+    hi: "यह शहरी EWS, LIG और MIG परिवारों के लिए केंद्र सरकार की आवास योजना है जिनके पास भारत में कहीं भी पक्का घर नहीं है।",
+  },
+  pmv: {
+    en: "A central support scheme for traditional artisans and craftspeople working with hands and tools in 18 trades, offering recognition, skill training, toolkit support, and collateral-free credit.",
+    hi: "यह 18 पारंपरिक व्यवसायों में हाथ और औज़ारों से काम करने वाले कारीगरों और शिल्पकारों के लिए प्रशिक्षण, टूलकिट और आसान ऋण की केंद्रीय योजना है।",
+  },
+  "pm-svanidhi": {
+    en: "A central micro-credit scheme for urban street vendors holding a Certificate of Vending or ULB Letter of Recommendation to access affordable working-capital loans.",
+    hi: "यह शहरी रेहड़ी-पटरी विक्रेताओं (स्ट्रीट वेंडर्स) को कामकाज के लिए आसान कार्यशील पूंजी ऋण देने की केंद्र सरकार की योजना है।",
+  },
+  pmmy: {
+    en: "A central financing scheme helping non-corporate, non-farm small and micro businesses access collateral-free loans from banks and financial institutions.",
+    hi: "यह छोटे और सूक्ष्म गैर-कृषि व्यवसायों को बैंकों और वित्तीय संस्थानों से बिना गारंटी आसान ऋण दिलाने की केंद्र सरकार की योजना है।",
+  },
+  sui: {
+    en: "A central entrepreneurship scheme facilitating bank loans for setting up greenfield enterprises by women entrepreneurs or SC/ST entrepreneurs aged 18 and above.",
+    hi: "यह 18 वर्ष या उससे अधिक उम्र की महिला उद्यमियों और SC/ST उद्यमियों को नया व्यवसाय शुरू करने के लिए बैंक ऋण दिलाने की केंद्रीय योजना है।",
+  },
+  bbbp: {
+    en: "A national initiative encouraging families with a resident Indian girl child below 10 years to support her education and savings alongside Sukanya Samriddhi Account.",
+    hi: "यह 10 वर्ष से कम उम्र की बेटियों की शिक्षा और भविष्य की बचत को बढ़ावा देने की राष्ट्रीय पहल है।",
+  },
+  "pm-kusum": {
+    en: "A central clean-energy scheme helping farmers install solar agricultural pumps and decentralized solar power plants to lower irrigation costs.",
+    hi: "यह किसानों को सिंचाई खर्च कम करने के लिए सोलर कृषि पंप और सौर ऊर्जा संयंत्र लगाने में मदद करने की केंद्र सरकार की योजना है।",
+  },
+  pmksypdmc: {
+    en: "A central farm irrigation scheme supporting farmers to install BIS-marked drip and sprinkler micro-irrigation systems up to 5 hectares.",
+    hi: "यह किसानों को 5 हेक्टेयर तक की भूमि में ड्रिप और स्प्रिंकलर सूक्ष्म सिंचाई प्रणाली लगाने में सहायता देने की केंद्रीय योजना है।",
+  },
+  pkvy: {
+    en: "A central agricultural scheme promoting cluster-based organic farming for farmers with landholdings up to 2 hectares.",
+    hi: "यह 2 हेक्टेयर तक की खेती वाले किसानों के लिए समूह-आधारित जैविक खेती को बढ़ावा देने की केंद्रीय योजना है।",
+  },
+  "tce-sc": {
+    en: "A central scholarship supporting Scheduled Caste students studying full-time courses beyond Class 12 at notified top-class institutions.",
+    hi: "यह 12वीं के बाद अधिसूचित शीर्ष संस्थानों में पूर्णकालिक पढ़ाई करने वाले अनुसूचित जाति (SC) छात्रों के लिए केंद्र सरकार की छात्रवृत्ति है।",
+  },
+  "tmtsbg-pme": {
+    en: "A Meghalaya state post-matric book grant for Khasi, Jaintia, and Garo tribal students who scored at least 60% in their preceding board or university examination.",
+    hi: "यह मेघालय के खासी, जयंतिया और गारो आदिवासी छात्रों के लिए पोस्ट-मैट्रिक पुस्तक अनुदान योजना है जिन्होंने पिछली परीक्षा में कम से कम 60% अंक पाए हों।",
+  },
+  hmneh: {
+    en: "A Meghalaya horticulture support scheme for permanent-resident farmers engaged in agriculture with at least 200 sq.m. of owned or leased land.",
+    hi: "यह मेघालय के स्थायी निवासी किसानों के लिए बागवानी सहायता योजना है जिनके पास कम से कम 200 वर्ग मीटर अपनी या पट्टे की भूमि है।",
+  },
 };
 
 export function getSchemeExplanation(scheme: SchemeRecord): BiText {

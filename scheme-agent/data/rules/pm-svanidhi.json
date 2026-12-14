@@ -1,0 +1,34 @@
+{
+  "slug": "pm-svanidhi",
+  "scheme": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+  "model": "myscheme-verified-batch3",
+  "group": "pension",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "self-employed shop owner",
+      "worker"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "urban street vendor possessing Certificate of Vending / Identity Card or Letter of Recommendation from ULB"
+    ],
+    "exclusions": []
+  }
+}

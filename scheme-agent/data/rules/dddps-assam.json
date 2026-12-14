@@ -1,0 +1,31 @@
+{
+  "slug": "dddps-assam",
+  "scheme": "Deen Dayal Divyangjan Pension Scheme - Assam",
+  "level": "State / UT Government",
+  "scope_state": "Assam",
+  "url": "https://www.myscheme.gov.in/schemes/dddps-assam",
+  "model": "myscheme-verified-batch4",
+  "group": "pension",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": true,
+    "min_disability_percent": 40,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "resident of Assam with 40% or above Disability Certificate and own bank account"
+    ],
+    "exclusions": []
+  }
+}

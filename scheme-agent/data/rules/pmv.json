@@ -1,0 +1,36 @@
+{
+  "slug": "pmv",
+  "scheme": "PM Vishwakarma",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/pmv",
+  "model": "myscheme-verified-batch3",
+  "group": "pension",
+  "rules": {
+    "min_age": 18,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "worker",
+      "self-employed shop owner"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": true,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "artisan or craftsperson working with hands and tools in one of the 18 traditional trades on self-employment basis"
+    ],
+    "exclusions": [
+      "person in government service and their family members"
+    ]
+  }
+}

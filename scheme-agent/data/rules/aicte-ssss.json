@@ -1,0 +1,38 @@
+{
+  "slug": "aicte-ssss",
+  "scheme": "AICTE-Swanath Scholarship Scheme For Students",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/aicte-ssss",
+  "model": "myscheme-verified-batch3",
+  "group": "scholarship",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": 800000,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [
+      "student"
+    ],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": true,
+    "education_stages": [
+      "higher_education"
+    ],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "orphan, or lost parent(s) due to COVID-19, or ward of Armed Forces/CAPF martyred in action",
+      "currently studying in an AICTE-approved institution"
+    ],
+    "exclusions": [
+      "recipients of any other Central/State/AICTE scholarship"
+    ]
+  }
+}

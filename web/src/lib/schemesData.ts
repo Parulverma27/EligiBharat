@@ -77,6 +77,82 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "farmer"
   },
   {
+    "slug": "aicte-ssss",
+    "scheme": "AICTE-Swanath Scholarship Scheme For Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/aicte-ssss",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 800000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "orphan, or lost parent(s) due to COVID-19, or ward of Armed Forces/CAPF martyred in action",
+        "currently studying in an AICTE-approved institution"
+      ],
+      "exclusions": [
+        "recipients of any other Central/State/AICTE scholarship"
+      ]
+    }
+  },
+  {
+    "slug": "amsmhsslc",
+    "scheme": "Award For Meritorious Students Of Meghalaya In The HSSLC Examination (Science Stream)",
+    "level": "State / UT Government",
+    "scope_state": "Meghalaya",
+    "url": "https://www.myscheme.gov.in/schemes/amsmhsslc",
+    "model": "myscheme-verified-batch4",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [
+        "ST"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "tribal student of Meghalaya who passed HSSLC Examination (Science stream) with 60% or above marks"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "apy",
     "scheme": "Atal Pension Yojana",
     "level": "Central Government",
@@ -106,6 +182,74 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "pension"
+  },
+  {
+    "slug": "bbbp",
+    "scheme": "Beti Bachao Beti Padhao",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/bbbp",
+    "model": "myscheme-verified-batch3",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": 10,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident Indian family with a girl child below 10 years of age and an eligible Sukanya Samriddhi Account"
+      ],
+      "exclusions": [
+        "NRI citizens"
+      ]
+    }
+  },
+  {
+    "slug": "cbssc-msy",
+    "scheme": "Mahila Samriddhi Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/cbssc-msy",
+    "model": "myscheme-verified-batch3",
+    "group": "women_family",
+    "rules": {
+      "min_age": 18,
+      "max_age": 55,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "woman belonging to notified economically and socially backward targeted groups"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "cmenspy",
@@ -189,6 +333,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "farmer"
   },
   {
+    "slug": "cmkvy",
+    "scheme": "Chhattisgarh Mukhyamantri Kanya Vivah Yojana",
+    "level": "State / UT Government",
+    "scope_state": "Chhattisgarh",
+    "url": "https://www.myscheme.gov.in/schemes/cmkvy",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": true,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "Chhattisgarh BPL family (up to two daughters aged 18+); widows, orphans, and destitute girls included"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "cmlby",
     "scheme": "Chief Minister Ladli Behna Yojana",
     "level": "State / UT Government",
@@ -232,6 +409,187 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     }
   },
   {
+    "slug": "cmnsy",
+    "scheme": "Chief Minister Nari Shakti Yojana - Bihar",
+    "level": "State / UT Government",
+    "scope_state": "Bihar",
+    "url": "https://www.myscheme.gov.in/schemes/cmnsy",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "permanent resident adolescent girl or woman of Bihar (rural or urban)"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "cmossm",
+    "scheme": "Chief Minister's Overseas Scholarship Scheme for Minorities - Telangana",
+    "level": "State / UT Government",
+    "scope_state": "Telangana",
+    "url": "https://www.myscheme.gov.in/schemes/cmossm",
+    "model": "myscheme-verified-batch4",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": 35,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [
+        "Minority"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of Telangana belonging to minority community pursuing higher studies abroad",
+        "only one child per family is eligible"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "cmsasps",
+    "scheme": "Chief Minister Specially Abled Samman Pension Scheme - Rajasthan",
+    "level": "State / UT Government",
+    "scope_state": "Rajasthan",
+    "url": "https://www.myscheme.gov.in/schemes/cmsasps",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of Rajasthan of any age with 40% or above certified disability"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "csspostmsossi",
+    "scheme": "Centrally Sponsored Scheme of Post-Matric Scholarship for OBC Students for studying in India",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/csspostmsossi",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "Indian national belonging to notified OBC community pursuing recognized post-matric or post-secondary course"
+      ],
+      "exclusions": [
+        "Commercial Pilot Licence (CPL) courses",
+        "second course at the same educational stage"
+      ]
+    }
+  },
+  {
+    "slug": "csspremsobcsi",
+    "scheme": "Centrally Sponsored Scheme of Pre-matric Scholarship to Other Backward Classes (OBC) for Studies in India",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/csspremsobcsi",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "pre_matric",
+        "school"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "studying a recognized pre-matric course with at least 60% attendance in previous year"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "csss-cus",
     "scheme": "Central Sector Scheme Of Scholarship For College And University Students",
     "level": "Central Government",
@@ -271,6 +629,179 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     }
   },
   {
+    "slug": "dacsspostmsebcs",
+    "scheme": "Dr. Ambedkar Centrally Sponsored Scheme of Post-Matric Scholarships for the Economically Backward Class (EBC) Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/dacsspostmsebcs",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "General",
+        "EWS"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "Indian national belonging to General/EBC category studying recognized post-matric course in a government institution"
+      ],
+      "exclusions": [
+        "Commercial Pilot Licence (CPL) courses",
+        "second course at the same educational stage"
+      ]
+    }
+  },
+  {
+    "slug": "daps",
+    "scheme": "Differently Abled Pension Scheme - Tamil Nadu",
+    "level": "State / UT Government",
+    "scope_state": "Tamil Nadu",
+    "url": "https://www.myscheme.gov.in/schemes/daps",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": true,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of Tamil Nadu with 40% or above certified disability",
+        "not employed in government or government-affiliated organizations"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "dddps-assam",
+    "scheme": "Deen Dayal Divyangjan Pension Scheme - Assam",
+    "level": "State / UT Government",
+    "scope_state": "Assam",
+    "url": "https://www.myscheme.gov.in/schemes/dddps-assam",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of Assam with 40% or above Disability Certificate and own bank account"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "ddugku",
+    "scheme": "Deen Dayal Upadhyay Grameen Kaushalya Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/ddugku",
+    "model": "myscheme-verified-batch3",
+    "group": "pension",
+    "rules": {
+      "min_age": 15,
+      "max_age": 35,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "rural youth from poor households (upper age limit 45 years for women, PwDs, PVTGs, and transgender persons)"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "des-sdspdpgc",
+    "scheme": "Distance Education Scholarship For Disabled Students (Degree/PG) - Kerala",
+    "level": "State / UT Government",
+    "scope_state": "Kerala",
+    "url": "https://www.myscheme.gov.in/schemes/des-sdspdpgc",
+    "model": "myscheme-verified-batch4",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": true,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "permanent resident of Kerala pursuing Degree or PG course through open university, distance education, or private registration in Kerala"
+      ],
+      "exclusions": [
+        "already receiving financial assistance under another Central/State scholarship"
+      ]
+    }
+  },
+  {
     "slug": "dls",
     "scheme": "Delhi Ladli Scheme",
     "level": "State / UT Government",
@@ -300,6 +831,44 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "other_conditions": [
         "girl child born in Delhi with family resident in NCT of Delhi for at least 3 years",
         "limited to two surviving girls per family; school-going girls must attend a recognized Delhi school"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "dpmsc",
+    "scheme": "Devnarayan Pre-Matric Scholarship Scheme - Rajasthan",
+    "level": "State / UT Government",
+    "scope_state": "Rajasthan",
+    "url": "https://www.myscheme.gov.in/schemes/dpmsc",
+    "model": "myscheme-verified-batch4",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "pre_matric",
+        "school"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "native of Rajasthan belonging to notified special backward classes (Banjara, Gadia-Lohar, Gurjar, Raika, Gadariya)"
       ],
       "exclusions": []
     }
@@ -339,6 +908,105 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": []
     },
     "group": "pension"
+  },
+  {
+    "slug": "dpwb",
+    "scheme": "Disability Pension - West Bengal",
+    "level": "State / UT Government",
+    "scope_state": "West Bengal",
+    "url": "https://www.myscheme.gov.in/schemes/dpwb",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of West Bengal with 40% or above disability certified unsuitable for physical work by Medical Officer"
+      ],
+      "exclusions": [
+        "individuals engaged in begging as a profession"
+      ]
+    }
+  },
+  {
+    "slug": "dpyup",
+    "scheme": "Divyang Pension Yojana - Uttar Pradesh",
+    "level": "State / UT Government",
+    "scope_state": "Uttar Pradesh",
+    "url": "https://www.myscheme.gov.in/schemes/dpyup",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "permanent resident of Uttar Pradesh aged 18+ with minimum 40% disability"
+      ],
+      "exclusions": [
+        "already receiving old age, widow, or another social security pension"
+      ]
+    }
+  },
+  {
+    "slug": "famdpwog",
+    "scheme": "Financial Assistance For Marriage Of Daughters Of Poor Widows & Orphan Girls - Delhi",
+    "level": "State / UT Government",
+    "scope_state": "Delhi",
+    "url": "https://www.myscheme.gov.in/schemes/famdpwog",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 100000,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident of Delhi for at least 5 years; assistance for marriage of up to two daughters of poor widows or orphan girls"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "gpmsup",
@@ -381,6 +1049,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "scholarship"
   },
   {
+    "slug": "hmneh",
+    "scheme": "Horticulture Mission for North Eastern Hill Scheme - Meghalaya",
+    "level": "State / UT Government",
+    "scope_state": "Meghalaya",
+    "url": "https://www.myscheme.gov.in/schemes/hmneh",
+    "model": "myscheme-verified-batch4",
+    "group": "farmer",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "farmer"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "permanent resident of Meghalaya engaged in agriculture with at least 200 sq.m. owned or leased land"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "igndps",
     "scheme": "Indira Gandhi National Disability Pension Scheme",
     "level": "Central Government",
@@ -412,6 +1113,70 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": []
     },
     "group": "pension"
+  },
+  {
+    "slug": "ignoaps-sikkim",
+    "scheme": "Indira Gandhi National Old Age Pension Scheme - Sikkim",
+    "level": "State / UT Government",
+    "scope_state": "Sikkim",
+    "url": "https://www.myscheme.gov.in/schemes/ignoaps-sikkim",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": 60,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": true,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident senior citizen of Sikkim aged 60+ belonging to BPL household"
+      ],
+      "exclusions": [
+        "receiving pension from Central/State Government or local statutory body"
+      ]
+    }
+  },
+  {
+    "slug": "ignoapstn",
+    "scheme": "Indira Gandhi National Old Age Pension Scheme - Tamil Nadu",
+    "level": "State / UT Government",
+    "scope_state": "Tamil Nadu",
+    "url": "https://www.myscheme.gov.in/schemes/ignoapstn",
+    "model": "myscheme-verified-batch4",
+    "group": "pension",
+    "rules": {
+      "min_age": 60,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": true,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "destitute senior citizen resident of Tamil Nadu living Below Poverty Line (BPL)"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "ignwps",
@@ -487,6 +1252,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     }
   },
   {
+    "slug": "jsy",
+    "scheme": "Janani Suraksha Yojana - Mizoram",
+    "level": "State / UT Government",
+    "scope_state": "Mizoram",
+    "url": "https://www.myscheme.gov.in/schemes/jsy",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": 19,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": true,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "pregnant woman aged 19+ from BPL household in Mizoram (up to two live births)"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "kcc",
     "scheme": "Kisan Credit Card",
     "level": "Central Government",
@@ -556,6 +1354,137 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "pension"
+  },
+  {
+    "slug": "kvps",
+    "scheme": "Kisan Vikas Patra Scheme",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/kvps",
+    "model": "myscheme-verified-batch3",
+    "group": "pension",
+    "rules": {
+      "min_age": 10,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "resident Indian individual (or parent/guardian on behalf of a minor aged 10+) investing at least ₹1,000"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "lbs",
+    "scheme": "Ladli Beti Scheme - Jammu and Kashmir",
+    "level": "State / UT Government",
+    "scope_state": "Jammu and Kashmir",
+    "url": "https://www.myscheme.gov.in/schemes/lbs",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 75000,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "girl child born on or after 1 April 2015 to resident family of Jammu & Kashmir"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "lly",
+    "scheme": "Ladli Laxmi Yojana - Madhya Pradesh",
+    "level": "State / UT Government",
+    "scope_state": "Madhya Pradesh",
+    "url": "https://www.myscheme.gov.in/schemes/lly",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [
+        "female"
+      ],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": true,
+      "other_conditions": [
+        "girl child born on or after 1 January 2006 to Madhya Pradesh native parents who are non-taxpayers",
+        "registered at local Anganwadi centre; family planning adopted for 2 or fewer children"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "lssas",
+    "scheme": "Ladli Social Security Allowance Scheme - Haryana",
+    "level": "State / UT Government",
+    "scope_state": "Haryana",
+    "url": "https://www.myscheme.gov.in/schemes/lssas",
+    "model": "myscheme-verified-batch4",
+    "group": "women_family",
+    "rules": {
+      "min_age": 45,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "Haryana resident parent(s) aged 45+ having only girl child(ren) and meeting state income rules"
+      ],
+      "exclusions": [
+        "income/sales tax assessees as specified in state rules"
+      ]
+    }
   },
   {
     "slug": "mcm-min",
@@ -886,6 +1815,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     "group": "scholarship"
   },
   {
+    "slug": "pkvy",
+    "scheme": "Paramparagat Krishi Vikas Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pkvy",
+    "model": "myscheme-verified-batch3",
+    "group": "farmer",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "farmer"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": 2.0,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "farmer or farming group adopting cluster-based organic farming (maximum 2 hectares landholding)"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "pm-kisan",
     "scheme": "Pradhan Mantri Kisan Samman Nidhi",
     "level": "Central Government",
@@ -923,6 +1885,73 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "farmer"
+  },
+  {
+    "slug": "pm-kusum",
+    "scheme": "Pradhan Mantri Kisan Urja Suraksha Evam Utthan Mahabhiyan (PM-KUSUM)",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pm-kusum",
+    "model": "myscheme-verified-batch3",
+    "group": "farmer",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "farmer"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "individual farmer, group of farmers, FPO, or cooperative installing solar agricultural pumps or solar plants"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "pm-svanidhi",
+    "scheme": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pm-svanidhi",
+    "model": "myscheme-verified-batch3",
+    "group": "pension",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "self-employed shop owner",
+        "worker"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "urban street vendor possessing Certificate of Vending / Identity Card or Letter of Recommendation from ULB"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "pm-yasasvipmsobcebcdnts",
@@ -963,6 +1992,75 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": [
         "studying a second course at the same educational stage (e.g., B.Sc. after B.A.)"
       ]
+    }
+  },
+  {
+    "slug": "pm-yasasvitcceobcebcdnts",
+    "scheme": "PM-YASASVI: Top Class College Education for OBC, EBC and DNT Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pm-yasasvitcceobcebcdnts",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "OBC, EBC, or DNT student pursuing full-time studies beyond Class 12 in a notified top-class institution"
+      ],
+      "exclusions": []
+    }
+  },
+  {
+    "slug": "pmay-u",
+    "scheme": "Pradhan Mantri Awas Yojana - Urban",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmay-u",
+    "model": "myscheme-verified-batch3",
+    "group": "women_family",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 1800000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "urban household under EWS (up to ₹3L), LIG (₹3L–₹6L), MIG-1 (₹6L–₹12L), or MIG-2 (₹12L–₹18L)",
+        "family does not own a pucca house anywhere in India"
+      ],
+      "exclusions": []
     }
   },
   {
@@ -1046,6 +2144,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     }
   },
   {
+    "slug": "pmksypdmc",
+    "scheme": "Pradhan Mantri Krishi Sinchayee Yojana: Per Drop More Crop",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmksypdmc",
+    "model": "myscheme-verified-batch3",
+    "group": "farmer",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "farmer"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": 5.0,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "farmer adopting BIS-marked micro-irrigation systems (drip/sprinkler); subsidy capped at 5 hectares"
+      ],
+      "exclusions": []
+    }
+  },
+  {
     "slug": "pmmvy",
     "scheme": "Pradhan Mantri Matru Vandana Yojana",
     "level": "Central Government",
@@ -1093,6 +2224,39 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "women_family"
+  },
+  {
+    "slug": "pmmy",
+    "scheme": "Pradhan Mantri Mudra Yojana",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmmy",
+    "model": "myscheme-verified-batch3",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "non-corporate, non-farm small or micro enterprise borrower with satisfactory credit track record"
+      ],
+      "exclusions": [
+        "defaulter to any bank or financial institution"
+      ]
+    }
   },
   {
     "slug": "pmsby",
@@ -1204,6 +2368,80 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ]
     },
     "group": "women_family"
+  },
+  {
+    "slug": "pmv",
+    "scheme": "PM Vishwakarma",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmv",
+    "model": "myscheme-verified-batch3",
+    "group": "pension",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "worker",
+        "self-employed shop owner"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": true,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "artisan or craftsperson working with hands and tools in one of the 18 traditional trades on self-employment basis"
+      ],
+      "exclusions": [
+        "person in government service and their family members"
+      ]
+    }
+  },
+  {
+    "slug": "pmyasasvipmsobcebcdnts",
+    "scheme": "PM-YASASVI: Pre-Matric Scholarship for OBC, EBC and DNT Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/pmyasasvipmsobcebcdnts",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 250000,
+      "genders": [],
+      "social_categories": [
+        "OBC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "pre_matric",
+        "school"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "OBC, EBC, or DNT student studying full-time in Class 9 or Class 10 in a government school"
+      ],
+      "exclusions": []
+    }
   },
   {
     "slug": "post-dis",
@@ -1476,6 +2714,46 @@ export const SCHEMES_DATA: SchemeRecord[] = [
     }
   },
   {
+    "slug": "sak-dip",
+    "scheme": "AICTE - Saksham Scholarship Scheme For Specially-Abled Student (Diploma)",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/sak-dip",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 800000,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": true,
+      "min_disability_percent": 40,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "admitted to 1st year (or 2nd year lateral entry) of diploma course in an AICTE-approved institution",
+        "certified disability of at least 40%"
+      ],
+      "exclusions": [
+        "gap of more than two years after qualifying exam",
+        "failing or dropping out"
+      ]
+    }
+  },
+  {
     "slug": "ssy",
     "scheme": "Sukanya Samriddhi Yojana",
     "level": "Central Government",
@@ -1510,5 +2788,116 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       "exclusions": []
     },
     "group": "women_family"
+  },
+  {
+    "slug": "sui",
+    "scheme": "Stand-Up India",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/sui",
+    "model": "myscheme-verified-batch3",
+    "group": "women_family",
+    "rules": {
+      "min_age": 18,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [],
+      "occupations": [],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": null,
+      "education_stages": [],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "setting up a greenfield enterprise; applicant must be a woman entrepreneur OR a male SC/ST entrepreneur"
+      ],
+      "exclusions": [
+        "defaulter to any bank or financial institution"
+      ]
+    }
+  },
+  {
+    "slug": "tce-sc",
+    "scheme": "Top Class Education For Scheduled Caste Students",
+    "level": "Central Government",
+    "scope_state": null,
+    "url": "https://www.myscheme.gov.in/schemes/tce-sc",
+    "model": "myscheme-verified-batch3",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": 800000,
+      "genders": [],
+      "social_categories": [
+        "SC"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "Scheduled Caste student pursuing full-time studies beyond Class 12 in a notified top-class institution"
+      ],
+      "exclusions": [
+        "more than 2 siblings in the same family"
+      ]
+    }
+  },
+  {
+    "slug": "tmtsbg-pme",
+    "scheme": "The Meghalaya Tribal Students' Book Grant (Post-Matric Education)",
+    "level": "State / UT Government",
+    "scope_state": "Meghalaya",
+    "url": "https://www.myscheme.gov.in/schemes/tmtsbg-pme",
+    "model": "myscheme-verified-batch4",
+    "group": "scholarship",
+    "rules": {
+      "min_age": null,
+      "max_age": null,
+      "max_annual_income_inr": null,
+      "genders": [],
+      "social_categories": [
+        "ST"
+      ],
+      "occupations": [
+        "student"
+      ],
+      "requires_disability": null,
+      "min_disability_percent": null,
+      "requires_bpl": null,
+      "requires_student": true,
+      "education_stages": [
+        "post_matric",
+        "higher_education"
+      ],
+      "marital_statuses": [],
+      "max_land_hectares": null,
+      "excluded_genders": [],
+      "excludes_govt_employee": null,
+      "excludes_income_tax_payer": null,
+      "other_conditions": [
+        "permanent resident of Meghalaya belonging to Khasi-Jaintia, Garo, or notified tribal community",
+        "scored at least 60% aggregate marks in the preceding board/university examination"
+      ],
+      "exclusions": []
+    }
   }
 ];

@@ -151,7 +151,7 @@ export const GROUP_SUPPORT_COPY: Record<SchemeGroup, BiText> = {
 
 export const BROWSE_COPY = {
   myMatches: { en: "My matches", hi: "मेरी योजनाएं" },
-  browseAll: { en: "Browse all 40", hi: "सभी 40 देखें" },
+  browseAll: { en: "Browse all 80", hi: "सभी 80 देखें" },
   notCheckedYet: { en: "Not checked yet", hi: "अभी जाँच नहीं हुई" },
   notCheckedBanner: {
     en: "Add age, state, and income to see which of these may be yours.",

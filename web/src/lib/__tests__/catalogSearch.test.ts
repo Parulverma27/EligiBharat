@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getCatalogStats, searchCatalog } from "@/lib/catalogSearch";
 
 describe("catalogSearch (2,066-scheme directory)", () => {
-  it("loads all 2,066 schemes with 40 verified checker schemes", () => {
+  it("loads all 2,066 schemes with 80 verified checker schemes", () => {
     const stats = getCatalogStats();
     expect(stats.totalCatalogCount).toBe(2066);
-    expect(stats.verifiedCount).toBe(40);
+    expect(stats.verifiedCount).toBe(80);
     expect(stats.states).toContain("Central");
     expect(stats.states).toContain("Meghalaya");
   });

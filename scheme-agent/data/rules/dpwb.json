@@ -1,0 +1,33 @@
+{
+  "slug": "dpwb",
+  "scheme": "Disability Pension - West Bengal",
+  "level": "State / UT Government",
+  "scope_state": "West Bengal",
+  "url": "https://www.myscheme.gov.in/schemes/dpwb",
+  "model": "myscheme-verified-batch4",
+  "group": "pension",
+  "rules": {
+    "min_age": null,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": true,
+    "min_disability_percent": 40,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "resident of West Bengal with 40% or above disability certified unsuitable for physical work by Medical Officer"
+    ],
+    "exclusions": [
+      "individuals engaged in begging as a profession"
+    ]
+  }
+}

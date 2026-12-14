@@ -1,0 +1,33 @@
+{
+  "slug": "cmkvy",
+  "scheme": "Chhattisgarh Mukhyamantri Kanya Vivah Yojana",
+  "level": "State / UT Government",
+  "scope_state": "Chhattisgarh",
+  "url": "https://www.myscheme.gov.in/schemes/cmkvy",
+  "model": "myscheme-verified-batch4",
+  "group": "women_family",
+  "rules": {
+    "min_age": 18,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [
+      "female"
+    ],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": true,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "Chhattisgarh BPL family (up to two daughters aged 18+); widows, orphans, and destitute girls included"
+    ],
+    "exclusions": []
+  }
+}

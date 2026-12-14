@@ -1,0 +1,33 @@
+{
+  "slug": "sui",
+  "scheme": "Stand-Up India",
+  "level": "Central Government",
+  "scope_state": null,
+  "url": "https://www.myscheme.gov.in/schemes/sui",
+  "model": "myscheme-verified-batch3",
+  "group": "women_family",
+  "rules": {
+    "min_age": 18,
+    "max_age": null,
+    "max_annual_income_inr": null,
+    "genders": [],
+    "social_categories": [],
+    "occupations": [],
+    "requires_disability": null,
+    "min_disability_percent": null,
+    "requires_bpl": null,
+    "requires_student": null,
+    "education_stages": [],
+    "marital_statuses": [],
+    "max_land_hectares": null,
+    "excluded_genders": [],
+    "excludes_govt_employee": null,
+    "excludes_income_tax_payer": null,
+    "other_conditions": [
+      "setting up a greenfield enterprise; applicant must be a woman entrepreneur OR a male SC/ST entrepreneur"
+    ],
+    "exclusions": [
+      "defaulter to any bank or financial institution"
+    ]
+  }
+}
