@@ -180,7 +180,7 @@ export default function HomePage() {
         </div>
 
         {/* Two-Column Desktop Grid: Left (5 cols) = Profile + Compact Chat, Right (7 cols) = Scheme Results */}
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 print:block">
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 print:block">
           {/* Left Column (5 cols): Profile Form + Compact Chat */}
           <div className="print-hide space-y-5 lg:col-span-5">
             <div className={activeTab === "profile" ? "block" : "hidden lg:block"}>
@@ -213,8 +213,8 @@ export default function HomePage() {
           <div
             className={`${
               activeTab === "results"
-                ? "block lg:col-span-7"
-                : "hidden lg:block lg:col-span-7"
+                ? "block lg:col-span-7 lg:flex lg:flex-col"
+                : "hidden lg:col-span-7 lg:flex lg:flex-col"
             } print:block`}
           >
             <SchemeResultsList

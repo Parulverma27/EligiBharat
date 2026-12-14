@@ -89,7 +89,7 @@ export function SchemeResultsList({
   const matchTotal = counts.eligible + counts.possibly_eligible;
 
   return (
-    <section className="flex min-h-[640px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#EDF4FC] shadow-sm">
+    <section className="flex h-full min-h-[640px] flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-[#EDF4FC] shadow-sm">
       {/* 1. Deep Navy Header Bar */}
       <div className="flex items-center justify-between bg-[#132F5B] px-4 py-3 text-white">
         <div className="flex items-center gap-2.5">
@@ -249,7 +249,7 @@ export function SchemeResultsList({
       </div>
 
       {/* 3. Scrollable List of Scheme Result Cards (Always Browseable!) */}
-      <div className="results-scroll-list no-scrollbar max-h-[640px] flex-1 space-y-3 overflow-y-auto p-3.5 pt-2">
+      <div className="results-scroll-list no-scrollbar max-h-[640px] lg:max-h-[980px] flex-1 space-y-3 overflow-y-auto p-3.5 pt-2">
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 py-10 text-center text-xs text-slate-600">
             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-[#132F5B]">
