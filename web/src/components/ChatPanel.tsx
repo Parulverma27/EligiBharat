@@ -8,6 +8,7 @@ import {
   ThumbsDown,
   ThumbsUp,
   Trash2,
+  Users,
 } from "lucide-react";
 import { useSession } from "@/components/SessionProvider";
 import {
@@ -143,8 +144,16 @@ export function ChatPanel({
   onProfileUpdate,
   onLanguageDetected,
 }: ChatPanelProps) {
-  const { chat, setChat, appendChatMessages, clearChat, clearMyData } =
-    useSession();
+  const {
+    chat,
+    setChat,
+    appendChatMessages,
+    clearChat,
+    clearMyData,
+    familyMembers,
+    activeMemberId,
+    selectMember,
+  } = useSession();
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [nextQuestionField, setNextQuestionField] = useState<string | null>(
@@ -283,6 +292,51 @@ export function ChatPanel({
 
       {/* 2. Compact Body */}
       <div className="p-3 space-y-2.5">
+        {/* Family Member Switcher (shown when Family Mode has >1 member) */}
+        {familyMembers.length > 1 && (
+          <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50/70 px-2.5 py-1.5 text-[11px]">
+            <span className="inline-flex items-center gap-1 font-extrabold text-indigo-950">
+              <Users className="h-3.5 w-3.5 text-indigo-700" />
+              <span>{language === "hi" ? "बातचीत:" : "Chatting for:"}</span>
+            </span>
+            {familyMembers.map((m) => {
+              const active = m.id === activeMemberId;
+              const ageTag =
+                m.profile.age !== null
+                  ? language === "hi"
+                    ? ` (${m.profile.age} वर्ष)`
+                    : ` (${m.profile.age}y)`
+                  : "";
+              const label =
+                language === "hi"
+                  ? m.relation === "self"
+                    ? "स्वयं"
+                    : m.relation === "child"
+                      ? "बच्चा"
+                      : m.relation === "spouse"
+                        ? "जीवनसाथी"
+                        : "माता-पिता"
+                  : m.label;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => selectMember(m.id)}
+                  className={`rounded-full px-2.5 py-0.5 font-bold transition ${
+                    active
+                      ? "bg-[#132F5B] text-white shadow-sm"
+                      : "border border-indigo-200 bg-white text-indigo-950 hover:border-[#132F5B]"
+                  }`}
+                >
+                  {label}
+                  {ageTag}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* Scrollable Thread Area (grows only after messages exist) */}
         {messages.length > 0 ? (
           <div

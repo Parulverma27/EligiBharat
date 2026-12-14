@@ -17,6 +17,7 @@ REPO_ROOT = SCHEME_AGENT_ROOT.parent
 RAW_CSV = SCHEME_AGENT_ROOT / "data" / "raw" / "gov_myscheme_data.csv"
 RULES_DIR = SCHEME_AGENT_ROOT / "data" / "rules"
 OUT_JSON = REPO_ROOT / "web" / "src" / "data" / "fullCatalog.json"
+OUT_DETAILS_JSON = REPO_ROOT / "web" / "src" / "data" / "directoryDetails.json"
 
 
 def clean_text(val: object, max_len: int = 210) -> str:
@@ -34,6 +35,7 @@ def main() -> None:
     df = pd.read_csv(RAW_CSV)
 
     items: list[dict] = []
+    details: dict[str, dict[str, str]] = {}
     seen: set[str] = set()
 
     for _, row in df.iterrows():
@@ -62,6 +64,14 @@ def main() -> None:
             url = f"https://www.myscheme.gov.in/schemes/{slug}"
 
         summary = clean_text(row.get("Description", ""), 210)
+        benefits = clean_text(row.get("Benefits", ""), 340)
+        documents = clean_text(row.get("Documents Required", ""), 340)
+        if benefits.lower() in ("na", "none"):
+            benefits = ""
+        if documents.lower() in ("na", "none"):
+            documents = ""
+        if benefits or documents:
+            details[slug] = {"benefits": benefits, "documents": documents}
 
         items.append(
             {
@@ -84,10 +94,15 @@ def main() -> None:
         json.dumps(items, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+    OUT_DETAILS_JSON.write_text(
+        json.dumps(details, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
     size_kb = OUT_JSON.stat().st_size / 1024
+    det_kb = OUT_DETAILS_JSON.stat().st_size / 1024
     print(
-        f"Built {OUT_JSON} with {len(items)} schemes "
-        f"({sum(1 for i in items if i['verified'])} verified), size={size_kb:.1f} KB"
+        f"Built {OUT_JSON} ({len(items)} schemes, {sum(1 for i in items if i['verified'])} verified, {size_kb:.1f} KB) "
+        f"and {OUT_DETAILS_JSON} ({len(details)} entries, {det_kb:.1f} KB)"
     )
 
 

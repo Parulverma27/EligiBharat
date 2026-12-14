@@ -1,9 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ChevronDown, Info, ListFilter, Printer, Scale, Search } from "lucide-react";
+import {
+  Bookmark,
+  ChevronDown,
+  Info,
+  ListFilter,
+  Printer,
+  Scale,
+  Search,
+} from "lucide-react";
 import type { GroupFilter, StatusFilter } from "@/components/EligibilitySummary";
 import { SchemeCard } from "@/components/SchemeCard";
+import { useSession } from "@/components/SessionProvider";
 import { BROWSE_COPY, STATUS_COPY, t } from "@/lib/copy";
 import type {
   CheckerEvaluation,
@@ -35,10 +44,11 @@ export function SchemeResultsList({
   groupFilter = "all",
   onStatusFilterChange,
 }: SchemeResultsListProps) {
+  const { savedSlugs } = useSession();
   const [searchQuery, setSearchQuery] = useState("");
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [userPickedMode, setUserPickedMode] = useState<
-    "matches" | "browse" | null
+    "matches" | "browse" | "saved" | null
   >(null);
 
   const hasCoreFields =
@@ -52,13 +62,26 @@ export function SchemeResultsList({
 
   // When the user completes age, state, and income, switch automatically to My matches.
   useEffect(() => {
-    setUserPickedMode(null);
+    setUserPickedMode((prev) => (prev === "saved" ? "saved" : null));
   }, [hasCoreFields]);
 
-  const effectiveMode: "matches" | "browse" =
+  const effectiveMode: "matches" | "browse" | "saved" =
     userPickedMode ?? (hasCoreFields ? "matches" : "browse");
 
   const filtered = results.filter((r) => {
+    if (effectiveMode === "saved") {
+      if (!savedSlugs.includes(r.slug)) return false;
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.toLowerCase();
+        return (
+          r.scheme.toLowerCase().includes(q) ||
+          r.slug.toLowerCase().includes(q) ||
+          (r.scope_state ?? "").toLowerCase().includes(q)
+        );
+      }
+      return true;
+    }
+
     if (groupFilter !== "all" && r.group !== groupFilter) return false;
     if (searchQuery.trim() !== "") {
       const q = searchQuery.toLowerCase();
@@ -143,9 +166,29 @@ export function SchemeResultsList({
             >
               {t(BROWSE_COPY.browseAll, language)}
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                setUserPickedMode("saved");
+                onStatusFilterChange?.("all");
+              }}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 transition ${
+                effectiveMode === "saved"
+                  ? "bg-amber-500 text-[#0F2749] shadow-sm"
+                  : "text-[#0F2749] hover:bg-slate-100"
+              }`}
+            >
+              <Bookmark className="h-3 w-3" />
+              <span>
+                {language === "hi"
+                  ? `सहेजी गई (${savedSlugs.length})`
+                  : `Saved (${savedSlugs.length})`}
+              </span>
+            </button>
           </div>
 
-          {hasCoreFields && matchTotal > 0 && (
+          {((hasCoreFields && matchTotal > 0) ||
+            (effectiveMode === "saved" && savedSlugs.length > 0)) && (
             <button
               type="button"
               onClick={() => window.print()}
@@ -153,9 +196,13 @@ export function SchemeResultsList({
             >
               <Printer className="h-3.5 w-3.5" />
               <span>
-                {language === "hi"
-                  ? "मेरे परिणाम प्रिंट / सेव करें"
-                  : "Print / save my matches"}
+                {effectiveMode === "saved"
+                  ? language === "hi"
+                    ? "सहेजी सूची और दस्तावेज़ प्रिंट करें"
+                    : "Print saved checklist"
+                  : language === "hi"
+                    ? "मेरे परिणाम प्रिंट / सेव करें"
+                    : "Print / save my matches"}
               </span>
             </button>
           )}
@@ -290,12 +337,41 @@ export function SchemeResultsList({
         )}
       </div>
 
-      {/* Print-only single disclaimer line */}
-      <p className="hidden print:block border-t border-slate-300 px-3.5 py-3 text-[11px] font-medium text-slate-700">
-        {language === "hi"
-          ? "यह छात्र परियोजना है। आवेदन से पहले myscheme.gov.in पर जाँच करें।"
-          : "Student project. Verify on myscheme.gov.in before you apply."}
-      </p>
+      {/* Print-only Document Preparation Checklist & Disclaimer */}
+      <div className="hidden print:block border-t border-slate-300 px-3.5 py-3 space-y-2 text-[11px] text-slate-800">
+        <p className="font-bold text-[#0F2749]">
+          {language === "hi"
+            ? "आवेदन से पहले तैयार रखने वाले सामान्य कागज़:"
+            : "Common documents to keep ready before applying:"}
+        </p>
+        <ul className="list-disc pl-5 space-y-0.5">
+          <li>
+            {language === "hi"
+              ? "आधार कार्ड और मोबाइल नंबर (OTP के लिए)"
+              : "Aadhaar card & linked mobile number"}
+          </li>
+          <li>
+            {language === "hi"
+              ? "बैंक पासबुक (DBT / आधार से जुड़ा खाता)"
+              : "Bank passbook (DBT / Aadhaar-seeded account)"}
+          </li>
+          <li>
+            {language === "hi"
+              ? "आय प्रमाण-पत्र या BPL राशन कार्ड, निवास प्रमाण-पत्र"
+              : "Income certificate or BPL ration card, and state residence proof"}
+          </li>
+          <li>
+            {language === "hi"
+              ? "यदि लागू हो: जाति प्रमाण-पत्र (SC/ST/OBC), दिव्यांगता प्रमाण-पत्र (UDID), या स्कूल/कॉलेज आईडी"
+              : "If applicable: Caste certificate (SC/ST/OBC), Disability certificate (UDID), or Student ID/marksheet"}
+          </li>
+        </ul>
+        <p className="pt-1 font-medium text-slate-700">
+          {language === "hi"
+            ? "यह छात्र परियोजना है। आवेदन से पहले myscheme.gov.in पर जाँच करें।"
+            : "Student project. Verify on myscheme.gov.in before you apply."}
+        </p>
+      </div>
     </section>
   );
 }

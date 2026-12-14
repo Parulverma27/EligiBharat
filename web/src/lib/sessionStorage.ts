@@ -31,6 +31,7 @@ export interface StoredSession {
   chat: StoredChatState;
   familyMembers?: FamilyMember[];
   activeMemberId?: string;
+  savedSlugs?: string[];
 }
 
 export const EMPTY_CHAT_STATE: StoredChatState = {
@@ -157,12 +158,21 @@ export function readSession(): StoredSession | null {
         ? record.activeMemberId
         : "self";
 
+    const savedSlugs = Array.isArray(record.savedSlugs)
+      ? Array.from(
+          new Set(
+            record.savedSlugs.filter((s): s is string => typeof s === "string")
+          )
+        )
+      : [];
+
     return {
       language: isValidLanguage(record.language) ? record.language : "en",
       profile,
       chat: sanitizeChat(record.chat),
       familyMembers,
       activeMemberId,
+      savedSlugs,
     };
   } catch {
     return null;

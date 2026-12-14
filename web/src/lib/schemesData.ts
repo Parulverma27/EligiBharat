@@ -115,7 +115,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "recipients of any other Central/State/AICTE scholarship"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "amsmhsslc",
@@ -154,7 +154,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "apy",
@@ -222,7 +222,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "NRI citizens"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cbssc-msy",
@@ -256,7 +256,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cmenspy",
@@ -373,7 +373,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cmlby",
@@ -417,7 +417,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "any family member is a regular/contract government employee or retired government pensioner"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cmnsy",
@@ -451,7 +451,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cmossm",
@@ -490,7 +490,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "cmsasps",
@@ -522,7 +522,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "csspostmsossi",
@@ -564,7 +564,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "second course at the same educational stage"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "csspremsobcsi",
@@ -603,7 +603,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "csss-cus",
@@ -643,7 +643,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "already availing any other scholarship or fee waiver scheme"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dacsspostmsebcs",
@@ -686,7 +686,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "second course at the same educational stage"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "daps",
@@ -719,7 +719,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dddps-assam",
@@ -751,7 +751,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "ddugku",
@@ -783,7 +783,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "des-sdspdpgc",
@@ -821,7 +821,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "already receiving financial assistance under another Central/State scholarship"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dls",
@@ -856,7 +856,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dpmsc",
@@ -895,7 +895,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dpswdwp",
@@ -966,7 +966,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "individuals engaged in begging as a profession"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "dpyup",
@@ -1000,7 +1000,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "already receiving old age, widow, or another social security pension"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "famdpwog",
@@ -1034,7 +1034,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "gpmsup",
@@ -1109,7 +1109,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "igndps",
@@ -1177,7 +1177,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "receiving pension from Central/State Government or local statutory body"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "ignoapstn",
@@ -1209,7 +1209,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "ignwps",
@@ -1284,7 +1284,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "already availing another undergraduate scholarship"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "jsy",
@@ -1318,7 +1318,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "kcc",
@@ -1423,7 +1423,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "lbs",
@@ -1457,7 +1457,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "lly",
@@ -1492,7 +1492,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "lssas",
@@ -1526,7 +1526,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "income/sales tax assessees as specified in state rules"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "mcm-min",
@@ -1683,7 +1683,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "students in Kendriya Vidyalayas, Jawahar Navodaya Vidyalayas, residential schools, or private schools"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "nps-tsep",
@@ -1755,7 +1755,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "oap",
@@ -1897,7 +1897,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pm-kisan",
@@ -1971,7 +1971,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pm-svanidhi",
@@ -2006,7 +2006,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pm-yasasvipmsobcebcdnts",
@@ -2048,7 +2048,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "studying a second course at the same educational stage (e.g., B.Sc. after B.A.)"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pm-yasasvitcceobcebcdnts",
@@ -2086,7 +2086,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmay-u",
@@ -2119,7 +2119,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmfby",
@@ -2201,7 +2201,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmksypdmc",
@@ -2235,7 +2235,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmmvy",
@@ -2319,7 +2319,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "defaulter to any bank or financial institution"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmsby",
@@ -2351,7 +2351,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmsfss",
@@ -2470,7 +2470,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "person in government service and their family members"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "pmyasasvipmsobcebcdnts",
@@ -2509,7 +2509,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "post-dis",
@@ -2786,7 +2786,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "failing or dropping out in a subsequent year"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "sak-dip",
@@ -2827,7 +2827,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "failing or dropping out"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "ssy",
@@ -2898,7 +2898,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "defaulter to any bank or financial institution"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "tce-sc",
@@ -2938,7 +2938,7 @@ export const SCHEMES_DATA: SchemeRecord[] = [
         "more than 2 siblings in the same family"
       ]
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   },
   {
     "slug": "tmtsbg-pme",
@@ -2978,6 +2978,6 @@ export const SCHEMES_DATA: SchemeRecord[] = [
       ],
       "exclusions": []
     },
-    "verification_tier": "benchmarked"
+    "verification_tier": "reviewed"
   }
 ];

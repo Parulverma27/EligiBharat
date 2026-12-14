@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DirectoryDetailClient } from "@/app/directory/[slug]/DirectoryDetailClient";
+import rawDirectoryDetails from "@/data/directoryDetails.json";
 import { getCatalogItemBySlug } from "@/lib/catalogSearch";
+
+const DIRECTORY_DETAILS = rawDirectoryDetails as Record<
+  string,
+  { benefits?: string; documents?: string }
+>;
 
 export async function generateMetadata({
   params,
@@ -31,5 +37,12 @@ export default async function DirectoryDetailPage({
   if (!item) {
     notFound();
   }
-  return <DirectoryDetailClient item={item} />;
+  const detail = DIRECTORY_DETAILS[item.slug];
+  return (
+    <DirectoryDetailClient
+      item={item}
+      benefits={detail?.benefits}
+      documents={detail?.documents}
+    />
+  );
 }

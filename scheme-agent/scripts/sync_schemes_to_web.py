@@ -29,13 +29,13 @@ VALID_GROUPS = {
 
 
 def load_benchmarked_slugs() -> set[str]:
-    """Slugs evaluated in evaluation/cases.csv or evaluation/cases_batch*.csv."""
+    """Slugs evaluated on the strict blind 90-case benchmark (evaluation/cases.csv)."""
     import csv
 
-    eval_dir = SCHEME_AGENT_ROOT / "evaluation"
+    cases_path = SCHEME_AGENT_ROOT / "evaluation" / "cases.csv"
     slugs: set[str] = set()
-    for csv_path in sorted(eval_dir.glob("cases*.csv")):
-        with csv_path.open("r", encoding="utf-8", newline="") as f:
+    if cases_path.exists():
+        with cases_path.open("r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             for row in reader:
                 slug = (row.get("slug") or "").strip()

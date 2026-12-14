@@ -16,7 +16,15 @@ import { useSession } from "@/components/SessionProvider";
 import type { CatalogItem } from "@/lib/catalogSearch";
 import { SCHEMES_DATA } from "@/lib/schemesData";
 
-export function DirectoryDetailClient({ item }: { item: CatalogItem }) {
+export function DirectoryDetailClient({
+  item,
+  benefits,
+  documents,
+}: {
+  item: CatalogItem;
+  benefits?: string;
+  documents?: string;
+}) {
   const { language, setLanguage } = useSession();
 
   return (
@@ -88,6 +96,35 @@ export function DirectoryDetailClient({ item }: { item: CatalogItem }) {
               <p className="text-sm leading-relaxed text-slate-700">
                 {item.summary}
               </p>
+            </div>
+          )}
+
+          {(benefits || documents) && (
+            <div className="grid grid-cols-1 gap-4 pt-1 md:grid-cols-2">
+              {benefits && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2749]">
+                    {language === "hi"
+                      ? "मुख्य लाभ (MyScheme से)"
+                      : "Benefits (from MyScheme)"}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                    {benefits}
+                  </p>
+                </div>
+              )}
+              {documents && (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+                  <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2749]">
+                    {language === "hi"
+                      ? "आवश्यक दस्तावेज़ (MyScheme से)"
+                      : "Documents usually asked for"}
+                  </h2>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                    {documents}
+                  </p>
+                </div>
+              )}
             </div>
           )}
 

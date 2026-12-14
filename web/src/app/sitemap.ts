@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import rawCatalog from "@/data/fullCatalog.json";
+import type { CatalogItem } from "@/lib/catalogSearch";
 import { SCHEMES_DATA } from "@/lib/schemesData";
 
 const SITE_URL = (
@@ -25,5 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...schemeRoutes];
+  const directoryRoutes: MetadataRoute.Sitemap = (rawCatalog as CatalogItem[])
+    .filter((item) => !item.verified)
+    .map((item) => ({
+      url: `${SITE_URL}/directory/${item.slug}`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    }));
+
+  return [...staticRoutes, ...schemeRoutes, ...directoryRoutes];
 }

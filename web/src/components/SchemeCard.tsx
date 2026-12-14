@@ -7,6 +7,7 @@ import {
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
+  Bookmark,
   Check,
   CheckCircle2,
   ExternalLink,
@@ -15,6 +16,7 @@ import {
   PlusCircle,
   XCircle,
 } from "lucide-react";
+import { useSession } from "@/components/SessionProvider";
 import {
   BROWSE_COPY,
   GROUP_SUPPORT_COPY,
@@ -241,6 +243,8 @@ export function SchemeCard({
   matchedMembers,
 }: SchemeCardProps) {
   const [showDetails, setShowDetails] = useState(false);
+  const { savedSlugs, toggleSavedSlug } = useSession();
+  const isSaved = savedSlugs.includes(evaluation.slug);
   const cfg = STATUS_STYLE[evaluation.status];
   const statusCopy = STATUS_COPY[evaluation.status];
   const grp = GROUP_META[evaluation.group] ?? GROUP_META.pension;
@@ -341,11 +345,10 @@ export function SchemeCard({
                   ? "आधिकारिक पाठ से समीक्षित नियम"
                   : "Rules reviewed from official text"
             }
-            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${
-              tier === "benchmarked"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                : "border-slate-200 bg-white text-slate-600"
-            }`}
+            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${tier === "benchmarked"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-slate-200 bg-white text-slate-600"
+              }`}
           >
             {t(TRUST_TIER_COPY[tier], language)}
           </span>
@@ -448,23 +451,51 @@ export function SchemeCard({
       {/* 3. Footer Row: Links + Full-Width Official Site CTA so nothing collides */}
       <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            onClick={() => setShowDetails(!showDetails)}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#132F5B] hover:underline"
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            <span>
-              {showDetails
-                ? language === "hi"
-                  ? "विवरण छुपाएं"
-                  : "Hide Details"
-                : language === "hi"
-                  ? "विवरण देखें"
-                  : "View Details"}
-            </span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setShowDetails(!showDetails)}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#132F5B] hover:underline"
+            >
+              <ExternalLink className="h-3.5 w-3.5" />
+              <span>
+                {showDetails
+                  ? language === "hi"
+                    ? "विवरण छुपाएं"
+                    : "Hide Details"
+                  : language === "hi"
+                    ? "विवरण देखें"
+                    : "View Details"}
+              </span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={isSaved}
+              onClick={() => toggleSavedSlug(evaluation.slug)}
+              className={`print-hide inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-bold transition ${
+                isSaved
+                  ? "border-amber-300 bg-amber-50 text-amber-900"
+                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#132F5B]/40"
+              }`}
+            >
+              <Bookmark
+                className={`h-3.5 w-3.5 ${
+                  isSaved ? "fill-amber-500 text-amber-600" : "text-slate-500"
+                }`}
+              />
+              <span>
+                {isSaved
+                  ? language === "hi"
+                    ? "सहेजा गया"
+                    : "Saved"
+                  : language === "hi"
+                    ? "सहेजें"
+                    : "Save"}
+              </span>
+            </button>
+          </div>
 
           <div className="flex items-center gap-3">
             <a

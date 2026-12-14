@@ -163,8 +163,8 @@ export const GROUP_SUPPORT_COPY: Record<SchemeGroup, BiText> = {
 
 export const TRUST_TIER_COPY = {
   benchmarked: {
-    en: "Benchmarked",
-    hi: "परीक्षित",
+    en: "Tested (90-case)",
+    hi: "परीक्षित (90-केस)",
   },
   reviewed: {
     en: "Reviewed",

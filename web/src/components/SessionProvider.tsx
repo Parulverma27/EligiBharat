@@ -27,12 +27,14 @@ export interface SessionContextValue {
   profile: UserProfile;
   familyMembers: FamilyMember[];
   activeMemberId: string;
+  savedSlugs: string[];
   chat: StoredChatState;
   setLanguage: (lang: Language) => void;
   setProfile: React.Dispatch<React.SetStateAction<UserProfile>>;
   selectMember: (id: string) => void;
   addFamilyMember: (relation: Exclude<FamilyRelation, "self">) => void;
   removeFamilyMember: (id: string) => void;
+  toggleSavedSlug: (slug: string) => void;
   setChat: React.Dispatch<React.SetStateAction<StoredChatState>>;
   appendChatMessages: (...msgs: ChatMessage[]) => void;
   resetProfile: () => void;
@@ -57,6 +59,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     createDefaultSelfMember(),
   ]);
   const [activeMemberId, setActiveMemberId] = useState<string>("self");
+  const [savedSlugs, setSavedSlugs] = useState<string[]>([]);
   const [chat, setChat] = useState<StoredChatState>(freshEmptyChat);
   const [hydrated, setHydrated] = useState(false);
 
@@ -76,6 +79,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         stored.familyMembers ?? [createDefaultSelfMember(stored.profile)]
       );
       setActiveMemberId(stored.activeMemberId ?? "self");
+      setSavedSlugs(stored.savedSlugs ?? []);
       setChat(stored.chat);
     }
     setHydrated(true);
@@ -91,8 +95,9 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       chat,
       familyMembers,
       activeMemberId,
+      savedSlugs,
     });
-  }, [hydrated, language, profile, chat, familyMembers, activeMemberId]);
+  }, [hydrated, language, profile, chat, familyMembers, activeMemberId, savedSlugs]);
 
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
@@ -164,6 +169,12 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const toggleSavedSlug = useCallback((slug: string) => {
+    setSavedSlugs((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+    );
+  }, []);
+
   const appendChatMessages = useCallback((...msgs: ChatMessage[]) => {
     if (msgs.length === 0) return;
     setChat((prev) => ({
@@ -181,10 +192,11 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     setChat(freshEmptyChat());
   }, []);
 
-  // Clears all family profiles and chat while leaving language as it is.
+  // Clears all family profiles, saved shortlist, and chat while leaving language as it is.
   const clearMyData = useCallback(() => {
     setFamilyMembers([createDefaultSelfMember()]);
     setActiveMemberId("self");
+    setSavedSlugs([]);
     setChat(freshEmptyChat());
   }, []);
 
@@ -195,12 +207,14 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       profile,
       familyMembers,
       activeMemberId,
+      savedSlugs,
       chat,
       setLanguage,
       setProfile,
       selectMember,
       addFamilyMember,
       removeFamilyMember,
+      toggleSavedSlug,
       setChat,
       appendChatMessages,
       resetProfile,
@@ -213,12 +227,14 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       profile,
       familyMembers,
       activeMemberId,
+      savedSlugs,
       chat,
       setLanguage,
       setProfile,
       selectMember,
       addFamilyMember,
       removeFamilyMember,
+      toggleSavedSlug,
       appendChatMessages,
       resetProfile,
       clearChat,
